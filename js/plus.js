@@ -101,3 +101,23 @@ Object.assign(window.PLUS, {
 <p>Un <b>suffixe</b> se met après : -ette (petit), -able (qu'on peut), -ier (l'arbre ou le métier), -ment (un adverbe : la manière).</p>
 <p>Adverbes : adjectif au féminin + -ment (douce → doucement). Les adjectifs en -ent font -emment, en -ant font -amment (prudemment, vaillamment).</p>`
 });
+Object.assign(window.PLUS, {
+  /* ---------- CE2 ---------- */
+  'imparfait-ce2': `<p>L'imparfait raconte ce qui se passait autrefois, ou ce qui durait : « Avant, je <b>jouais</b> au parc tous les jours. »</p>
+<p>Les terminaisons sont toujours les mêmes : <b>-ais, -ais, -ait, -ions, -iez, -aient</b>. Être : j'étais, nous étions. Avoir : j'avais.</p>`,
+  'futur-ce2': `<p>Le futur dit ce qui va se passer plus tard : « Demain, je <b>jouerai</b> dehors. »</p>
+<p>Pour les verbes en -er, on garde tout l'infinitif et on ajoute <b>-ai, -as, -a, -ons, -ez, -ont</b>. À connaître : je serai (être), j'aurai (avoir), j'irai (aller), je ferai (faire).</p>`,
+  'homophones-ce2': `<ul><li><b>a</b> ou <b>à</b> ? Si on peut dire « avait », c'est a, sans accent.</li>
+<li><b>est</b> ou <b>et</b> ? Si on peut dire « était », c'est est. Si on peut dire « et puis », c'est et.</li>
+<li><b>sont</b> ou <b>son</b> ? Si on peut dire « étaient », c'est sont. Si on peut dire « mon », c'est son.</li></ul>`,
+  'accord-verbe': `<p>Le verbe s'accorde avec son <b>sujet</b>. Trouve d'abord le sujet (qui est-ce qui ?), puis remplace-le par un pronom : les oiseaux → ils.</p>
+<p>Verbes en -er au présent : je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles <b>-ent</b> (qu'on n'entend pas !).</p>`,
+  'feminin': `<p>Souvent, on ajoute un <b>e</b> : ami → amie. Mais il y a des familles de terminaisons :</p>
+<ul><li>-er → -ère (boulangère) · -eur → -euse (chanteuse) · -teur → -trice (actrice)</li>
+<li>-ien → -ienne, -on → -onne (on double la consonne) · -f → -ve</li></ul>
+<p>Et certains noms changent complètement : roi → reine, coq → poule, garçon → fille.</p>`,
+  'types-phrases': `<ul><li><b>Déclarative</b> : elle raconte ou informe. Elle finit par un point.</li>
+<li><b>Interrogative</b> : elle pose une question. Point d'interrogation.</li>
+<li><b>Exclamative</b> : elle montre une émotion. Point d'exclamation.</li>
+<li><b>Injonctive</b> : elle donne un ordre ou un conseil (« Range ta chambre. »).</li></ul>`
+});
