@@ -1,5 +1,5 @@
 /* Français en jeu : les ateliers du CP (apprendre à lire, consignes lues) et du CM1 (conjugaison, grammaire, vocabulaire).
-   gratuit: true = jouable sans code. audio: true = la consigne est lue à voix haute. */
+   audio: true = la consigne est lue à voix haute. */
 (function () {
   'use strict';
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -99,11 +99,11 @@
 
   var A = [
     /* ===================== CP ===================== */
-    { id: 'lettres', niv: 'CP', emoji: '🔤', titre: 'Les lettres', desc: 'b, d, p, q : ne pas confondre', gratuit: true, audio: true,
+    { id: 'lettres', niv: 'CP', emoji: '🔤', titre: 'Les lettres', desc: 'b, d, p, q : ne pas confondre', audio: true,
       gen: function (R) { var g = R.un(LETTRES_PIEGES), x = R.un(g); return { cle: 'l' + x + g.join(''), vis: '<span aria-hidden="true">🔊</span>', q: 'Touche la lettre « ' + x + ' ».', dit: 'Touche la lettre ' + NOMS_LETTRES[x] + '.', rep: x, choix: R.mel(g).map(lettre), expl: 'Écoute bien : ' + x + ' se dit « ' + NOMS_LETTRES[x] + ' ».' }; } },
-    { id: 'premier-son', niv: 'CP', emoji: '👂', titre: 'Le premier son', desc: 'Quel son entends-tu au début ?', gratuit: true, audio: true,
+    { id: 'premier-son', niv: 'CP', emoji: '👂', titre: 'Le premier son', desc: 'Quel son entends-tu au début ?', audio: true,
       gen: function (R) { var m = R.un(PREMIER); return { cle: 'ps' + m[1], vis: img(m[0]), q: 'Quel son entends-tu au début de « ' + m[1] + ' » ?', dit: 'Quel son entends-tu au début de : ' + m[1] + ' ?', rep: m[2], choix: R.qcm(m[2], R.mel(SONS_CONS), 4).map(lettre), expl: '« ' + m[1] + ' » commence par « ' + m[2] + ' ».' }; } },
-    { id: 'sons', niv: 'CP', emoji: '🎵', titre: 'Les sons', desc: 'ou, on, an, oi, in…', gratuit: true, audio: true,
+    { id: 'sons', niv: 'CP', emoji: '🎵', titre: 'Les sons', desc: 'ou, on, an, oi, in…', audio: true,
       gen: function (R) { var m = R.un(SONS.filter(function (x) { return AFF_SON[x[2]] && x[2] !== 'ar'; })); return { cle: 'so' + m[1], vis: img(m[0]), q: 'Quel son entends-tu dans « ' + m[1] + ' » ?', dit: 'Quel son entends-tu dans : ' + m[1] + ' ?', rep: m[2], choix: R.qcm(m[2], R.mel(SONS_LISTE.filter(function (s) { return m[1].indexOf(s) < 0 || s === m[2]; })), 4).map(function (s) { return { t: esc(AFF_SON[s]), v: s, dit: s }; }), expl: 'Dans « ' + m[1] + ' », on entend le son « ' + AFF_SON[m[2]] + ' ».' }; } },
     { id: 'syllabes', niv: 'CP', emoji: '🧩', titre: 'Les syllabes', desc: 'J\'entends, je lis : ma, li, ro…', audio: true,
       gen: function (R) { var c = R.un(SYL_C), v = R.un(SYL_V), s = c + v; var autreC = R.un(SYL_C.filter(function (x) { return x !== c; })), autreV = R.un(SYL_V.filter(function (x) { return x !== v; }));
@@ -116,8 +116,8 @@
       gen: function (R) { var m = R.un(PHRASES); return { cle: 'ph' + m[0], vis: '<span class="ph">' + esc(m[0]) + '</span>', q: 'Lis la phrase et touche la bonne image.', dit: 'Lis la phrase, puis touche la bonne image.', rep: m[1], choix: R.qcm(m[1], m[2], 4).map(function (x) { return { t: '<span style="font-size:34px">' + x + '</span>', v: x, dit: m[0] }; }), expl: 'La phrase dit : « ' + esc(m[0]) + ' »' }; } },
 
     /* ===================== CM1 ===================== */
-    { id: 'present', niv: 'CM1', emoji: '⏺️', titre: 'Le présent', desc: 'Verbes en -er, -ir et irréguliers', gratuit: true, gen: genConj('pr') },
-    { id: 'homophones', niv: 'CM1', emoji: '👯', titre: 'Les homophones', desc: 'a/à, et/est, son/sont, on/ont…', gratuit: true,
+    { id: 'present', niv: 'CM1', emoji: '⏺️', titre: 'Le présent', desc: 'Verbes en -er, -ir et irréguliers', gen: genConj('pr') },
+    { id: 'homophones', niv: 'CM1', emoji: '👯', titre: 'Les homophones', desc: 'a/à, et/est, son/sont, on/ont…',
       gen: function (R) { var h = R.un(HOMO); return { cle: 'ho' + h[0], vis: '<span class="ph">' + esc(h[0]) + '</span>', q: 'Quel mot complète la phrase ?', rep: h[1], choix: R.mel([h[1]].concat(h[2])).map(lettre), cols: h[2].length === 2 ? 3 : 2, expl: esc(h[3]) }; } },
     { id: 'imparfait', niv: 'CM1', emoji: '⏪', titre: 'L\'imparfait', desc: 'Je chantais, nous finissions…', gen: genConj('imp') },
     { id: 'futur', niv: 'CM1', emoji: '⏩', titre: 'Le futur', desc: 'Je chanterai, ils iront…', gen: genConj('fut') },
