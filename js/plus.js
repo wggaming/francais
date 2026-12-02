@@ -1,0 +1,103 @@
+/* « Aller plus loin » : la règle ou l'astuce derrière chaque jeu, repliée sous le jeu (ouverte seulement si on la touche). */
+window.PLUS = {
+  /* ---------- CP ---------- */
+  'lettres': `<p>b, d, p et q se ressemblent : c'est la même forme retournée. Des astuces pour ne plus les confondre :</p>
+<ul><li><b>b</b> : on trace la grande barre d'abord, puis le ventre à droite.</li>
+<li><b>d</b> : on trace le rond d'abord, puis la grande barre à droite.</li>
+<li><b>p</b> et <b>q</b> descendent sous la ligne. Le q est presque toujours suivi d'un u : qu.</li></ul>`,
+  'premier-son': `<p>Pour trouver le premier son, dis le mot lentement en étirant le début : « ssssserpent », « mmmmmaison ».</p>
+<p>Attention : le son n'est pas toujours la lettre ! « <b>ch</b>at » commence par le son [ch], « <b>ph</b>oque » par le son [f].</p>`,
+  'sons': `<p>Certains sons s'écrivent avec deux lettres qui ne se lisent pas séparément :</p>
+<ul><li><b>ou</b> (loup), <b>on</b> (bonbon), <b>oi</b> (roi), <b>ch</b> (chat)</li>
+<li><b>an</b> et <b>en</b> font le même son (maman, dent)</li>
+<li><b>in</b>, <b>ain</b>, <b>ein</b> font aussi le même son (lapin, pain, plein)</li></ul>`,
+  'syllabes': `<p>Une syllabe, c'est un morceau de mot qu'on dit d'un seul coup de voix. On peut les compter en tapant dans les mains : <b>ba-na-ne</b> = 3 syllabes.</p>
+<p>Pour lire une syllabe, on « glisse » de la consonne à la voyelle : m + a = ma, l + i = li.</p>`,
+  'mots': `<p>Pour lire un mot, découpe-le en syllabes, lis-les une par une, puis dis tout le mot d'un coup.</p>
+<p>Regarde bien toutes les lettres : « poule » et « boule » ne changent que d'une lettre !</p>`,
+  'ecouter-lire': `<p>Écoute bien chaque son du mot, dans l'ordre. Puis cherche le mot qui a <b>tous ces sons</b>, au bon endroit.</p>
+<p>Les lettres muettes ne s'entendent pas mais s'écrivent : le <b>t</b> de chat, le <b>d</b> de canard.</p>`,
+  'phrases': `<p>Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>. Elle a un sens : on peut la dessiner.</p>
+<p>Lis la phrase en entier avant de choisir : un seul petit mot (« sous », « sur », « dans ») peut tout changer.</p>`,
+  /* ---------- CM1 ---------- */
+  'present': `<p>Au présent, les verbes en <b>-er</b> (1er groupe) se terminent par : -e, -es, -e, -ons, -ez, -ent. Je chante, tu chantes, ils chantent.</p>
+<p>Les verbes en <b>-ir</b> qui font -issons (2e groupe) : -is, -is, -it, -issons, -issez, -issent. Je finis, nous finissons.</p>
+<p>Être, avoir, aller, faire, dire, venir, prendre… sont irréguliers : ils s'apprennent par cœur.</p>`,
+  'homophones': `<p>Des mots qui se prononcent pareil mais ne s'écrivent pas pareil. L'astuce : <b>remplacer</b> pour vérifier.</p>
+<ul><li><b>a</b> / à : si on peut dire « avait », c'est a (verbe avoir). Sinon, à.</li>
+<li><b>est</b> / et : si on peut dire « était », c'est est. Si on peut dire « et puis », c'est et.</li>
+<li><b>sont</b> / son : « étaient » → sont ; « mon » → son.</li>
+<li><b>ont</b> / on : « avaient » → ont ; « il » → on.</li></ul>`,
+  'imparfait': `<p>L'imparfait raconte ce qui durait ou se répétait dans le passé : « Quand j'étais petit, je jouais au parc. »</p>
+<p>Ses terminaisons sont les mêmes pour tous les verbes : <b>-ais, -ais, -ait, -ions, -iez, -aient</b>. Nous finissions, ils allaient.</p>`,
+  'futur': `<p>Le futur dit ce qui va arriver. Pour la plupart des verbes, on garde l'infinitif et on ajoute : <b>-ai, -as, -a, -ons, -ez, -ont</b>. Je chanterai, nous finirons.</p>
+<p>Certains verbes changent de radical : être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai, venir → je viendrai, voir → je verrai.</p>`,
+  'passe-compose': `<p>Le passé composé a deux morceaux : l'auxiliaire <b>avoir</b> ou <b>être</b> au présent, et le participe passé. J'ai mangé, elle est partie.</p>
+<ul><li>Avec <b>être</b>, le participe s'accorde avec le sujet : elles sont venu<b>es</b>.</li>
+<li>Avec <b>avoir</b>, il ne s'accorde pas avec le sujet : elles ont mangé.</li></ul>
+<p>Participe en -é ou en -er ? Remplace par « vendu » : j'ai mangé (j'ai vendu) ✓.</p>`,
+  'nature': `<ul><li>Le <b>nom</b> désigne une personne, un animal, une chose ou une idée. On peut mettre « le », « la » ou « un » devant.</li>
+<li>Le <b>verbe</b> dit une action ou un état, et il se conjugue : on peut ajouter « hier » ou « demain » et il change.</li>
+<li>L'<b>adjectif</b> dit comment est le nom : un chat <b>noir</b>.</li>
+<li>Le <b>déterminant</b> est le petit mot devant le nom : le, une, mon, ces…</li></ul>`,
+  'sujet': `<p>Pour trouver le sujet, pose la question « <b>Qui est-ce qui</b> » ou « <b>Qu'est-ce qui</b> » devant le verbe.</p>
+<p>« Dans la cour, les enfants jouent. » Qui est-ce qui joue ? <b>Les enfants</b>. On peut aussi l'encadrer par « c'est… qui » : ce sont les enfants qui jouent.</p>
+<p>Le sujet commande le verbe : c'est lui qui décide de sa terminaison.</p>`,
+  'accords': `<p>Dans le groupe nominal, le <b>déterminant</b> et l'<b>adjectif</b> s'accordent avec le nom : même genre (masculin ou féminin) et même nombre (singulier ou pluriel).</p>
+<p>« un petit chat » → « des petit<b>s</b> chat<b>s</b> » ; « une petit<b>e</b> chatte » → « des petit<b>es</b> chatte<b>s</b> ».</p>
+<p>Astuce : trouve d'abord le nom, puis regarde son déterminant pour savoir s'il est au pluriel.</p>`,
+  'pluriel': `<p>Au pluriel, on ajoute en général un <b>s</b>. Mais :</p>
+<ul><li>-au, -eau, -eu prennent un <b>x</b> : des bateaux, des jeux (sauf pneus, bleus).</li>
+<li>-al devient <b>-aux</b> : un cheval, des chevaux (sauf bals, festivals, carnavals…).</li>
+<li>7 noms en -ou prennent un x : bijou, caillou, chou, genou, hibou, joujou, pou.</li>
+<li>Les noms finis par s, x ou z ne changent pas : un nez, des nez.</li></ul>`,
+  'synonymes': `<p>Les <b>synonymes</b> ont presque le même sens : content et joyeux. Ils évitent de répéter le même mot.</p>
+<p>Les <b>contraires</b> (ou antonymes) ont un sens opposé : grand et petit. On en fait souvent avec in-, im-, dé- ou mal- : possible → impossible, faire → défaire, heureux → malheureux.</p>`,
+  'alphabet': `<p>Pour ranger des mots, on regarde la 1re lettre. Si elle est pareille, on regarde la 2e, puis la 3e…</p>
+<p>« chat », « cheval », « chien » : c-h pareil, puis a avant e avant i. Dans le dictionnaire, c'est comme ça qu'on trouve vite un mot.</p>`
+};
+Object.assign(window.PLUS, {
+  /* ---------- CE1 ---------- */
+  'sons-ce1': `<ul><li><b>c</b> fait [k] devant a, o, u (car, col, cube) et [s] devant e, i (cerise, ici). Pour faire [s] devant a, o, u, on ajoute une cédille : <b>ç</b> (garçon, reçu).</li>
+<li><b>g</b> fait [g] devant a, o, u (gare) et [j] devant e, i (girafe). Pour faire [g] devant e, i : <b>gu</b> (bague). Pour faire [j] devant a, o : <b>ge</b> (pigeon).</li>
+<li>Entre deux voyelles, <b>s</b> fait [z] (rose) ; pour faire [s], on double : <b>ss</b> (poisson).</li>
+<li>Devant m, b, p, on écrit <b>m</b> au lieu de n : jambe, pompe, emmener.</li></ul>`,
+  'genre': `<p>Chaque nom a un <b>genre</b> : masculin (le, un) ou féminin (la, une). Le genre ne s'invente pas, il s'apprend avec le mot : dis « un » ou « une » devant pour l'entendre.</p>
+<p>Devant une voyelle ou un h muet, le et la deviennent <b>l'</b> : l'arbre, l'école, l'horloge.</p>`,
+  'singulier': `<p><b>Singulier</b> = un seul ; <b>pluriel</b> = plusieurs. C'est surtout le <b>déterminant</b> qui l'indique : le, la, un, une, mon (singulier) ; les, des, mes, ces, deux… (pluriel).</p>
+<p>Au pluriel, le nom prend souvent un s ou un x qu'on n'entend pas. Mais certains noms finissent déjà par s, x ou z : une souris, des souris.</p>`,
+  'present-ce1': `<p>Les verbes en -er : <b>-e, -es, -e, -ons, -ez, -ent</b>. Je joue, tu joues, il joue, nous jouons, vous jouez, ils jouent.</p>
+<p>À savoir par cœur :</p><ul><li>être : je suis, tu es, il est, nous sommes, vous êtes, ils sont</li><li>avoir : j'ai, tu as, il a, nous avons, vous avez, ils ont</li><li>aller : je vais, tu vas, il va, nous allons, vous allez, ils vont</li></ul>`,
+  'ponctuation': `<ul><li>Le <b>point</b> ( . ) termine une phrase qui raconte ou explique.</li>
+<li>Le <b>point d'interrogation</b> ( ? ) termine une question.</li>
+<li>Le <b>point d'exclamation</b> ( ! ) montre une émotion forte : joie, surprise, colère, ou un ordre.</li></ul>
+<p>Après chacun de ces points, la phrase suivante commence par une majuscule.</p>`,
+  'familles': `<p>Les mots d'une même <b>famille</b> sont construits à partir d'un même mot (le radical) et ont un <b>sens proche</b> : dent → dentiste, dentifrice.</p>
+<p>Attention aux mots qui se ressemblent seulement par le son ou l'écriture : « danse » n'a rien à voir avec les dents !</p>`,
+  'nature-ce1': `<ul><li>Le <b>nom</b> : on peut mettre le, la, un ou une devant (un lapin).</li>
+<li>Le <b>verbe</b> : il change avec le temps (il mange, il mangeait, il mangera).</li>
+<li>L'<b>adjectif</b> : il dit comment est le nom (un lapin <b>gris</b>) et s'accorde avec lui.</li></ul>`,
+  /* ---------- CM2 ---------- */
+  'passe-simple': `<p>Le passé simple est le temps des <b>récits</b> et des contes : « Il était une fois… Le prince <b>arriva</b>. »</p>
+<ul><li>Verbes en -er : il chant<b>a</b>, ils chant<b>èrent</b>.</li>
+<li>Verbes en -ir comme finir et beaucoup d'autres : il fin<b>it</b>, ils fin<b>irent</b> ; il pr<b>it</b>, il f<b>it</b>.</li>
+<li>Être, avoir, pouvoir : il f<b>ut</b>, il <b>eut</b>, il p<b>ut</b>. Venir : il v<b>int</b>, ils v<b>inrent</b>.</li></ul>`,
+  'temps': `<ul><li><b>Présent</b> : maintenant. <b>Futur</b> : plus tard (je chanterai).</li>
+<li><b>Imparfait</b> : une action qui dure ou se répète dans le passé (-ais, -ait, -aient).</li>
+<li><b>Passé composé</b> : en deux mots, auxiliaire + participe (j'ai fini, elle est partie).</li>
+<li><b>Passé simple</b> : en un seul mot, surtout dans les récits (il partit).</li></ul>`,
+  'homophones-cm2': `<ul><li><b>c'est</b> = cela est ; <b>s'est</b> devant un participe (il s'est levé) ; <b>ses</b> = les siens ; <b>ces</b> = ceux-là.</li>
+<li><b>là</b> = le lieu ; <b>l'a</b> = l'avait ; <b>la</b> devant un nom.</li>
+<li><b>leur</b> devant un verbe (je leur parle) ne prend jamais de s ; <b>leurs</b> devant un nom pluriel.</li>
+<li><b>quel(le)</b> devant un nom ; <b>qu'elle</b> si on peut dire « qu'il ».</li></ul>`,
+  'participe': `<p>Avec <b>être</b>, le participe passé s'accorde avec le sujet, comme un adjectif : elles sont venu<b>es</b>.</p>
+<p>Avec <b>avoir</b>, il ne s'accorde jamais avec le sujet : elles ont mangé.</p>
+<p>Pour trouver la lettre muette d'un participe, mets-le au féminin : pris → prise, écrit → écrite, fini → finie.</p>`,
+  'fonctions': `<ul><li><b>Sujet</b> : qui est-ce qui fait l'action ? Il commande l'accord du verbe.</li>
+<li><b>COD</b> (complément d'objet direct) : le verbe + quoi ? ou qui ?, sans préposition (il mange <i>une pomme</i>).</li>
+<li><b>COI</b> (indirect) : relié au verbe par à ou de (il parle <i>à son ami</i>).</li>
+<li><b>Complément circonstanciel</b> : où, quand, comment. On peut le déplacer ou le supprimer.</li></ul>`,
+  'derives': `<p>Un <b>préfixe</b> se met avant le radical et change le sens : re- (de nouveau), in-/im- (le contraire), pré- (avant).</p>
+<p>Un <b>suffixe</b> se met après : -ette (petit), -able (qu'on peut), -ier (l'arbre ou le métier), -ment (un adverbe : la manière).</p>
+<p>Adverbes : adjectif au féminin + -ment (douce → doucement). Les adjectifs en -ent font -emment, en -ant font -amment (prudemment, vaillamment).</p>`
+});
