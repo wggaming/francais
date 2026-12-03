@@ -15,3 +15,10 @@
 - [La carte de France](https://geographie.wagramconseil.fr/): Régions, fleuves et montagnes.
 - [La frise d'histoire](https://histoire.wagramconseil.fr/): Les dates du CM1 et du CM2.
 - [Tous nos jeux pour réviser](https://jeux.wagramconseil.fr/nos-jeux.html): la liste complète, classe par classe, et les prix.
+
+## Par classe
+- [Jeux de français CP](https://francais.wagramconseil.fr/francais-cp.html): ce qu'on révise en CP et le lien pour jouer.
+- [Jeux de français CE1](https://francais.wagramconseil.fr/francais-ce1.html): ce qu'on révise en CE1 et le lien pour jouer.
+- [Jeux de français CE2](https://francais.wagramconseil.fr/francais-ce2.html): ce qu'on révise en CE2 et le lien pour jouer.
+- [Jeux de français CM1](https://francais.wagramconseil.fr/francais-cm1.html): ce qu'on révise en CM1 et le lien pour jouer.
+- [Jeux de français CM2](https://francais.wagramconseil.fr/francais-cm2.html): ce qu'on révise en CM2 et le lien pour jouer.
