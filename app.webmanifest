@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Français du CP au CM2",
+  "short_name": "Français",
+  "description": "Des jeux de français pour le CP (sons, lettres, syllabes, mots, phrases, avec la voix), le CE1 (c/ç, g/gu, genre, nombre, présent, ponctuation), le CM1 et le CM2 (conjugaison dont le passé simple, homophones, accords, fonctions, vocabulaire). Sur téléphone et tablette.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff7e8",
+  "theme_color": "#fff7e8",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
