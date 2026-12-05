@@ -121,3 +121,25 @@ Object.assign(window.PLUS, {
 <li><b>Exclamative</b> : elle montre une émotion. Point d'exclamation.</li>
 <li><b>Injonctive</b> : elle donne un ordre ou un conseil (« Range ta chambre. »).</li></ul>`
 });
+
+Object.assign(window.PLUS, {
+  /* ---------- nouveaux jeux CP et CM1 ---------- */
+  'interrogative-cp': `<p>Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>.</p>
+<p>Quand elle <b>pose une question</b>, elle finit par un <b>point d'interrogation ?</b> Souvent, elle commence par un mot qui interroge : où, qui, quand, comment, pourquoi, est-ce que…</p>`,
+  'un-une': `<p>Devant un nom, on met un petit mot : le <b>déterminant</b>.</p>
+<ul><li><b>un</b> pour un mot masculin : un chat, un vélo ;</li>
+<li><b>une</b> pour un mot féminin : une pomme, une maison ;</li>
+<li><b>des</b> quand il y en a plusieurs (pluriel) : des chats, des pommes. Le nom prend souvent un <b>s</b>.</li></ul>`,
+  'interrogative': `<p>Une phrase interrogative pose une question et finit par un <b>point d'interrogation</b>. On peut l'écrire de trois façons :</p>
+<ul><li>avec l'intonation (à l'oral) : Tu viens ?</li>
+<li>avec <b>est-ce que</b> : Est-ce que tu viens ? (est-ce qu' devant une voyelle) ;</li>
+<li>avec l'<b>inversion du sujet</b> : Viens-tu ? Le sujet passe après le verbe, avec un trait d'union. Si le verbe finit par une voyelle devant il, elle ou on, on ajoute <b>-t-</b> : A-t-il faim ? Va-t-elle à la piscine ?</li></ul>
+<p>Les mots interrogatifs : <b>où</b> (lieu), <b>quand</b> (moment), <b>qui</b> (personne), <b>comment</b> (manière), <b>pourquoi</b> (cause), <b>combien</b> (quantité), <b>quel, quelle</b> (accordé avec le nom).</p>`,
+  'formes-phrases': `<p>Il y a trois <b>types</b> de phrases :</p>
+<ul><li><b>déclarative</b> : elle donne une information (Le chat dort.) ;</li>
+<li><b>interrogative</b> : elle pose une question (Le chat dort-il ?) ;</li>
+<li><b>impérative</b> : elle donne un ordre ou un conseil (Dors !).</li></ul>
+<p>Chaque phrase peut aussi prendre une <b>forme</b> : <b>négative</b> (ne… pas, ne… jamais, ne… plus) ou <b>exclamative</b>, quand elle exprime une émotion et finit par un point d'exclamation.</p>`,
+  'complements': `<p>Le <b>complément d'objet</b> complète le verbe : on ne peut ni le déplacer ni le supprimer (Léa mange <i>une pomme</i>). Il répond à la question « quoi ? » ou « qui ? » posée après le verbe.</p>
+<p>Le <b>complément circonstanciel</b> donne une précision sur le lieu, le moment ou la manière : on peut le <b>déplacer</b> ou le <b>supprimer</b> (<i>Le matin</i>, je bois du lait → Je bois du lait <i>le matin</i>).</p>`
+});
