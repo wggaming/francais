@@ -158,5 +158,23 @@ Object.assign(window.PLUS, {
   'negation': `<p>La négation a deux morceaux : <b>ne… pas</b>, <b>ne… jamais</b>, <b>ne… plus</b>. Au passé composé, ils entourent l'auxiliaire : il <b>n'</b>a <b>pas</b> mangé ; elle <b>n'</b>est <b>jamais</b> venue.</p>
 <p>À l'oral, on oublie souvent le « ne » : à l'écrit, il est obligatoire.</p>`,
   'polysemie': `<p>Beaucoup de mots ont plusieurs sens : une <b>feuille</b> d'arbre ou de papier, une <b>pièce</b> de monnaie ou de la maison.</p>
-<p>Pour trouver le bon sens, on lit toute la phrase : les autres mots donnent l'indice.</p>`
+<p>Pour trouver le bon sens, on lit toute la phrase : les autres mots donnent l'indice.</p>`,
+  'plus-que-parfait': `<p>Le <b>plus-que-parfait</b> raconte une action passée qui a eu lieu <b>avant</b> une autre action passée : « Quand je suis arrivé, le film avait commencé. »</p>
+<p>On le forme avec l'auxiliaire avoir ou être <b>à l'imparfait</b> + le participe passé : il avait fini, elles étaient parties (avec être, on accorde avec le sujet).</p>`,
+  'attribut': `<p>L'<b>attribut du sujet</b> dit comment est le sujet. Il est relié au sujet par un <b>verbe d'état</b> : être, sembler, devenir, paraître, rester. « La soupe est chaude. »</p>
+<p>L'<b>épithète</b> est collé au nom (une soupe chaude) ; le <b>COD</b> suit un verbe d'action (Léa mange la soupe).</p>`,
+  'complement-nom': `<p>Le <b>complément du nom</b> complète un nom pour le préciser : le vélo <b>de mon frère</b>, une tarte <b>aux pommes</b>, une robe <b>en soie</b>.</p>
+<p>Il commence le plus souvent par une préposition : de, à, en, du, des, aux…</p>`,
+  'phrase-complexe': `<p>Pour savoir si une phrase est simple ou complexe, on compte ses <b>verbes conjugués</b>.</p>
+<ul><li>Un seul verbe conjugué : phrase <b>simple</b> (« Je veux jouer » : jouer est à l'infinitif).</li>
+<li>Plusieurs verbes conjugués : phrase <b>complexe</b>, avec plusieurs propositions (« Je mange quand j'ai faim »).</li></ul>`,
+  'cc-sens': `<p>Le complément circonstanciel donne une précision sur l'action. On trouve son sens avec une question :</p>
+<ul><li><b>Quand ?</b> temps : ce matin, en 1789.</li><li><b>Où ?</b> lieu : dans la cour.</li>
+<li><b>Pourquoi ?</b> cause : à cause de la pluie, parce qu'il est tombé.</li><li><b>Comment ?</b> manière : lentement, avec douceur.</li></ul>`,
+  'sujet-inverse': `<p>Le sujet est parfois placé <b>après le verbe</b> : dans les questions (Où vas-tu ?), après une parole rapportée (« Bonjour ! » dit la maîtresse) ou quand la phrase commence par un lieu (Dans la forêt vivait un loup).</p>
+<p>Le verbe s'accorde toujours avec son sujet, même placé après : Dans le ciel brill<b>ent</b> les étoiles.</p>`,
+  'en-y': `<p><b>en</b> remplace un groupe introduit par <b>de</b> (du, de la, des) ou une quantité : Je mange de la soupe → J'en mange. Elle a trois chats → Elle en a trois.</p>
+<p><b>y</b> remplace un lieu, ou une chose introduite par <b>à</b> : Je vais au marché → J'y vais. Tu penses à ton anniversaire → Tu y penses.</p>`,
+  'dictionnaire': `<p>Quand deux mots commencent par les mêmes lettres, on compare la <b>première lettre différente</b> : parachute vient avant parapluie (c avant p).</p>
+<p>Après le mot, le dictionnaire donne sa nature en abrégé : n. m. (nom masculin), n. f. (nom féminin), adj. (adjectif), v. (verbe), adv. (adverbe).</p>`
 });
