@@ -176,5 +176,12 @@ Object.assign(window.PLUS, {
   'en-y': `<p><b>en</b> remplace un groupe introduit par <b>de</b> (du, de la, des) ou une quantité : Je mange de la soupe → J'en mange. Elle a trois chats → Elle en a trois.</p>
 <p><b>y</b> remplace un lieu, ou une chose introduite par <b>à</b> : Je vais au marché → J'y vais. Tu penses à ton anniversaire → Tu y penses.</p>`,
   'dictionnaire': `<p>Quand deux mots commencent par les mêmes lettres, on compare la <b>première lettre différente</b> : parachute vient avant parapluie (c avant p).</p>
-<p>Après le mot, le dictionnaire donne sa nature en abrégé : n. m. (nom masculin), n. f. (nom féminin), adj. (adjectif), v. (verbe), adv. (adverbe).</p>`
+<p>Après le mot, le dictionnaire donne sa nature en abrégé : n. m. (nom masculin), n. f. (nom féminin), adj. (adjectif), v. (verbe), adv. (adverbe).</p>`,
+  'majuscules-cp': `<p>Chaque lettre a une <b>minuscule</b> (petite lettre) et une <b>majuscule</b> (grande lettre) : a et A, b et B, d et D. On met une majuscule au début d'une phrase et au début d'un prénom.</p>`,
+  'mots-outils': `<p>Certains petits mots reviennent dans presque toutes les phrases : le, la, les, un, une, il, elle, dans, avec, sur, sous, mais, pour, qui… Les reconnaître d'un coup d'œil aide à lire plus vite.</p>`,
+  'phrase-ecrite': `<p>Une phrase commence par une <b>majuscule</b> et se termine par un <b>point</b> : « Le chat dort. »</p>`,
+  'intrus': `<p>On range les mots par familles : les fruits, les animaux, les vêtements, les moyens de transport… L'<b>intrus</b> est le mot qui n'appartient pas à la même famille que les autres.</p>`,
+  'contraires-cp': `<p>Le <b>contraire</b> d'un mot dit l'inverse : grand et petit, chaud et froid, ouvert et fermé, monter et descendre.</p>`,
+  'rimes': `<p>Deux mots <b>riment</b> quand ils finissent par le même son : chat et rat, bateau et gâteau, lapin et sapin. Pour vérifier, on dit les deux mots à voix haute et on écoute la fin.</p>`,
+  'comprendre-cp': `<p>Pour répondre à une question sur une histoire, on relit la phrase et on cherche le mot qui répond : <b>qui</b> (une personne, un animal), <b>où</b> (un lieu), <b>combien</b> (un nombre), <b>pourquoi</b> (une raison).</p>`
 });
