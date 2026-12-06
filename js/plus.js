@@ -141,5 +141,22 @@ Object.assign(window.PLUS, {
 <li><b>impérative</b> : elle donne un ordre ou un conseil (Dors !).</li></ul>
 <p>Chaque phrase peut aussi prendre une <b>forme</b> : <b>négative</b> (ne… pas, ne… jamais, ne… plus) ou <b>exclamative</b>, quand elle exprime une émotion et finit par un point d'exclamation.</p>`,
   'complements': `<p>Le <b>complément d'objet</b> complète le verbe : on ne peut ni le déplacer ni le supprimer (Léa mange <i>une pomme</i>). Il répond à la question « quoi ? » ou « qui ? » posée après le verbe.</p>
-<p>Le <b>complément circonstanciel</b> donne une précision sur le lieu, le moment ou la manière : on peut le <b>déplacer</b> ou le <b>supprimer</b> (<i>Le matin</i>, je bois du lait → Je bois du lait <i>le matin</i>).</p>`
+<p>Le <b>complément circonstanciel</b> donne une précision sur le lieu, le moment ou la manière : on peut le <b>déplacer</b> ou le <b>supprimer</b> (<i>Le matin</i>, je bois du lait → Je bois du lait <i>le matin</i>).</p>`,
+
+  /* ---------- CM1 : nouveaux jeux (06/12) ---------- */
+  'pronoms': `<p>Le pronom remplace un groupe nominal pour éviter de le répéter. Sujet : je, tu, il, elle, on, nous, vous, ils, elles.</p>
+<p>Complément : <b>le, la, l', les</b> (on regarde quelqu'un ou quelque chose) ; <b>lui, leur</b> (on parle à quelqu'un). Le pronom complément se place devant le verbe : je <b>le</b> regarde, je <b>leur</b> parle.</p>`,
+  'groupe-nominal': `<p>Le groupe nominal est construit autour d'un nom, le <b>nom noyau</b>. Autour de lui : un déterminant (le, mon, ces…) et parfois des adjectifs (petit, vert…).</p>
+<p>C'est le nom noyau qui commande les accords : <b>ces</b> petit<b>es</b> maison<b>s</b> blanch<b>es</b>.</p>`,
+  'determinants': `<ul><li>Articles définis : le, la, l', les. Articles indéfinis : un, une, des.</li><li>Possessifs : mon, ton, son, notre, votre, leur (et ma, mes, nos, leurs…).</li><li>Démonstratifs : ce, cet, cette, ces.</li></ul>
+<p>Devant un nom masculin qui commence par une voyelle ou un h muet, on écrit <b>cet</b> : cet arbre, cet homme.</p>`,
+  'pp-etre': `<p>Avec l'auxiliaire <b>être</b>, le participe passé s'accorde avec le sujet, comme un adjectif.</p>
+<p>Il est parti, elle est parti<b>e</b>, ils sont parti<b>s</b>, elles sont parti<b>es</b>. Astuce : remplace par un verbe du 3e groupe (prendre → pris) pour entendre la différence.</p>`,
+  'radical': `<ul><li>-cer : ç devant a et o (nous commençons, il lançait).</li><li>-ger : ge devant a et o (nous mangeons, il nageait).</li><li>appeler, jeter : on double la consonne devant un e muet (il appelle, elle jette).</li><li>acheter, geler, lever, peser, répéter : accent grave devant un e muet (il achète, il répète).</li><li>-oyer, -uyer : y devient i devant un e muet (il nettoie, tu essuies).</li></ul>`,
+  'mots-invariables': `<p>Les mots invariables ne changent jamais : mais, ou, et, donc, or, ni, car (conjonctions de coordination), et les adverbes comme souvent, toujours, très, vite, hier.</p>
+<p>« Car » donne la cause, « donc » la conséquence, « mais » une opposition, « ou » un choix.</p>`,
+  'negation': `<p>La négation a deux morceaux : <b>ne… pas</b>, <b>ne… jamais</b>, <b>ne… plus</b>. Au passé composé, ils entourent l'auxiliaire : il <b>n'</b>a <b>pas</b> mangé ; elle <b>n'</b>est <b>jamais</b> venue.</p>
+<p>À l'oral, on oublie souvent le « ne » : à l'écrit, il est obligatoire.</p>`,
+  'polysemie': `<p>Beaucoup de mots ont plusieurs sens : une <b>feuille</b> d'arbre ou de papier, une <b>pièce</b> de monnaie ou de la maison.</p>
+<p>Pour trouver le bon sens, on lit toute la phrase : les autres mots donnent l'indice.</p>`
 });

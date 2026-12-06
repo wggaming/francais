@@ -167,8 +167,8 @@
     return { cle: 'av' + s[0] + v[0], vis: '<span class="ph">' + esc(ph) + ' <span class="petit">(' + v[0] + ')</span></span>', q: 'Choisis le verbe bien accordé.', rep: f, choix: R.qcm(f, R.mel(leurres), 3).map(lettre), cols: 3,
       expl: '« ' + esc(s[0]) + ' »' + (s[0].toLowerCase() === s[2] ? '' : ' = ' + s[2]) + ' : <b>' + esc(s[0] + ' ' + f + ' ' + v[1]) + '.</b>' };
   }
-  var SUJ_PP = [['Les filles', 'fp', 'féminin pluriel'], ['Ma tante', 'f', 'féminin singulier'], ['Mon oncle', 'm', 'masculin singulier'], ['Les garçons', 'mp', 'masculin pluriel'], ['Léa', 'f', 'féminin singulier'], ['Tom', 'm', 'masculin singulier'], ['Mes cousines', 'fp', 'féminin pluriel'], ['Nos amis', 'mp', 'masculin pluriel']];
-  var PP_ETRE = [['partir', 'parti'], ['arriver', 'arrivé'], ['venir', 'venu'], ['tomber', 'tombé'], ['rester', 'resté'], ['aller', 'allé'], ['entrer', 'entré'], ['sortir', 'sorti']];
+  var SUJ_PP = [['Les filles', 'fp', 'féminin pluriel'], ['Ma tante', 'f', 'féminin singulier'], ['Mon oncle', 'm', 'masculin singulier'], ['Les garçons', 'mp', 'masculin pluriel'], ['Léa', 'f', 'féminin singulier'], ['Tom', 'm', 'masculin singulier'], ['Mes cousines', 'fp', 'féminin pluriel'], ['Nos amis', 'mp', 'masculin pluriel'], ['Ma voisine', 'f', 'féminin singulier'], ['Le maître', 'm', 'masculin singulier'], ['Mes grands-parents', 'mp', 'masculin pluriel'], ['Nos voisines', 'fp', 'féminin pluriel']];
+  var PP_ETRE = [['partir', 'parti'], ['arriver', 'arrivé'], ['venir', 'venu'], ['tomber', 'tombé'], ['rester', 'resté'], ['aller', 'allé'], ['entrer', 'entré'], ['sortir', 'sorti'], ['monter', 'monté'], ['descendre', 'descendu'], ['rentrer', 'rentré'], ['revenir', 'revenu'], ['passer', 'passé']];
   var PP_AVOIR = [['manger', 'mangé'], ['finir', 'fini'], ['chanter', 'chanté'], ['jouer', 'joué'], ['dormir', 'dormi'], ['voir', 'vu'], ['lire', 'lu'], ['réussir', 'réussi']];
   function genPP(R) {
     var s = R.un(SUJ_PP), etre = R.ent(0, 1), v = R.un(etre ? PP_ETRE : PP_AVOIR), pl = s[1].length > 1, fem = s[1][0] === 'f';
@@ -186,6 +186,122 @@
       expl: { 'présent': 'Le présent : maintenant.', imparfait: 'Imparfait : terminaisons -ais, -ait, -ions, -iez, -aient.', futur: 'Futur : on entend l\'infinitif (ou son radical) + -ai, -as, -a, -ons, -ez, -ont.', 'passé composé': 'Passé composé : auxiliaire avoir ou être + participe passé.' }[nom] };
   }
 
+  /* ---------- CM1 (06/12, « étoffe les jeux, surtout ceux du CM1 ») : programme de français du cycle 3 (2025) ---------- */
+  var PRONOMS = [
+    ['<mark>Les enfants</mark> jouent au ballon.', 'Ils jouent au ballon.', ['Elles jouent au ballon.', 'Il joue au ballon.', 'Nous jouons au ballon.'], '« Les enfants » : plusieurs, au masculin → ils.'],
+    ['<mark>Ma grand-mère</mark> prépare une tarte.', 'Elle prépare une tarte.', ['Il prépare une tarte.', 'Elles préparent une tarte.', 'On prépare une tarte.'], '« Ma grand-mère » : une seule personne, au féminin → elle.'],
+    ['<mark>Léa et moi</mark> partons en vacances.', 'Nous partons en vacances.', ['Ils partent en vacances.', 'Elles partent en vacances.', 'Vous partez en vacances.'], '« Léa et moi » : moi + une autre personne → nous.'],
+    ['<mark>Tom et Lucas</mark> font du vélo.', 'Ils font du vélo.', ['Il fait du vélo.', 'Elles font du vélo.', 'Nous faisons du vélo.'], '« Tom et Lucas » : deux garçons → ils.'],
+    ['<mark>Mes cousines</mark> arrivent ce soir.', 'Elles arrivent ce soir.', ['Ils arrivent ce soir.', 'Elle arrive ce soir.', 'Vous arrivez ce soir.'], '« Mes cousines » : plusieurs, au féminin → elles.'],
+    ['<mark>Le facteur</mark> apporte le courrier.', 'Il apporte le courrier.', ['Elle apporte le courrier.', 'Ils apportent le courrier.', 'On apporte le courrier.'], '« Le facteur » : un seul, au masculin → il.'],
+    ['<mark>Toi et ta sœur</mark> chantez bien.', 'Vous chantez bien.', ['Elles chantent bien.', 'Nous chantons bien.', 'Ils chantent bien.'], '« Toi et ta sœur » : toi + une autre personne → vous.'],
+    ['<mark>Mon père et ma mère</mark> travaillent.', 'Ils travaillent.', ['Elles travaillent.', 'Il travaille.', 'Nous travaillons.'], 'Un nom masculin et un nom féminin ensemble → ils.'],
+    ['<mark>Les filles</mark> dansent dans la cour.', 'Elles dansent dans la cour.', ['Ils dansent dans la cour.', 'Elle danse dans la cour.', 'Vous dansez dans la cour.'], '« Les filles » : plusieurs, au féminin → elles.'],
+    ['<mark>Le vent</mark> souffle fort.', 'Il souffle fort.', ['Elle souffle fort.', 'Ils soufflent fort.', 'On souffle fort.'], '« Le vent » : masculin singulier → il.'],
+    ['<mark>La neige</mark> tombe sur la ville.', 'Elle tombe sur la ville.', ['Il tombe sur la ville.', 'Elles tombent sur la ville.', 'Ils tombent sur la ville.'], '« La neige » : féminin singulier → elle.'],
+    ['Je regarde <mark>le film</mark>.', 'Je le regarde.', ['Je la regarde.', 'Je les regarde.', 'Je lui parle.'], '« Le film » est le COD (masculin singulier) : on le remplace par « le », placé devant le verbe.'],
+    ['Paul mange <mark>les cerises</mark>.', 'Paul les mange.', ['Paul la mange.', 'Paul le mange.', 'Paul leur parle.'], '« Les cerises » : COD au pluriel → « les », devant le verbe.'],
+    ['Le chat chasse <mark>la souris</mark>.', 'Le chat la chasse.', ['Le chat le chasse.', 'Le chat les chasse.', 'Le chat lui parle.'], '« La souris » : COD féminin singulier → « la », devant le verbe.'],
+    ['Tu ranges <mark>tes jouets</mark>.', 'Tu les ranges.', ['Tu le ranges.', 'Tu la ranges.', 'Tu leur parles.'], '« Tes jouets » : COD au pluriel → « les ».'],
+    ['Nous attendons <mark>la maîtresse</mark>.', 'Nous l\'attendons.', ['Nous les attendons.', 'Elle nous attend.', 'Nous lui parlons.'], '« La maîtresse » : COD → « la », qui devient « l\' » devant une voyelle : nous l\'attendons.'],
+    ['Maman appelle <mark>mon frère</mark>.', 'Maman l\'appelle.', ['Maman les appelle.', 'Mon frère l\'appelle.', 'Maman lui parle.'], '« Mon frère » : COD → « le », qui devient « l\' » devant une voyelle.'],
+    ['Nous lavons <mark>la voiture</mark>.', 'Nous la lavons.', ['Nous le lavons.', 'Nous les lavons.', 'Nous lui parlons.'], '« La voiture » : COD féminin singulier → « la ».'],
+    ['Tu prends <mark>tes crayons</mark>.', 'Tu les prends.', ['Tu le prends.', 'Tu la prends.', 'Tu leur parles.'], '« Tes crayons » : COD au pluriel → « les ».'],
+    ['Je donne un os <mark>au chien</mark>.', 'Je lui donne un os.', ['Je leur donne un os.', 'Je le donne.', 'Il me donne un os.'], '« Au chien » : on donne à quelqu\'un (un seul) → « lui ».'],
+    ['Léo parle <mark>à ses parents</mark>.', 'Léo leur parle.', ['Léo lui parle.', 'Ses parents lui parlent.', 'Léo les regarde.'], '« À ses parents » : on parle à plusieurs personnes → « leur ».'],
+    ['Il écrit <mark>à sa grand-mère</mark>.', 'Il lui écrit.', ['Il leur écrit.', 'Il l\'écrit.', 'Elle lui écrit.'], '« À sa grand-mère » : on écrit à quelqu\'un (une seule personne) → « lui ».'],
+    ['Je téléphone <mark>à mes amis</mark>.', 'Je leur téléphone.', ['Je lui téléphone.', 'Ils me téléphonent.', 'Je les regarde.'], '« À mes amis » : à plusieurs personnes → « leur ».'],
+    ['Tu écoutes <mark>la radio</mark>.', 'Tu l\'écoutes.', ['Tu les écoutes.', 'Elle t\'écoute.', 'Tu lui parles.'], '« La radio » : COD → « la », qui devient « l\' » devant une voyelle.']];
+  /* Groupe nominal : déterminant (+ adjectif avant) + nom noyau (+ adjectif après) */
+  var DET_NOMS = [['cartable', 'cartables', 'm'], ['trousse', 'trousses', 'f'], ['livre', 'livres', 'm'], ['gomme', 'gommes', 'f'], ['vélo', 'vélos', 'm'], ['maison', 'maisons', 'f'], ['jardin', 'jardins', 'm'], ['robe', 'robes', 'f'], ['chien', 'chiens', 'm'], ['fenêtre', 'fenêtres', 'f'], ['chat', 'chats', 'm'], ['voiture', 'voitures', 'f'], ['ballon', 'ballons', 'm'], ['fleur', 'fleurs', 'f'], ['manteau', 'manteaux', 'm'], ['chemise', 'chemises', 'f'], ['bateau', 'bateaux', 'm'], ['poupée', 'poupées', 'f']];
+  var DETS = { 'article défini': [['le', 'la', 'les']], 'article indéfini': [['un', 'une', 'des']], 'déterminant possessif': [['mon', 'ma', 'mes'], ['ton', 'ta', 'tes'], ['son', 'sa', 'ses'], ['notre', 'notre', 'nos'], ['votre', 'votre', 'vos'], ['leur', 'leur', 'leurs']], 'déterminant démonstratif': [['ce', 'cette', 'ces']] };
+  var DET_EXPL = { 'article défini': 'le, la, l\', les : on parle d\'une chose précise, connue.', 'article indéfini': 'un, une, des : on parle d\'une chose quelconque, pas encore connue.', 'déterminant possessif': 'mon, ton, son, notre, leur… : il dit à qui est la chose.', 'déterminant démonstratif': 'ce, cet, cette, ces : il montre la chose.' };
+  var CE_CET = [['… arbre', 'cet', ['ce', 'cette']], ['… oiseau', 'cet', ['ce', 'cette']], ['… éléphant', 'cet', ['ce', 'cette']], ['… ami', 'cet', ['ce', 'cette']], ['… amie', 'cette', ['cet', 'ce']], ['… avion', 'cet', ['ce', 'cette']], ['… école', 'cette', ['cet', 'ce']], ['… enfant', 'cet', ['ce', 'cette']], ['… garçon', 'ce', ['cet', 'cette']], ['… histoire', 'cette', ['cet', 'ce']], ['… hiver', 'cet', ['ce', 'cette']], ['… image', 'cette', ['cet', 'ce']], ['… stylo', 'ce', ['cet', 'cette']], ['… orange', 'cette', ['cet', 'ce']], ['… été', 'cet', ['ce', 'cette']], ['… homme', 'cet', ['ce', 'cette']]];
+  function gnAleatoire(R) {
+    var n = R.un(DET_NOMS), a1 = R.un(ADJ.filter(function (x) { return AVANT[x[0]]; })), a2 = R.un(ADJ.filter(function (x) { return !AVANT[x[0]]; })), pl = R.ent(0, 1), f = n[2] === 'f', i = (f ? 1 : 0) + (pl ? 2 : 0);
+    var det = pl ? R.un(['les', 'des', 'mes', 'ces', 'nos']) : f ? R.un(['la', 'une', 'ma', 'cette', 'sa']) : R.un(['le', 'un', 'mon', 'ce', 'son']), t = R.ent(0, 2);
+    if (pl && det === 'des' && t !== 1) det = 'les'; /* « des » devient « de » devant un adjectif : on l'évite */
+    var mots = [det].concat(t !== 1 ? [a1[i]] : [], [pl ? n[1] : n[0]], t !== 0 ? [a2[i]] : []);
+    return { mots: mots, nom: pl ? n[1] : n[0], adj: [t !== 1 ? a1[i] : null, t !== 0 ? a2[i] : null].filter(Boolean), det: det };
+  }
+  /* Radical des verbes du 1er groupe : -cer, -ger, -eler, -eter, é/è, -yer */
+  var RADICAL = [
+    ['Nous (manger) … à la cantine.', 'mangeons', ['mangons', 'manjons'], 'Avec -ger, on garde le e devant o pour garder le son [j] : nous mangeons.'],
+    ['Nous (commencer) … la leçon.', 'commençons', ['commencons', 'commenssons'], 'Avec -cer, on met une cédille devant o pour garder le son [s] : nous commençons.'],
+    ['Nous (nager) … dans le lac.', 'nageons', ['nagons', 'najons'], 'Avec -ger, on garde le e devant o : nous nageons.'],
+    ['Nous (avancer) … doucement.', 'avançons', ['avancons', 'avanssons'], 'Avec -cer, ç devant o : nous avançons.'],
+    ['Nous (ranger) … nos affaires.', 'rangeons', ['rangons', 'ranjons'], 'Avec -ger, on garde le e devant o : nous rangeons.'],
+    ['Nous (lancer) … la balle.', 'lançons', ['lancons', 'lanssons'], 'Avec -cer, ç devant o : nous lançons.'],
+    ['Autrefois, je (nager) … dans la rivière.', 'nageais', ['nagais', 'najais'], 'À l\'imparfait, -ger garde le e devant a : je nageais.'],
+    ['Avant, tu (lancer) … mal la balle.', 'lançais', ['lancais', 'lanssais'], 'À l\'imparfait, -cer prend une cédille devant a : tu lançais.'],
+    ['Quand il était petit, il (bouger) … tout le temps.', 'bougeait', ['bougait', 'boujait'], 'Avec -ger, on garde le e devant a : il bougeait.'],
+    ['Autrefois, elle (placer) … les chaises en rond.', 'plaçait', ['placait', 'plassait'], 'Avec -cer, ç devant a : elle plaçait.'],
+    ['Il (appeler) … son chien.', 'appelle', ['appele', 'apelle'], 'Appeler double le l devant un e muet : il appelle.'],
+    ['Nous (appeler) … le médecin.', 'appelons', ['appellons', 'apelons'], 'Devant -ons, il n\'y a pas de e muet : un seul l, nous appelons.'],
+    ['Elle (jeter) … le papier à la poubelle.', 'jette', ['jete', 'jète'], 'Jeter double le t devant un e muet : elle jette.'],
+    ['Vous (jeter) … les épluchures.', 'jetez', ['jettez', 'jètez'], 'Devant -ez, un seul t : vous jetez.'],
+    ['Il (acheter) … du pain.', 'achète', ['achette', 'achete'], 'Acheter ne double pas le t : il prend un accent grave, il achète.'],
+    ['Tu (geler) … dehors !', 'gèles', ['gelles', 'geles'], 'Geler prend un accent grave devant un e muet : tu gèles.'],
+    ['Elle (lever) … la main.', 'lève', ['leve', 'lèvent'], 'Lever : le e devient è devant une syllabe muette, elle lève.'],
+    ['Je (peser) … les pommes.', 'pèse', ['pese', 'pèses'], 'Peser : le e devient è devant une syllabe muette, je pèse.'],
+    ['Il (répéter) … la question.', 'répète', ['répéte', 'répètte'], 'Répéter : le é devient è devant une syllabe muette, il répète.'],
+    ['Nous (répéter) … la chanson.', 'répétons', ['répètons', 'répettons'], 'Devant -ons, on garde le é : nous répétons.'],
+    ['Elle (espérer) … gagner.', 'espère', ['espére', 'espérre'], 'Espérer : le é devient è devant une syllabe muette, elle espère.'],
+    ['Il (nettoyer) … sa chambre.', 'nettoie', ['nettoye', 'nettoit'], 'Les verbes en -oyer changent le y en i devant un e muet : il nettoie.'],
+    ['Nous (nettoyer) … la classe.', 'nettoyons', ['nettoions', 'netoyons'], 'Devant -ons, on garde le y : nous nettoyons.'],
+    ['Elle (envoyer) … une lettre.', 'envoie', ['envoye', 'envoit'], 'Les verbes en -oyer changent le y en i devant un e muet : elle envoie.'],
+    ['Tu (essuyer) … la table.', 'essuies', ['essuyes', 'essuis'], 'Les verbes en -uyer changent le y en i devant un e muet : tu essuies.'],
+    ['Ils (employer) … des ciseaux.', 'emploient', ['employent', 'emploit'], 'Les verbes en -oyer changent le y en i devant un e muet : ils emploient.'],
+    ['Demain, il (appeler) … sa grand-mère.', 'appellera', ['appelera', 'apellera'], 'Au futur aussi, appeler double le l : il appellera.'],
+    ['Demain, nous (nettoyer) … le jardin.', 'nettoierons', ['nettoyerons', 'nettoyrons'], 'Au futur, le y devient i : nous nettoierons.'],
+    ['Demain, tu (acheter) … des fruits.', 'achèteras', ['acheteras', 'achetteras'], 'Au futur, acheter prend un accent grave : tu achèteras.'],
+    ['Demain, elle (jeter) … les vieux journaux.', 'jettera', ['jetera', 'jètera'], 'Au futur aussi, jeter double le t : elle jettera.']];
+  var COORD = [
+    ['Il pleut, … je prends mon parapluie.', 'donc', ['mais', 'car'], '« Donc » annonce une conséquence.'],
+    ['Je prends mon parapluie … il pleut.', 'car', ['donc', 'ou'], '« Car » annonce une cause : la raison.'],
+    ['Veux-tu du lait … du jus d\'orange ?', 'ou', ['et', 'car'], '« Ou » propose un choix.'],
+    ['Il voulait sortir, … il pleuvait trop fort.', 'mais', ['donc', 'et'], '« Mais » marque une opposition.'],
+    ['Je n\'aime ni les épinards … les choux.', 'ni', ['et', 'ou'], '« Ni… ni… » : on refuse les deux.'],
+    ['Le chat a faim, … il miaule.', 'donc', ['mais', 'ni'], '« Donc » annonce une conséquence.'],
+    ['Il est fatigué … il a couru longtemps.', 'car', ['donc', 'ni'], '« Car » annonce une cause.'],
+    ['La maîtresse est sévère … juste.', 'mais', ['car', 'ni'], '« Mais » oppose deux idées.'],
+    ['Prends ton manteau, … il fait froid dehors.', 'car', ['donc', 'ou'], '« Car » donne la raison.'],
+    ['Elle a bien révisé, … elle a réussi son contrôle.', 'donc', ['car', 'ni'], '« Donc » annonce une conséquence.'],
+    ['Tu peux venir à pied … à vélo.', 'ou', ['ni', 'car'], '« Ou » propose un choix.'],
+    ['Le lion … le tigre sont des félins.', 'et', ['ou', 'donc'], '« Et » ajoute.'],
+    ['J\'ai cherché partout, … je n\'ai rien trouvé.', 'mais', ['car', 'donc'], '« Mais » marque une opposition.'],
+    ['Il a mis son pull … son écharpe.', 'et', ['car', 'ni'], '« Et » ajoute.']];
+  var ADVERBES = ['souvent', 'toujours', 'jamais', 'très', 'beaucoup', 'vite', 'bien', 'hier', 'demain', 'ici', 'aujourd\'hui', 'ensuite', 'trop', 'assez', 'déjà', 'longtemps', 'parfois', 'mal'];
+  var VARIABLES = ['petit', 'chats', 'jolie', 'courent', 'table', 'vert', 'chantons', 'maison', 'grandes', 'mange', 'oiseaux', 'belle', 'finissent', 'nouveaux', 'lune', 'mes'];
+  /* Forme négative au passé composé : [sujet, auxiliaire, participe, complément] */
+  var NEG_PC = [['Je', 'ai', 'mangé', 'la soupe'], ['Tu', 'as', 'fini', 'tes devoirs'], ['Il', 'a', 'vu', 'ce film'], ['Elle', 'a', 'lu', 'ce livre'], ['Nous', 'avons', 'joué', 'au football'], ['Vous', 'avez', 'bu', 'votre lait'], ['Ils', 'ont', 'rangé', 'leur chambre'], ['Elles', 'ont', 'pris', 'le bus'], ['Tom', 'a', 'oublié', 'son cartable'], ['Mes parents', 'ont', 'regardé', 'le match'], ['Léa', 'est', 'partie', 'à l\'heure'], ['Les garçons', 'sont', 'arrivés', 'en retard'], ['Mon frère', 'est', 'tombé', 'du vélo'], ['Nous', 'sommes', 'allés', 'à la piscine'], ['Elles', 'sont', 'venues', 'à la fête'], ['Je', 'suis', 'monté', 'sur le toit'], ['Tu', 'as', 'répondu', 'à la question']];
+  var POLY = [
+    ['En automne, les <mark>feuilles</mark> tombent des arbres.', 'les parties plates qui poussent sur les branches', ['des morceaux de papier', 'des journaux']],
+    ['Écris ton nom en haut de la <mark>feuille</mark>.', 'un morceau de papier', ['une partie d\'un arbre', 'une couverture de cahier']],
+    ['Il a perdu un <mark>bouton</mark> de sa chemise.', 'une petite pièce pour fermer un vêtement', ['une petite rougeur sur la peau', 'une touche d\'un appareil']],
+    ['Appuie sur le <mark>bouton</mark> pour allumer la radio.', 'une touche sur laquelle on appuie', ['une petite rougeur sur la peau', 'une fleur pas encore ouverte']],
+    ['J\'ai une <mark>pièce</mark> de deux euros.', 'un morceau de monnaie en métal', ['une salle d\'une maison', 'un spectacle de théâtre']],
+    ['Notre appartement a quatre <mark>pièces</mark>.', 'des salles', ['de la monnaie', 'des morceaux de puzzle']],
+    ['Les acteurs jouent une <mark>pièce</mark> de théâtre.', 'un spectacle', ['une salle', 'de la monnaie']],
+    ['Regarde la <mark>carte</mark> pour trouver la route.', 'un dessin d\'un pays ou d\'une région', ['un papier pour jouer', 'la liste des plats d\'un restaurant']],
+    ['Au restaurant, je lis la <mark>carte</mark>.', 'la liste des plats', ['un plan de la ville', 'un papier pour jouer']],
+    ['En été, je mange une <mark>glace</mark> à la fraise.', 'un dessert froid', ['un miroir', 'de l\'eau gelée sur un lac']],
+    ['Elle se regarde dans la <mark>glace</mark>.', 'un miroir', ['un dessert froid', 'de l\'eau gelée']],
+    ['Il trace un trait avec sa <mark>règle</mark>.', 'un outil pour tracer des traits droits', ['une loi à respecter', 'un cahier']],
+    ['Avant de jouer, lis bien la <mark>règle</mark> du jeu.', 'ce qu\'il faut respecter pour jouer', ['un outil pour tracer', 'une boîte']],
+    ['Le facteur apporte une <mark>lettre</mark>.', 'un message écrit envoyé par la poste', ['un signe de l\'alphabet', 'un colis']],
+    ['Le mot « chat » a quatre <mark>lettres</mark>.', 'des signes de l\'alphabet', ['des messages envoyés par la poste', 'des syllabes']],
+    ['Mets une <mark>pile</mark> neuve dans la télécommande.', 'une petite batterie', ['un tas d\'objets', 'un côté d\'une pièce de monnaie']],
+    ['Range cette <mark>pile</mark> de livres.', 'un tas d\'objets posés les uns sur les autres', ['une petite batterie', 'une étagère']],
+    ['J\'ai eu une bonne <mark>note</mark> en dictée.', 'un résultat qui évalue le travail', ['un son de musique', 'un instrument']],
+    ['Le do est une <mark>note</mark> de musique.', 'un son', ['un résultat qui évalue le travail', 'un instrument']],
+    ['Le chien remue la <mark>queue</mark>.', 'la partie à l\'arrière de son corps', ['une file de personnes qui attendent', 'une oreille']],
+    ['Il y a une longue <mark>queue</mark> devant le cinéma.', 'une file de personnes qui attendent', ['l\'arrière du corps d\'un animal', 'une affiche']],
+    ['L\'avion décolle : le <mark>vol</mark> dure deux heures.', 'le voyage en avion', ['le fait de prendre ce qui n\'est pas à soi', 'une aile']],
+    ['La police enquête sur un <mark>vol</mark> de bijoux.', 'le fait de prendre ce qui n\'est pas à soi', ['un voyage en avion', 'une vente']],
+    ['Le chirurgien fait une <mark>opération</mark> à l\'hôpital.', 'une intervention pour soigner', ['un calcul', 'une visite']],
+    ['Résous cette <mark>opération</mark> : 25 + 17.', 'un calcul', ['une intervention pour soigner', 'une phrase']],
+    ['Je ferme la porte à <mark>clé</mark>.', 'un objet pour ouvrir une serrure', ['un signe de musique', 'une poignée']]];
   var A = [
     /* ===================== CP ===================== */
     { id: 'lettres', niv: 'CP', emoji: '🔤', titre: 'Les lettres', desc: 'b, d, p, q : ne pas confondre', audio: true,
@@ -281,7 +397,34 @@
     { id: 'fonctions', niv: 'CM2', emoji: '🧭', titre: 'Sujet, COD, COI, CC', desc: 'La fonction des groupes',
       gen: function (R) { var f = R.un(FONCTIONS); return { cle: 'fo' + f[0], vis: '<span class="ph">' + f[0] + '</span>', q: 'Quelle est la fonction du groupe surligné ?', rep: f[1], choix: FONCTIONS_L.map(lettre), cols: 2,
         expl: { sujet: 'Il répond à « qui est-ce qui ? » devant le verbe : c\'est le sujet.', COD: 'Il répond à « quoi ? » ou « qui ? » juste après le verbe, sans préposition : COD.', COI: 'Il répond à « à quoi ? », « de quoi ? » : il est relié au verbe par à ou de, c\'est un COI.', 'complément circonstanciel': 'Il dit où, quand ou comment, et on peut le déplacer ou le supprimer : complément circonstanciel.' }[f[1]] }; } },
-    { id: 'derives', niv: 'CM2', emoji: '🧩', titre: 'Préfixes, suffixes, -ment', desc: 'Fabriquer des mots', gen: liste(DERIVES, 'Choisis la bonne réponse.', 1) }
+    { id: 'derives', niv: 'CM2', emoji: '🧩', titre: 'Préfixes, suffixes, -ment', desc: 'Fabriquer des mots', gen: liste(DERIVES, 'Choisis la bonne réponse.', 1) },
+    /* ===================== CM1 (06/12, « étoffe les jeux, surtout ceux du CM1 ») : ajoutés en fin de liste ===================== */
+    { id: 'pronoms', niv: 'CM1', emoji: '👤', titre: 'Les pronoms personnels', desc: 'Remplacer un groupe par il, elle, le, lui…',
+      gen: function (R) { var p = R.un(PRONOMS); return { cle: 'pn' + p[0], vis: '<span class="ph">' + p[0] + '</span>', q: 'Remplace le groupe surligné par un pronom : quelle phrase est juste ?', rep: p[1], choix: R.mel([p[1]].concat(p[2])).map(lettre), cols: 1, expl: '<b>' + esc(p[1]) + '</b> ' + esc(p[3]) }; } },
+    { id: 'groupe-nominal', niv: 'CM1', emoji: '🧱', titre: 'Le groupe nominal', desc: 'Nom noyau, déterminant, adjectif',
+      gen: function (R) { var g = gnAleatoire(R), t = R.ent(0, 2), gn = g.mots.join(' ');
+        if (t === 0) return { cle: 'gn' + gn, vis: '<span class="ph">' + esc(gn) + '</span>', q: 'Quel est le <b>nom noyau</b> de ce groupe nominal ?', rep: g.nom, choix: g.mots.map(lettre), cols: 2, expl: 'Le nom noyau est le mot principal : « ' + esc(g.nom) + ' ». C\'est lui qui donne son genre et son nombre au déterminant et aux adjectifs.' };
+        if (t === 1) { var a = R.un(g.adj); return { cle: 'ga' + gn + a, vis: '<span class="ph">' + esc(gn) + '</span>', q: 'Quel mot est un <b>adjectif</b> ?', rep: a, choix: g.mots.map(lettre), cols: 2, expl: '« ' + esc(a) + ' » est un adjectif : il précise le nom « ' + esc(g.nom) + ' » et s\'accorde avec lui.' + (g.adj.length > 1 ? ' (« ' + esc(g.adj.filter(function (x) { return x !== a; })[0]) + ' » est aussi un adjectif.)' : '') }; }
+        return { cle: 'gd' + gn, vis: '<span class="ph">' + esc(gn) + '</span>', q: 'Quel mot est le <b>déterminant</b> ?', rep: g.det, choix: g.mots.map(lettre), cols: 2, expl: 'Le déterminant est le petit mot placé avant le nom (et ses adjectifs) : « ' + esc(g.det) + ' ».' }; } },
+    { id: 'determinants', niv: 'CM1', emoji: '👉', titre: 'Les déterminants', desc: 'Article, possessif, démonstratif',
+      gen: function (R) { if (R.ent(0, 3) === 0) { var c = R.un(CE_CET); return { cle: 'dc' + c[0], vis: '<span class="ph">' + esc(c[0]) + '</span>', q: 'Quel déterminant démonstratif convient ?', rep: c[1], choix: R.mel([c[1]].concat(c[2])).map(lettre), cols: 3, expl: c[1] === 'cette' ? 'Le nom est féminin : cette.' : c[1] === 'cet' ? 'Le nom est masculin et commence par une voyelle ou un h muet : cet (on dit « cet arbre », pas « ce arbre »).' : 'Le nom est masculin et commence par une consonne : ce.' }; }
+        var cats = Object.keys(DETS), cat = R.un(cats), serie = R.un(DETS[cat]), n = R.un(DET_NOMS), pl = R.ent(0, 2) === 0, d = pl ? serie[2] : serie[n[2] === 'f' ? 1 : 0], gn = d + ' ' + (pl ? n[1] : n[0]);
+        return { cle: 'dt' + gn, vis: '<span class="ph"><mark>' + esc(d) + '</mark> ' + esc(pl ? n[1] : n[0]) + '</span>', q: 'Le déterminant surligné est…', rep: cat, choix: cats.map(lettre), cols: 1, expl: '« ' + esc(d) + ' » : ' + DET_EXPL[cat] }; } },
+    { id: 'pp-etre', niv: 'CM1', emoji: '🚪', titre: 'Le participe passé avec être', desc: 'Elles sont parties, il est tombé',
+      gen: function (R) { var s = R.un(SUJ_PP), v = R.un(PP_ETRE), pl = s[1].length > 1, fem = s[1][0] === 'f', b = v[1] + (fem ? 'e' : '') + (pl ? 's' : ''), aux = pl ? 'sont' : 'est';
+        var formes = [v[1], v[1] + 'e', v[1] + 's', v[1] + 'es', v[0]].filter(function (x) { return x !== b; });
+        return { cle: 'pe' + s[0] + v[0], vis: '<span class="ph">' + esc(s[0] + ' ' + aux + ' (' + v[0] + ') …') + '</span>', q: 'Choisis le participe passé bien écrit.', rep: b, choix: R.qcm(b, R.mel(formes), 4).map(lettre), cols: 2, expl: '<b>' + esc(s[0] + ' ' + aux + ' ' + b) + '.</b> Avec être, le participe passé s\'accorde avec le sujet : « ' + esc(s[0]) + ' » est ' + s[2] + (fem || pl ? ', on ajoute ' + (fem && pl ? '-es' : fem ? '-e' : '-s') + '.' : ', on n\'ajoute rien.') }; } },
+    { id: 'radical', niv: 'CM1', emoji: '✍️', titre: 'Mangeons, appelle, nettoie', desc: 'Les verbes en -cer, -ger, -eler, -eter, -yer',
+      gen: function (R) { var x = R.un(RADICAL); return { cle: 'rd' + x[0], vis: '<span class="ph">' + esc(x[0]) + '</span>', q: 'Choisis le verbe bien écrit.', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 3, expl: '<b>' + esc(x[0].replace(/\([^)]*\) …/, x[1])) + '</b> ' + esc(x[3]) }; } },
+    { id: 'mots-invariables', niv: 'CM1', emoji: '🔗', titre: 'Mais, ou, et, donc, car…', desc: 'Les mots invariables',
+      gen: function (R) { if (R.ent(0, 2)) { var x = R.un(COORD); return { cle: 'co' + x[0], vis: '<span class="ph">' + esc(x[0]) + '</span>', q: 'Quel mot complète la phrase ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 3, expl: '<b>' + esc(x[0].replace('…', x[1])) + '</b> ' + esc(x[3]) }; }
+        var a = R.un(ADVERBES), l = R.tirer(VARIABLES, 3); return { cle: 'in' + a + l.join(), q: 'Quel mot est <b>invariable</b> (il ne change jamais d\'orthographe) ?', rep: a, choix: R.mel([a].concat(l)).map(lettre), cols: 2, expl: '« ' + esc(a) + ' » est un adverbe : il ne prend jamais de marque de genre ou de nombre. Les autres mots peuvent varier (singulier, pluriel, féminin, personne).' }; } },
+    { id: 'negation', niv: 'CM1', emoji: '🚫', titre: 'La négation au passé composé', desc: 'Il n\'a pas mangé',
+      gen: function (R) { var x = R.un(NEG_PC), neg = R.un(['pas', 'pas', 'jamais']), voy = /^[aeiouéè]/.test(x[1]), ne = voy ? 'n\'' : 'ne ', S = x[0], fin = ' ' + x[3] + '.', Sj = S === 'Je' && voy ? 'J\'' : S + ' ';
+        var bon = S + ' ' + ne + x[1] + ' ' + neg + ' ' + x[2] + fin, l = [S + ' ' + ne + x[1] + ' ' + x[2] + ' ' + neg + fin, Sj + x[1] + ' ' + neg + ' ' + x[2] + fin, S + ' ne ' + neg + ' ' + x[1] + ' ' + x[2] + fin];
+        return { cle: 'ne' + S + x[2] + neg, vis: '<span class="ph">' + esc(Sj + x[1] + ' ' + x[2] + fin) + '</span>', q: 'Écris cette phrase à la forme négative avec « ne… ' + neg + ' » : quelle phrase est juste ?', rep: bon, choix: R.mel([bon].concat(l)).map(lettre), cols: 1, expl: 'Au passé composé, la négation entoure l\'<b>auxiliaire</b> (' + x[1] + ') : <b>' + esc(bon) + '</b>' + (voy ? ' Devant une voyelle, « ne » devient « n\' ».' : '') }; } },
+    { id: 'polysemie', niv: 'CM1', emoji: '🔀', titre: 'Les mots à plusieurs sens', desc: 'Le sens d\'un mot dépend de la phrase',
+      gen: function (R) { var x = R.un(POLY), m = x[0].match(/<mark>(.*?)<\/mark>/)[1]; return { cle: 'po' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Dans cette phrase, que veut dire « ' + m + ' » ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: 'Ici, « ' + m + ' » veut dire : ' + esc(x[1]) + '. Un même mot peut avoir plusieurs sens : c\'est la phrase qui dit lequel.' }; } }
   ];
 
   window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
