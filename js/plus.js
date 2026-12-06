@@ -183,5 +183,34 @@ Object.assign(window.PLUS, {
   'intrus': `<p>On range les mots par familles : les fruits, les animaux, les vêtements, les moyens de transport… L'<b>intrus</b> est le mot qui n'appartient pas à la même famille que les autres.</p>`,
   'contraires-cp': `<p>Le <b>contraire</b> d'un mot dit l'inverse : grand et petit, chaud et froid, ouvert et fermé, monter et descendre.</p>`,
   'rimes': `<p>Deux mots <b>riment</b> quand ils finissent par le même son : chat et rat, bateau et gâteau, lapin et sapin. Pour vérifier, on dit les deux mots à voix haute et on écoute la fin.</p>`,
-  'comprendre-cp': `<p>Pour répondre à une question sur une histoire, on relit la phrase et on cherche le mot qui répond : <b>qui</b> (une personne, un animal), <b>où</b> (un lieu), <b>combien</b> (un nombre), <b>pourquoi</b> (une raison).</p>`
+  'comprendre-cp': `<p>Pour répondre à une question sur une histoire, on relit la phrase et on cherche le mot qui répond : <b>qui</b> (une personne, un animal), <b>où</b> (un lieu), <b>combien</b> (un nombre), <b>pourquoi</b> (une raison).</p>`,
+  /* ---------- CE1 et CE2 (06/12 soir) ---------- */
+  'ordre-alpha-ce1': `<p>Dans le dictionnaire, les mots sont rangés dans l'<b>ordre alphabétique</b> : a, b, c, d… jusqu'à z.</p>
+<p>On compare la <b>première lettre</b>. Si elle est pareille (ballon, banane), on compare la deuxième, puis la troisième : ba<b>l</b>lon vient avant ba<b>n</b>ane, car l est avant n.</p>`,
+  'contraires-ce1': `<p>Deux mots <b>contraires</b> ont des sens opposés : grand / petit, ouvrir / fermer, le jour / la nuit.</p>
+<p>Astuce : pour trouver le contraire, imagine l'inverse de la situation.</p>`,
+  'synonymes-ce1': `<p>Deux <b>synonymes</b> veulent dire presque la même chose : un vélo / une bicyclette, content / joyeux.</p>
+<p>Ils servent à ne pas répéter toujours le même mot quand on écrit.</p>`,
+  'sujet-ce1': `<p>Le <b>sujet</b>, c'est qui fait l'action. On le trouve avec la question « <b>Qui est-ce qui</b> … ? ».</p>
+<p>Le chat attrape une souris : qui est-ce qui attrape ? <b>Le chat</b>. Le sujet est souvent avant le verbe, mais pas toujours !</p>`,
+  'temps-ce1': `<ul><li><b>Passé</b> : c'est déjà arrivé (hier, autrefois, l'an dernier).</li><li><b>Présent</b> : ça se passe maintenant (aujourd'hui, en ce moment).</li><li><b>Futur</b> : ça arrivera plus tard (demain, la semaine prochaine).</li></ul>
+<p>Les mots comme « hier » ou « demain » aident, et le verbe change aussi : je jouais, je joue, je jouerai.</p>`,
+  'pluriel-ce1': `<p>Au pluriel, la plupart des noms prennent un <b>s</b> : un chat, des chats.</p>
+<ul><li>Les noms en <b>-eau</b> et <b>-eu</b> prennent un <b>x</b> : des bateaux, des jeux.</li><li>Les noms qui finissent déjà par <b>s, x ou z</b> ne changent pas : des souris, des noix, des nez.</li></ul>`,
+  'comprendre-ce1': `<p>Pour bien répondre, je lis le texte <b>en entier</b>, puis je lis la question, et je <b>retourne</b> dans le texte chercher la phrase qui répond.</p>
+<p>Les mots de la question (où, quand, qui, pourquoi, combien) disent ce qu'il faut chercher : un lieu, un moment, une personne, une raison, un nombre.</p>`,
+  'passe-compose-ce2': `<p>Le <b>passé composé</b> se fait en deux mots : l'<b>auxiliaire</b> avoir ou être au présent, puis le <b>participe passé</b>.</p>
+<ul><li>Avec avoir : j'ai chanté, tu as fini, nous avons fait.</li><li>Avec être (aller, venir, partir, tomber…) : je suis allé, elle est allée, ils sont allés.</li></ul>
+<p>Les verbes en -er ont un participe en <b>-é</b> : chanté, joué, parlé.</p>`,
+  'gn-ce2': `<p>Dans le groupe nominal, l'<b>adjectif s'accorde</b> avec le nom : il prend son genre et son nombre.</p>
+<ul><li>Au féminin, on ajoute souvent un <b>e</b> : un chat noir, une pomme verte.</li><li>Au pluriel, on ajoute un <b>s</b> : des chats noirs, des pommes vertes.</li></ul>
+<p>Le déterminant (un, une, des, les) donne un indice.</p>`,
+  'homophones2-ce2': `<ul><li><b>on</b> : un pronom, on peut le remplacer par « il ». <b>ont</b> : le verbe avoir, on peut le remplacer par « avaient ».</li><li><b>ou</b> : on peut dire « ou bien ». <b>où</b> (avec un accent) : il parle d'un lieu.</li></ul>`,
+  'pronoms-ce2': `<p>Un <b>pronom</b> remplace un nom pour ne pas le répéter : il, elle, nous, vous, ils, elles.</p>
+<ul><li>Un garçon et une fille ensemble : <b>ils</b>.</li><li>« Moi » est dans le groupe : <b>nous</b>. « Toi » est dans le groupe : <b>vous</b>.</li></ul>`,
+  'affixes-ce2': `<ul><li>Un <b>préfixe</b> se met au début du mot : <b>re</b>- (encore : relire), <b>dé</b>- (défaire : décoller), <b>in</b>-, <b>im</b>-, <b>mé</b>- (pas : invisible, impoli, mécontent).</li><li>Un <b>suffixe</b> se met à la fin : -<b>ette</b>, -<b>on</b> (petit : fillette, chaton), -<b>iste</b>, -<b>er</b> (un métier : fleuriste, boulanger).</li></ul>`,
+  'generiques-ce2': `<p>Un <b>mot générique</b> regroupe plusieurs mots de la même famille de sens : pomme, poire et banane sont des <b>fruits</b>.</p>
+<p>Il sert à classer, et à éviter les répétitions : « J'ai acheté des pommes et des poires. Ces fruits sont délicieux. »</p>`,
+  'comprendre-ce2': `<p>Un texte ne dit pas toujours tout : il faut chercher les <b>indices</b>.</p>
+<p>La cage est vide et le chat se lèche les babines : le texte ne le dit pas, mais on <b>devine</b> ce qui s'est passé. On appelle ça une <b>inférence</b>.</p>`,
 });
