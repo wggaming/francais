@@ -1,8 +1,8 @@
 /* Hors connexion : garde les jeux en cache pour jouer sans réseau (train, voiture, appli sur l'écran d'accueil).
    Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau. Polices : cache d'abord.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
-var CACHE = 'francais-v5';
-var BASE = ["/", "/francais-ce1.html", "/francais-ce2.html", "/francais-cm1.html", "/francais-cm2.html", "/francais-cp.html", "/index.html", "/legal.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/francais.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
+var CACHE = 'francais-v6';
+var BASE = ["/", "/francais-ce1.html", "/francais-ce2.html", "/francais-cm1.html", "/francais-cm2.html", "/francais-cp.html", "/index.html", "/complement-objet-circonstanciel-cm1.html", "/phrase-interrogative-cm1.html", "/phrase-interrogative-cp.html", "/types-et-formes-de-phrases-cm1.html", "/un-une-des-cp.html", "/legal.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/francais.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(BASE.map(function (u) { return c.add(u).catch(function () {}); }));
