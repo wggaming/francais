@@ -55,7 +55,7 @@ const REGLES = [
 ];
 const PERMIS = [/\bnous nous\b|\bvous vous\b/i, /\b(bye|very|no|so|hip) \1\b/i, /\b(tic|tac|toc|cot|ding|dong|ha|hi|ho)\b/i];
 // Ateliers où les mauvaises réponses sont des phrases fautives exprès (« trouve la phrase bien écrite »).
-const LEURRES_FAUTIFS = new Set(['negation', 'radical', 'pp-etre', 'pronoms', 'interrogative', 'interrogative-cp', 'formes-phrases', 'types-phrases', 'homophones', 'homophones-ce2', 'homophones-cm2', 'participe', 'accord-verbe', 'singulier', 'genre', 'accords', 'pluriel', 'feminin', 'ponctuation', 'majuscule']);
+const LEURRES_FAUTIFS = new Set(['phrase-ecrite', 'negation', 'radical', 'pp-etre', 'pronoms', 'interrogative', 'interrogative-cp', 'formes-phrases', 'types-phrases', 'homophones', 'homophones-ce2', 'homophones-cm2', 'participe', 'accord-verbe', 'singulier', 'genre', 'accords', 'pluriel', 'feminin', 'ponctuation', 'majuscule']);
 const fautes = [];
 for (const x of textes) {
   if (x.champ === 'leurre' && LEURRES_FAUTIFS.has(x.id)) continue;

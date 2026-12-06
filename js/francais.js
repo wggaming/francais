@@ -418,6 +418,44 @@
     ['marteau', 'marche', 'mardi', 'marmotte'], ['carotte', 'carton', 'caramel', 'carré'], ['poisson', 'poire', 'poignée', 'poivre']];
   var DICO_ABR = [['n. m.', 'nom masculin'], ['n. f.', 'nom féminin'], ['adj.', 'adjectif'], ['v.', 'verbe'], ['adv.', 'adverbe'], ['syn.', 'synonyme'], ['contr.', 'contraire'], ['plur.', 'pluriel']];
 
+  /* ---------- CP (06/12, « tu peux faire des jeux CP aussi ») : programme de français du cycle 2 (BO n° 41 du 31/10/2024) ---------- */
+  var MAJ_CP = { b: ['D', 'P'], d: ['B', 'Q'], p: ['Q', 'B'], q: ['P', 'G'], m: ['N', 'W'], n: ['M', 'U'], u: ['V', 'N'], v: ['U', 'W'], f: ['T', 'E'], t: ['F', 'L'], l: ['I', 'T'], i: ['L', 'J'], a: ['O', 'E'], o: ['Q', 'C'], e: ['F', 'A'], c: ['G', 'O'], g: ['C', 'Q'], j: ['I', 'G'], r: ['P', 'B'], s: ['Z', 'C'], h: ['N', 'K'], k: ['X', 'H'], x: ['K', 'Y'], y: ['V', 'X'], z: ['S', 'N'], w: ['V', 'M'] };
+  var MOTS_OUTILS = [['le', ['la', 'les', 'de']], ['la', ['le', 'les', 'sa']], ['les', ['le', 'la', 'des']], ['un', ['une', 'nu', 'on']], ['une', ['un', 'lune', 'unie']],
+    ['il', ['le', 'elle', 'lit']], ['elle', ['il', 'belle', 'celle']], ['dans', ['des', 'sans', 'bas']], ['avec', ['avoir', 'vers', 'bec']], ['sur', ['sous', 'pour', 'sac']],
+    ['sous', ['sur', 'pou', 'vous']], ['mais', ['main', 'ma', 'amis']], ['pour', ['pou', 'sur', 'tour']], ['qui', ['que', 'quoi', 'lui']], ['bien', ['rien', 'chien', 'bon']],
+    ['très', ['trois', 'tes', 'rat']], ['avec', ['après', 'vite', 'sec']], ['puis', ['pour', 'pas', 'nuit']]];
+  var PH_ECRITE = ['Le chat dort.', 'Papa lit un livre.', 'Le bébé joue.', 'Mila mange une pomme.', 'Le chien court vite.', 'Tom va à l\'école.', 'La poule pond un œuf.', 'Il fait beau.',
+    'Maman range la cuisine.', 'Le train arrive.', 'Sam a un vélo rouge.', 'La lune brille.', 'Nous allons au parc.', 'Le lapin saute.'];
+  var INTRUS = { 'un fruit': [['🍎', 'la pomme'], ['🍌', 'la banane'], ['🍓', 'la fraise'], ['🍐', 'la poire'], ['🍒', 'la cerise'], ['🍇', 'le raisin']],
+    'un animal': [['🐶', 'le chien'], ['🐱', 'le chat'], ['🐰', 'le lapin'], ['🐮', 'la vache'], ['🐷', 'le cochon'], ['🐴', 'le cheval']],
+    'un vêtement': [['👖', 'le pantalon'], ['🧥', 'le manteau'], ['🧢', 'la casquette'], ['👗', 'la robe'], ['🧣', 'l\'écharpe'], ['🎩', 'le chapeau']],
+    'un moyen de transport': [['🚗', 'la voiture'], ['🚌', 'le bus'], ['🚲', 'le vélo'], ['✈️', 'l\'avion'], ['🚂', 'le train'], ['⛵', 'le bateau']] };
+  var CONTRAIRES_CP = [['grand', 'petit', ['gros', 'haut']], ['chaud', 'froid', ['doux', 'sec']], ['ouvert', 'fermé', ['cassé', 'rangé']], ['jour', 'nuit', ['matin', 'soleil']],
+    ['haut', 'bas', ['grand', 'loin']], ['plein', 'vide', ['lourd', 'rond']], ['rapide', 'lent', ['fort', 'long']], ['propre', 'sale', ['neuf', 'beau']],
+    ['monter', 'descendre', ['grimper', 'sauter']], ['entrer', 'sortir', ['rester', 'venir']], ['devant', 'derrière', ['dessus', 'à côté']], ['beaucoup', 'peu', ['très', 'trop']],
+    ['content', 'triste', ['gentil', 'calme']], ['allumer', 'éteindre', ['brûler', 'ouvrir']], ['gagner', 'perdre', ['jouer', 'courir']], ['mouillé', 'sec', ['propre', 'froid']]];
+  var RIMES = [[['🐱', 'chat'], ['🐀', 'rat'], [['🌙', 'lune'], ['🐔', 'poule']]], [['🐭', 'souris'], ['🛏️', 'lit'], [['🐻', 'ours'], ['🍎', 'pomme']]],
+    [['⛵', 'bateau'], ['🎂', 'gâteau'], [['🐰', 'lapin'], ['🌸', 'fleur']]], [['🐰', 'lapin'], ['🎄', 'sapin'], [['🐮', 'vache'], ['☀️', 'soleil']]],
+    [['🐑', 'mouton'], ['🔘', 'bouton'], [['🐢', 'tortue'], ['⭐', 'étoile']]], [['🐔', 'poule'], ['🔮', 'boule'], [['🐱', 'chat'], ['🛏️', 'lit']]],
+    [['🌸', 'fleur'], ['❤️', 'cœur'], [['🌙', 'lune'], ['🚲', 'vélo']]], [['🚲', 'vélo'], ['🏍️', 'moto'], [['🐶', 'chien'], ['🎈', 'ballon']]],
+    [['🐶', 'chien'], ['✋', 'main'], [['🍎', 'pomme'], ['🐱', 'chat']]], [['🔪', 'couteau'], ['🎩', 'chapeau'], [['🍌', 'banane'], ['🚂', 'train']]],
+    [['✏️', 'crayon'], ['🚚', 'camion'], [['👜', 'sac'], ['🐴', 'cheval']]], [['🐟', 'poisson'], ['🏠', 'maison'], [['🐸', 'grenouille'], ['🦊', 'renard']]]];
+  var COMPRENDRE = [
+    ['Léo a un chien. Il s\'appelle Max.', 'Comment s\'appelle le chien ?', 'Max', ['Léo', 'Tom']],
+    ['Lili mange une pomme rouge.', 'Que mange Lili ?', 'une pomme', ['une poire', 'une banane']],
+    ['Le chat dort sous la table.', 'Où dort le chat ?', 'sous la table', ['sur la table', 'dans le lit']],
+    ['Papa va au travail à vélo.', 'Comment Papa va-t-il au travail ?', 'à vélo', ['en bus', 'à pied']],
+    ['Il pleut. Sam prend son parapluie.', 'Quel temps fait-il ?', 'il pleut', ['il neige', 'il fait beau']],
+    ['Nina a six ans. Son frère a huit ans.', 'Quel âge a Nina ?', 'six ans', ['huit ans', 'sept ans']],
+    ['La poule a pondu trois œufs.', 'Combien d\'œufs a pondu la poule ?', 'trois', ['deux', 'quatre']],
+    ['Le soir, Tom lit un livre avec Maman.', 'Avec qui Tom lit-il ?', 'avec Maman', ['avec Papa', 'tout seul']],
+    ['Zoé a perdu son ballon bleu au parc.', 'Qu\'a perdu Zoé ?', 'son ballon', ['son vélo', 'son chat']],
+    ['Le petit oiseau chante sur la branche.', 'Qui chante ?', 'le petit oiseau', ['la branche', 'le chat']],
+    ['Hugo met son manteau, car il fait froid.', 'Pourquoi Hugo met-il son manteau ?', 'car il fait froid', ['car il pleut', 'car il est en retard']],
+    ['Mila va à l\'école à pied avec sa sœur.', 'Avec qui Mila va-t-elle à l\'école ?', 'avec sa sœur', ['avec son frère', 'avec sa mamie']],
+    ['Le lapin mange une carotte dans le jardin.', 'Où est le lapin ?', 'dans le jardin', ['dans la maison', 'dans la forêt']],
+    ['Lucas a deux poissons rouges.', 'Combien de poissons a Lucas ?', 'deux', ['trois', 'un']]];
+
   var A = [
     /* ===================== CP ===================== */
     { id: 'lettres', niv: 'CP', emoji: '🔤', titre: 'Les lettres', desc: 'b, d, p, q : ne pas confondre', audio: true,
@@ -557,7 +595,23 @@
       gen: function (R) { var x = R.un(EN_Y); return { cle: 'ey' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Quel pronom remplace le groupe surligné ?', rep: x[1], choix: ['en', 'y', 'lui'].map(lettre), cols: 3, expl: EN_Y_X[x[1]] + ' : <b>' + esc(x[2]) + '</b>' }; } },
     { id: 'dictionnaire', niv: 'CM2', emoji: '📖', titre: 'Chercher dans le dictionnaire', desc: 'L\'ordre des lettres, les abréviations',
       gen: function (R) { if (R.ent(0, 2) === 0) { var a = R.un(DICO_ABR); return { cle: 'da' + a[0], vis: '<span class="ph">' + a[0] + '</span>', q: 'Dans un dictionnaire, que veut dire cette abréviation ?', rep: a[1], choix: R.qcm(a[1], DICO_ABR.map(function (z) { return z[1]; }).filter(function (z) { return z !== a[1]; }), 4).map(lettre), cols: 2, expl: '« ' + a[0] + ' » veut dire « ' + a[1] + ' ». Ces abréviations, juste après le mot, disent sa nature et son genre.' }; }
-        var l = R.un(DICO_ORDRE), tri = l.slice().sort(comparer); return { cle: 'do' + l.join(), q: 'Dans le dictionnaire, quel mot vient en <b>premier</b> ?', dit: 'Dans le dictionnaire, quel mot vient en premier ?', rep: tri[0], choix: R.mel(l).map(lettre), cols: 2, expl: 'Les mots commencent par les mêmes lettres : on compare la première lettre différente. Ordre : ' + tri.join(', ') + '.' }; } }
+        var l = R.un(DICO_ORDRE), tri = l.slice().sort(comparer); return { cle: 'do' + l.join(), q: 'Dans le dictionnaire, quel mot vient en <b>premier</b> ?', dit: 'Dans le dictionnaire, quel mot vient en premier ?', rep: tri[0], choix: R.mel(l).map(lettre), cols: 2, expl: 'Les mots commencent par les mêmes lettres : on compare la première lettre différente. Ordre : ' + tri.join(', ') + '.' }; } },
+    /* ---------- CP (06/12) : ajoutés en fin de liste ---------- */
+    { id: 'majuscules-cp', niv: 'CP', emoji: '🔠', titre: 'Petite et grande lettre', desc: 'La majuscule de chaque lettre', audio: true,
+      gen: function (R) { var l = R.un(Object.keys(MAJ_CP)), M = l.toUpperCase(); return { cle: 'mj' + l, vis: '<span style="font-size:72px;font-weight:600">' + l + '</span>', q: 'Quelle est la majuscule de cette lettre ?', dit: 'Quelle est la majuscule de cette lettre ?', rep: M, choix: R.mel([M].concat(MAJ_CP[l])).map(lettre), cols: 3, expl: 'La majuscule de « ' + l + ' » est « ' + M + ' ».' }; } },
+    { id: 'mots-outils', niv: 'CP', emoji: '🧷', titre: 'Les petits mots', desc: 'le, dans, avec, sur… à lire tout de suite', audio: true,
+      gen: function (R) { var m = R.un(MOTS_OUTILS); return { cle: 'mt' + m[0] + m[1].join(), vis: '<span aria-hidden="true">🔊</span>', q: 'Touche le mot que tu entends.', dit: m[0], rep: m[0], choix: R.mel([m[0]].concat(m[1])).map(lettre), cols: 2, expl: 'Le mot était « ' + m[0] + ' ». Ces petits mots reviennent tout le temps : on apprend à les reconnaître d\'un coup d\'œil.' }; } },
+    { id: 'phrase-ecrite', niv: 'CP', emoji: '✍️', titre: 'Une phrase bien écrite', desc: 'Une majuscule au début, un point à la fin', audio: true,
+      gen: function (R) { var p = R.un(PH_ECRITE), sansMaj = p.charAt(0).toLowerCase() + p.slice(1), sansPt = p.slice(0, -1); return { cle: 'pe' + p, q: 'Quelle phrase est bien écrite ?', dit: 'Quelle phrase est bien écrite ?', rep: p, choix: R.mel([p, sansMaj, sansPt]).map(lettre), cols: 1, expl: '« ' + p + ' » commence par une majuscule et finit par un point.' }; } },
+    { id: 'intrus', niv: 'CP', emoji: '🕵️', titre: 'Trouve l\'intrus', desc: 'Ranger les mots par familles', audio: true,
+      gen: function (R) { var cats = Object.keys(INTRUS), c = R.un(cats), autre = R.un(cats.filter(function (k) { return k !== c; })), bons = R.tirer(INTRUS[c], 3), x = R.un(INTRUS[autre]);
+        return { cle: 'in' + c + bons.map(function (b) { return b[0]; }).join('') + x[0], q: 'Lequel n\'est pas ' + c + ' ?', dit: 'Lequel n\'est pas ' + c + ' ?', rep: x[1], choix: R.mel(bons.concat([x])).map(function (b) { return { t: b[0] + ' ' + esc(b[1]), v: b[1], dit: b[1] }; }), ecouteChoix: true, cols: 2, expl: esc(x[1].charAt(0).toUpperCase() + x[1].slice(1)) + ' ' + x[0] + (/^les /.test(x[1]) ? ' ne sont pas ' : ' n\'est pas ') + c + ' : ' + (/^les /.test(x[1]) ? 'ce sont des ' + autre.replace(/^un /, '') + 's' : 'c\'est ' + autre) + '.' }; } },
+    { id: 'contraires-cp', niv: 'CP', emoji: '🔃', titre: 'Les contraires', desc: 'Grand ou petit, chaud ou froid', audio: true,
+      gen: function (R) { var x = R.un(CONTRAIRES_CP); return { cle: 'ct' + x[0], q: 'Quel est le contraire ' + (/^[aeiouyéèh]/.test(x[0]) ? 'd\'' : 'de ') + '« ' + x[0] + ' » ?', dit: 'Quel est le contraire ' + (/^[aeiouyéèh]/.test(x[0]) ? 'd\'' : 'de ') + x[0] + ' ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 3, expl: 'Le contraire ' + (/^[aeiouyéèh]/.test(x[0]) ? 'd\'' : 'de ') + '« ' + esc(x[0]) + ' », c\'est « ' + esc(x[1]) + ' ».' }; } },
+    { id: 'rimes', niv: 'CP', emoji: '🎶', titre: 'Les mots qui riment', desc: 'Ils finissent par le même son', audio: true,
+      gen: function (R) { var x = R.un(RIMES); return { cle: 'ri' + x[0][1], vis: img(x[0][0]) + '<div class="ph">' + x[0][1] + '</div>', q: 'Quel mot rime avec « ' + x[0][1] + ' » ?', dit: 'Quel mot finit comme : ' + x[0][1] + ' ?', rep: x[1][1], choix: R.mel([x[1]].concat(x[2])).map(function (b) { return { t: b[0] + ' ' + b[1], v: b[1], dit: b[1] }; }), ecouteChoix: true, cols: 1, expl: '« ' + x[0][1] + ' » et « ' + x[1][1] + ' » finissent pareil : ils riment.' }; } },
+    { id: 'comprendre-cp', niv: 'CP', emoji: '🧐', titre: 'Lire et comprendre', desc: 'Une petite histoire, une question', audio: true,
+      gen: function (R) { var x = R.un(COMPRENDRE); return { cle: 'cp' + x[0], vis: '<span class="ph">' + esc(x[0]) + '</span>', q: esc(x[1]), dit: x[0] + ' ' + x[1], rep: x[2], choix: R.mel([x[2]].concat(x[3])).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 1, expl: 'Dans le texte : « ' + esc(x[0]) + ' »' }; } }
   ];
 
   window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
