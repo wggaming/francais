@@ -302,6 +302,122 @@
     ['Le chirurgien fait une <mark>opération</mark> à l\'hôpital.', 'une intervention pour soigner', ['un calcul', 'une visite']],
     ['Résous cette <mark>opération</mark> : 25 + 17.', 'un calcul', ['une intervention pour soigner', 'une phrase']],
     ['Je ferme la porte à <mark>clé</mark>.', 'un objet pour ouvrir une serrure', ['un signe de musique', 'une poignée']]];
+  /* ---------- CM2 (06/12, « et après du CM2 ») : programme de français du cycle 3 (2025) ---------- */
+  /* plus-que-parfait : [phrase, plus-que-parfait, [passé composé, imparfait, futur]] */
+  var PQP = [
+    ['Léa (finir) … ses devoirs avant le dîner.', 'avait fini', ['a fini', 'finissait', 'finira']],
+    ['Nous (manger) … avant de partir.', 'avions mangé', ['avons mangé', 'mangions', 'mangerons']],
+    ['Les enfants (jouer) … toute la journée.', 'avaient joué', ['ont joué', 'jouaient', 'joueront']],
+    ['Tu (oublier) … ton cartable.', 'avais oublié', ['as oublié', 'oubliais', 'oublieras']],
+    ['Vous (choisir) … le gâteau au chocolat.', 'aviez choisi', ['avez choisi', 'choisissiez', 'choisirez']],
+    ['Mes cousines (partir) … tôt.', 'étaient parties', ['sont parties', 'partaient', 'partiront']],
+    ['Le train (arriver) … en avance.', 'était arrivé', ['est arrivé', 'arrivait', 'arrivera']],
+    ['Ma sœur (tomber) … dans la cour.', 'était tombée', ['est tombée', 'tombait', 'tombera']],
+    ['Mes oncles (venir) … nous voir.', 'étaient venus', ['sont venus', 'venaient', 'viendront']],
+    ['Paul (prendre) … son parapluie.', 'avait pris', ['a pris', 'prenait', 'prendra']],
+    ['Nous (faire) … un grand voyage.', 'avions fait', ['avons fait', 'faisions', 'ferons']],
+    ['Mon frère (voir) … ce film.', 'avait vu', ['a vu', 'voyait', 'verra']],
+    ['Les oiseaux (construire) … leur nid.', 'avaient construit', ['ont construit', 'construisaient', 'construiront']],
+    ['Tu (dire) … la vérité.', 'avais dit', ['as dit', 'disais', 'diras']],
+    ['Mes parents (aller) … au marché.', 'étaient allés', ['sont allés', 'allaient', 'iront']],
+    ['Tom (lire) … ce livre deux fois.', 'avait lu', ['a lu', 'lisait', 'lira']],
+    ['Nous (écrire) … une lettre à Mamie.', 'avions écrit', ['avons écrit', 'écrivions', 'écrirons']],
+    ['Ma cousine (naître) … en hiver.', 'était née', ['est née', 'naissait', 'naîtra']],
+    ['Il (pleuvoir) … toute la nuit.', 'avait plu', ['a plu', 'pleuvait', 'pleuvra']],
+    ['Les élèves (rentrer) … en classe.', 'étaient rentrés', ['sont rentrés', 'rentraient', 'rentreront']]];
+  /* attribut du sujet, épithète ou COD : [phrase, fonction] */
+  var ATTRIBUT = [
+    ['Le ciel est <mark>bleu</mark>.', 'attribut du sujet'], ['Ma sœur semble <mark>fatiguée</mark>.', 'attribut du sujet'],
+    ['Ce chiot devient <mark>énorme</mark>.', 'attribut du sujet'], ['Ces fleurs paraissent <mark>fanées</mark>.', 'attribut du sujet'],
+    ['Mon oncle est <mark>boulanger</mark>.', 'attribut du sujet'], ['Les élèves restent <mark>calmes</mark>.', 'attribut du sujet'],
+    ['La soupe est <mark>trop chaude</mark>.', 'attribut du sujet'], ['Paul est <mark>mon meilleur ami</mark>.', 'attribut du sujet'],
+    ['Ma tante deviendra <mark>médecin</mark>.', 'attribut du sujet'], ['Ces exercices semblent <mark>faciles</mark>.', 'attribut du sujet'],
+    ['Léa a un <mark>gros</mark> chat.', 'épithète'], ['J\'aime les pommes <mark>rouges</mark>.', 'épithète'],
+    ['Une <mark>petite</mark> souris passe.', 'épithète'], ['Il porte un pull <mark>bleu</mark>.', 'épithète'],
+    ['Nous avons vu un film <mark>drôle</mark>.', 'épithète'], ['La <mark>vieille</mark> maison est vide.', 'épithète'],
+    ['Le chat attrape <mark>la souris</mark>.', 'COD'], ['Léa regarde <mark>le ciel</mark>.', 'COD'],
+    ['Mon oncle vend <mark>du pain</mark>.', 'COD'], ['Les élèves lisent <mark>un conte</mark>.', 'COD'],
+    ['Ma sœur porte <mark>une robe verte</mark>.', 'COD'], ['Le boulanger prépare <mark>les croissants</mark>.', 'COD']];
+  var ATTRIBUT_L = ['attribut du sujet', 'épithète', 'COD'];
+  var ATTRIBUT_X = { 'attribut du sujet': 'Il est relié au sujet par un verbe d\'état (être, sembler, devenir, paraître, rester) et le décrit : c\'est un attribut du sujet.', 'épithète': 'L\'adjectif est placé juste à côté du nom, sans verbe entre les deux : il est épithète.', COD: 'Le groupe répond à la question « quoi ? » posée après un verbe d\'action : c\'est un COD.' };
+  /* complément du nom : [phrase, complément, [leurres], nom complété] */
+  var CDN = [
+    ['Le vélo de mon frère est rouge.', 'de mon frère', ['Le vélo', 'est rouge'], 'vélo'],
+    ['Paul boit dans une tasse à café.', 'à café', ['une tasse', 'Paul boit'], 'tasse'],
+    ['La porte du garage est ouverte.', 'du garage', ['La porte', 'est ouverte'], 'porte'],
+    ['Il mange une glace à la fraise.', 'à la fraise', ['une glace', 'Il mange'], 'glace'],
+    ['Elle porte une robe en soie.', 'en soie', ['une robe', 'Elle porte'], 'robe'],
+    ['Nous visitons le château du roi.', 'du roi', ['le château', 'Nous visitons'], 'château'],
+    ['Le chat de la voisine dort.', 'de la voisine', ['Le chat', 'dort'], 'chat'],
+    ['Je cherche ma brosse à dents.', 'à dents', ['ma brosse', 'Je cherche'], 'brosse'],
+    ['Le livre de contes est sur la table.', 'de contes', ['Le livre', 'sur la table'], 'livre'],
+    ['On a mangé une tarte aux pommes.', 'aux pommes', ['une tarte', 'On a mangé'], 'tarte'],
+    ['La cabane en bois est solide.', 'en bois', ['La cabane', 'est solide'], 'cabane'],
+    ['Le professeur de musique arrive.', 'de musique', ['Le professeur', 'arrive'], 'professeur'],
+    ['Il prend le bus de huit heures.', 'de huit heures', ['le bus', 'Il prend'], 'bus'],
+    ['Les feuilles des arbres tombent.', 'des arbres', ['Les feuilles', 'tombent'], 'feuilles'],
+    ['Ma grand-mère a une machine à coudre.', 'à coudre', ['une machine', 'Ma grand-mère'], 'machine'],
+    ['Le gardien du musée ferme les portes.', 'du musée', ['Le gardien', 'les portes'], 'gardien']];
+  /* phrase simple ou complexe : [phrase, 's' ou 'c', verbes conjugués] */
+  var PH_CX = [
+    ['Le chat dort sur le canapé.', 's', 'dort'], ['Je veux jouer dehors.', 's', 'veux (« jouer » est à l\'infinitif)'],
+    ['Les enfants aiment chanter.', 's', 'aiment (« chanter » est à l\'infinitif)'], ['Demain, nous partirons en vacances.', 's', 'partirons'],
+    ['Ma sœur a mangé une pomme.', 's', 'a mangé (un seul verbe au passé composé)'], ['Il faut ranger ta chambre.', 's', 'faut (« ranger » est à l\'infinitif)'],
+    ['Le vent souffle très fort.', 's', 'souffle'], ['Nous sommes allés au parc.', 's', 'sommes allés (un seul verbe au passé composé)'],
+    ['Le chat dort et le chien joue.', 'c', 'dort, joue'], ['Je mange quand j\'ai faim.', 'c', 'mange, ai'],
+    ['Il pleut, nous restons à la maison.', 'c', 'pleut, restons'], ['Léa lit pendant que Tom dessine.', 'c', 'lit, dessine'],
+    ['Je pense que tu as raison.', 'c', 'pense, as'], ['Le garçon qui court est mon frère.', 'c', 'court, est'],
+    ['Nous sortirons si le soleil revient.', 'c', 'sortirons, revient'], ['Elle chante, il danse, tout le monde rit.', 'c', 'chante, danse, rit']];
+  var PH_CX_L = { s: 'simple (un seul verbe conjugué)', c: 'complexe (plusieurs verbes conjugués)' };
+  /* complément circonstanciel : [phrase, sens] */
+  var CC_SENS = [
+    ['<mark>Ce matin</mark>, j\'ai vu un écureuil.', 't'], ['Nous jouons <mark>dans la cour</mark>.', 'l'],
+    ['Il est resté au lit <mark>à cause de la fièvre</mark>.', 'c'], ['Elle marche <mark>lentement</mark>.', 'm'],
+    ['<mark>Pendant les vacances</mark>, nous irons à la mer.', 't'], ['Les poissons nagent <mark>sous l\'eau</mark>.', 'l'],
+    ['Le match est annulé <mark>à cause de la pluie</mark>.', 'c'], ['Tom parle <mark>avec douceur</mark>.', 'm'],
+    ['<mark>En 1789</mark>, la Révolution française commence.', 't'], ['J\'ai rangé mes livres <mark>sur l\'étagère</mark>.', 'l'],
+    ['<mark>Grâce à son travail</mark>, Léa a réussi.', 'c'], ['Les enfants traversent <mark>prudemment</mark>.', 'm'],
+    ['Il pleure <mark>parce qu\'il est tombé</mark>.', 'c'], ['Nous partirons <mark>dès l\'aube</mark>.', 't'],
+    ['Le chat dort <mark>près du radiateur</mark>.', 'l'], ['Elle répond <mark>sans hésiter</mark>.', 'm'],
+    ['<mark>Par peur du noir</mark>, il garde la lumière allumée.', 'c'], ['<mark>À midi</mark>, la cantine ouvre.', 't'],
+    ['Les oiseaux volent <mark>au-dessus des toits</mark>.', 'l'], ['Mon frère travaille <mark>en silence</mark>.', 'm']];
+  var CC_SENS_L = { t: 'de temps (quand ?)', l: 'de lieu (où ?)', c: 'de cause (pourquoi ?)', m: 'de manière (comment ?)' };
+  /* sujet inversé : [phrase, sujet, [leurres]] */
+  var SUJ_INV = [
+    ['Dans la forêt <mark>vivait</mark> un vieux loup.', 'un vieux loup', ['la forêt', 'vieux']],
+    ['« Bonjour ! » <mark>dit</mark> la maîtresse.', 'la maîtresse', ['Bonjour', 'on']],
+    ['Sur la branche <mark>chantent</mark> deux oiseaux.', 'deux oiseaux', ['la branche', 'Sur la branche']],
+    ['Où <mark>vas</mark>-tu ?', 'tu', ['Où', 'on']],
+    ['Que <mark>mangent</mark> les lapins ?', 'les lapins', ['Que', 'on']],
+    ['Au loin <mark>apparaît</mark> le château.', 'le château', ['Au loin', 'loin']],
+    ['Dans le ciel <mark>brillent</mark> les étoiles.', 'les étoiles', ['le ciel', 'Dans le ciel']],
+    ['« Viens ici ! » <mark>cria</mark> le berger.', 'le berger', ['Viens', 'ici']],
+    ['Quand <mark>arrive</mark> le train ?', 'le train', ['Quand', 'on']],
+    ['Derrière la colline <mark>coule</mark> une rivière.', 'une rivière', ['la colline', 'Derrière la colline']],
+    ['<mark>Viendrez</mark>-vous demain ?', 'vous', ['demain', 'on']],
+    ['Sous le pont <mark>passent</mark> des bateaux.', 'des bateaux', ['le pont', 'Sous le pont']],
+    ['Comment <mark>s\'appelle</mark> ton chien ?', 'ton chien', ['Comment', 'on']],
+    ['Ici <mark>reposent</mark> les rois de France.', 'les rois de France', ['Ici', 'France']],
+    ['« J\'ai gagné ! » <mark>s\'écria</mark> Lucas.', 'Lucas', ['je', 'gagné']],
+    ['Au fond du jardin <mark>pousse</mark> un grand chêne.', 'un grand chêne', ['le jardin', 'Au fond du jardin']]];
+  /* pronoms en et y : [phrase, pronom, phrase réécrite] */
+  var EN_Y = [
+    ['Je mange <mark>de la soupe</mark>.', 'en', 'J\'en mange.'], ['Nous allons <mark>à la piscine</mark>.', 'y', 'Nous y allons.'],
+    ['Il revient <mark>de l\'école</mark>.', 'en', 'Il en revient.'], ['Tu penses <mark>à ton anniversaire</mark>.', 'y', 'Tu y penses.'],
+    ['Elle a <mark>trois chats</mark>.', 'en', 'Elle en a trois.'], ['Je vais <mark>au marché</mark>.', 'y', 'J\'y vais.'],
+    ['Les enfants parlent <mark>de leurs vacances</mark>.', 'en', 'Les enfants en parlent.'], ['Mon chat dort <mark>dans le panier</mark>.', 'y', 'Mon chat y dort.'],
+    ['Nous buvons <mark>du jus d\'orange</mark>.', 'en', 'Nous en buvons.'], ['Paul joue <mark>aux échecs</mark>.', 'y', 'Paul y joue.'],
+    ['Tu as besoin <mark>d\'un crayon</mark>.', 'en', 'Tu en as besoin.'], ['Elle habite <mark>à Lyon</mark>.', 'y', 'Elle y habite.'],
+    ['Je sors <mark>du magasin</mark>.', 'en', 'J\'en sors.'], ['Il réfléchit <mark>à la question</mark>.', 'y', 'Il y réfléchit.'],
+    ['Vous voulez <mark>des bonbons</mark> ?', 'en', 'Vous en voulez ?'], ['On monte <mark>sur la tour</mark>.', 'y', 'On y monte.']];
+  var EN_Y_X = { en: '« en » remplace un groupe introduit par de, du, de la, des, ou une quantité', y: '« y » remplace un lieu, ou une chose introduite par à, au, aux' };
+  /* dictionnaire : mots qui commencent pareil, abréviations */
+  var DICO_ORDRE = [['chanter', 'chameau', 'chapeau', 'chaton'], ['montagne', 'monstre', 'monde', 'montre'], ['parapluie', 'parachute', 'paradis', 'parasol'],
+    ['tracteur', 'train', 'trace', 'trampoline'], ['bouteille', 'boulanger', 'bouton', 'boue'], ['pomme', 'pompier', 'pommade', 'pomper'],
+    ['grenouille', 'grenier', 'grenade', 'grenat'], ['étoile', 'étage', 'étang', 'été'], ['cercle', 'cerise', 'cerveau', 'cerf'],
+    ['marteau', 'marche', 'mardi', 'marmotte'], ['carotte', 'carton', 'caramel', 'carré'], ['poisson', 'poire', 'poignée', 'poivre']];
+  var DICO_ABR = [['n. m.', 'nom masculin'], ['n. f.', 'nom féminin'], ['adj.', 'adjectif'], ['v.', 'verbe'], ['adv.', 'adverbe'], ['syn.', 'synonyme'], ['contr.', 'contraire'], ['plur.', 'pluriel']];
+
   var A = [
     /* ===================== CP ===================== */
     { id: 'lettres', niv: 'CP', emoji: '🔤', titre: 'Les lettres', desc: 'b, d, p, q : ne pas confondre', audio: true,
@@ -424,7 +540,24 @@
         var bon = S + ' ' + ne + x[1] + ' ' + neg + ' ' + x[2] + fin, l = [S + ' ' + ne + x[1] + ' ' + x[2] + ' ' + neg + fin, Sj + x[1] + ' ' + neg + ' ' + x[2] + fin, S + ' ne ' + neg + ' ' + x[1] + ' ' + x[2] + fin];
         return { cle: 'ne' + S + x[2] + neg, vis: '<span class="ph">' + esc(Sj + x[1] + ' ' + x[2] + fin) + '</span>', q: 'Écris cette phrase à la forme négative avec « ne… ' + neg + ' » : quelle phrase est juste ?', rep: bon, choix: R.mel([bon].concat(l)).map(lettre), cols: 1, expl: 'Au passé composé, la négation entoure l\'<b>auxiliaire</b> (' + x[1] + ') : <b>' + esc(bon) + '</b>' + (voy ? ' Devant une voyelle, « ne » devient « n\' ».' : '') }; } },
     { id: 'polysemie', niv: 'CM1', emoji: '🔀', titre: 'Les mots à plusieurs sens', desc: 'Le sens d\'un mot dépend de la phrase',
-      gen: function (R) { var x = R.un(POLY), m = x[0].match(/<mark>(.*?)<\/mark>/)[1]; return { cle: 'po' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Dans cette phrase, que veut dire « ' + m + ' » ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: 'Ici, « ' + m + ' » veut dire : ' + esc(x[1]) + '. Un même mot peut avoir plusieurs sens : c\'est la phrase qui dit lequel.' }; } }
+      gen: function (R) { var x = R.un(POLY), m = x[0].match(/<mark>(.*?)<\/mark>/)[1]; return { cle: 'po' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Dans cette phrase, que veut dire « ' + m + ' » ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: 'Ici, « ' + m + ' » veut dire : ' + esc(x[1]) + '. Un même mot peut avoir plusieurs sens : c\'est la phrase qui dit lequel.' }; } },
+    { id: 'plus-que-parfait', niv: 'CM2', emoji: '⏪', titre: 'Le plus-que-parfait', desc: 'Il avait fini, elle était partie',
+      gen: function (R) { var x = R.un(PQP), etre = /^ét/.test(x[1]); return { cle: 'pq' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Quelle forme est au plus-que-parfait ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 2, expl: (etre ? 'Auxiliaire être à l\'imparfait + participe passé, accordé avec le sujet' : 'Auxiliaire avoir à l\'imparfait + participe passé') + ' : <b>' + esc(x[1]) + '</b>. Les autres formes sont au passé composé, à l\'imparfait et au futur.' }; } },
+    { id: 'attribut', niv: 'CM2', emoji: '🪞', titre: 'L\'attribut du sujet', desc: 'Attribut, épithète ou COD ?',
+      gen: function (R) { var x = R.un(ATTRIBUT); return { cle: 'at' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Quelle est la fonction du groupe surligné ?', rep: x[1], choix: ATTRIBUT_L.map(lettre), cols: 1, expl: ATTRIBUT_X[x[1]] }; } },
+    { id: 'complement-nom', niv: 'CM2', emoji: '🔗', titre: 'Le complément du nom', desc: 'La tarte aux pommes, le vélo de Léa',
+      gen: function (R) { var x = R.un(CDN); return { cle: 'cn' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Quel est le complément du nom dans cette phrase ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: '« ' + esc(x[1]) + ' » complète le nom « ' + esc(x[3]) + ' ». Le complément du nom commence souvent par une préposition : de, à, en…' }; } },
+    { id: 'phrase-complexe', niv: 'CM2', emoji: '🧩', titre: 'Phrase simple ou complexe', desc: 'Compter les verbes conjugués',
+      gen: function (R) { var x = R.un(PH_CX); return { cle: 'px' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Cette phrase est-elle simple ou complexe ?', rep: PH_CX_L[x[1]], choix: [PH_CX_L.s, PH_CX_L.c].map(lettre), cols: 1, expl: (x[1] === 's' ? 'Verbe conjugué : ' : 'Verbes conjugués : ') + esc(x[2]) + '. ' + (x[1] === 's' ? 'Un seul verbe conjugué : la phrase est simple.' : 'Plusieurs verbes conjugués : la phrase est complexe.') }; } },
+    { id: 'cc-sens', niv: 'CM2', emoji: '🧭', titre: 'Temps, lieu, cause, manière', desc: 'Les compléments circonstanciels',
+      gen: function (R) { var x = R.un(CC_SENS), b = CC_SENS_L[x[1]]; return { cle: 'cs' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Ce complément circonstanciel est…', rep: b, choix: ['t', 'l', 'c', 'm'].map(function (k) { return lettre(CC_SENS_L[k]); }), cols: 1, expl: 'Le groupe surligné répond à la question ' + b.replace(/^.*\((.*)\)$/, '« $1 »') + ' : c\'est un complément circonstanciel ' + b.replace(/ \(.*$/, '') + '.' }; } },
+    { id: 'sujet-inverse', niv: 'CM2', emoji: '🔄', titre: 'Le sujet inversé', desc: 'Quand le sujet est après le verbe',
+      gen: function (R) { var x = R.un(SUJ_INV); return { cle: 'si' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Quel est le sujet du verbe surligné ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: 'Ici, le sujet est placé après le verbe : c\'est « ' + esc(x[1]) + ' » qui fait l\'action. Le verbe s\'accorde avec lui.' }; } },
+    { id: 'en-y', niv: 'CM2', emoji: '↪️', titre: 'Les pronoms en et y', desc: 'J\'en mange, j\'y vais',
+      gen: function (R) { var x = R.un(EN_Y); return { cle: 'ey' + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: 'Quel pronom remplace le groupe surligné ?', rep: x[1], choix: ['en', 'y', 'lui'].map(lettre), cols: 3, expl: EN_Y_X[x[1]] + ' : <b>' + esc(x[2]) + '</b>' }; } },
+    { id: 'dictionnaire', niv: 'CM2', emoji: '📖', titre: 'Chercher dans le dictionnaire', desc: 'L\'ordre des lettres, les abréviations',
+      gen: function (R) { if (R.ent(0, 2) === 0) { var a = R.un(DICO_ABR); return { cle: 'da' + a[0], vis: '<span class="ph">' + a[0] + '</span>', q: 'Dans un dictionnaire, que veut dire cette abréviation ?', rep: a[1], choix: R.qcm(a[1], DICO_ABR.map(function (z) { return z[1]; }).filter(function (z) { return z !== a[1]; }), 4).map(lettre), cols: 2, expl: '« ' + a[0] + ' » veut dire « ' + a[1] + ' ». Ces abréviations, juste après le mot, disent sa nature et son genre.' }; }
+        var l = R.un(DICO_ORDRE), tri = l.slice().sort(comparer); return { cle: 'do' + l.join(), q: 'Dans le dictionnaire, quel mot vient en <b>premier</b> ?', dit: 'Dans le dictionnaire, quel mot vient en premier ?', rep: tri[0], choix: R.mel(l).map(lettre), cols: 2, expl: 'Les mots commencent par les mêmes lettres : on compare la première lettre différente. Ordre : ' + tri.join(', ') + '.' }; } }
   ];
 
   window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
