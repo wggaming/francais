@@ -44,7 +44,7 @@ window.PLUS = {
 <p>« Dans la cour, les enfants jouent. » Qui est-ce qui joue ? <b>Les enfants</b>. On peut aussi l'encadrer par « c'est… qui » : ce sont les enfants qui jouent.</p>
 <p>Le sujet commande le verbe : c'est lui qui décide de sa terminaison.</p>`,
   'accords': `<p>Dans le groupe nominal, le <b>déterminant</b> et l'<b>adjectif</b> s'accordent avec le nom : même genre (masculin ou féminin) et même nombre (singulier ou pluriel).</p>
-<p>« un petit chat » → « des petit<b>s</b> chat<b>s</b> » ; « une petit<b>e</b> chatte » → « des petit<b>es</b> chatte<b>s</b> ».</p>
+<p>« un petit chat » → « les petit<b>s</b> chat<b>s</b> » ; « une petit<b>e</b> chatte » → « les petit<b>es</b> chatte<b>s</b> ».</p>
 <p>Astuce : trouve d'abord le nom, puis regarde son déterminant pour savoir s'il est au pluriel.</p>`,
   'pluriel': `<p>Au pluriel, on ajoute en général un <b>s</b>. Mais :</p>
 <ul><li>-au, -eau, -eu prennent un <b>x</b> : des bateaux, des jeux (sauf pneus, bleus).</li>
@@ -125,7 +125,7 @@ Object.assign(window.PLUS, {
 Object.assign(window.PLUS, {
   /* ---------- nouveaux jeux CP et CM1 ---------- */
   'interrogative-cp': `<p>Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>.</p>
-<p>Quand elle <b>pose une question</b>, elle finit par un <b>point d'interrogation ?</b> Souvent, elle commence par un mot qui interroge : où, qui, quand, comment, pourquoi, est-ce que…</p>`,
+<p>Quand elle <b>pose une question</b>, elle finit par un <b>point d'interrogation (?)</b>. Souvent, elle commence par un mot qui interroge : où, qui, quand, comment, pourquoi, est-ce que…</p>`,
   'un-une': `<p>Devant un nom, on met un petit mot : le <b>déterminant</b>.</p>
 <ul><li><b>un</b> pour un mot masculin : un chat, un vélo ;</li>
 <li><b>une</b> pour un mot féminin : une pomme, une maison ;</li>
@@ -151,7 +151,7 @@ Object.assign(window.PLUS, {
   'determinants': `<ul><li>Articles définis : le, la, l', les. Articles indéfinis : un, une, des.</li><li>Possessifs : mon, ton, son, notre, votre, leur (et ma, mes, nos, leurs…).</li><li>Démonstratifs : ce, cet, cette, ces.</li></ul>
 <p>Devant un nom masculin qui commence par une voyelle ou un h muet, on écrit <b>cet</b> : cet arbre, cet homme.</p>`,
   'pp-etre': `<p>Avec l'auxiliaire <b>être</b>, le participe passé s'accorde avec le sujet, comme un adjectif.</p>
-<p>Il est parti, elle est parti<b>e</b>, ils sont parti<b>s</b>, elles sont parti<b>es</b>. Astuce : remplace par un verbe du 3e groupe (prendre → pris) pour entendre la différence.</p>`,
+<p>Il est parti, elle est parti<b>e</b>, ils sont parti<b>s</b>, elles sont parti<b>es</b>. Astuce : on l'accorde comme un adjectif : il est petit, elle est petit<b>e</b> ; il est parti, elle est parti<b>e</b>.</p>`,
   'radical': `<ul><li>-cer : ç devant a et o (nous commençons, il lançait).</li><li>-ger : ge devant a et o (nous mangeons, il nageait).</li><li>appeler, jeter : on double la consonne devant un e muet (il appelle, elle jette).</li><li>acheter, geler, lever, peser, répéter : accent grave devant un e muet (il achète, il répète).</li><li>-oyer, -uyer : y devient i devant un e muet (il nettoie, tu essuies).</li></ul>`,
   'mots-invariables': `<p>Les mots invariables ne changent jamais : mais, ou, et, donc, or, ni, car (conjonctions de coordination), et les adverbes comme souvent, toujours, très, vite, hier.</p>
 <p>« Car » donne la cause, « donc » la conséquence, « mais » une opposition, « ou » un choix.</p>`,
