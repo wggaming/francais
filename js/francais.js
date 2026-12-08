@@ -1166,6 +1166,138 @@
     ["Les oiseaux chantent <mark>dans les arbres</mark>.", "complément circonstanciel"],
     ["<mark>Mes cousins</mark> arrivent demain.", "sujet"],
     ["Mamie tricote <mark>une écharpe</mark>.", "COD"]);
-  window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
+
+  /* ---------- 6e (08/12/2026, Matthieu : « commencer à faire des jeux pour la 6e ») ----------
+     Programme de français du cycle 3 (2025) et repères de 6e : classes de mots (dont adverbe, préposition, conjonction),
+     pronoms compléments, imparfait et passé simple dans le récit, homophones, impératif, formation des mots (racines grecques et latines),
+     culture de l'Antiquité (récits de création, héros et monstres). */
+  var CL6 = ['nom', 'verbe', 'adjectif', 'déterminant', 'pronom', 'adverbe', 'préposition', 'conjonction de coordination'];
+  var CL6_EXPL = { nom: 'Un nom désigne une personne, un animal, une chose ou une idée ; on peut mettre un déterminant devant.', verbe: 'Le verbe se conjugue : on peut changer son temps (hier, demain).', adjectif: 'L\'adjectif précise le nom et s\'accorde avec lui.', 'déterminant': 'Le déterminant est placé devant le nom et indique son genre et son nombre.', pronom: 'Le pronom remplace un nom ou un groupe nominal.', adverbe: 'L\'adverbe est invariable : il précise un verbe, un adjectif ou un autre adverbe (souvent, très, lentement).', 'préposition': 'La préposition est invariable et introduit un complément (à, de, dans, sur, avec, pour, sans…).', 'conjonction de coordination': 'La conjonction de coordination relie deux mots ou deux propositions : mais, ou, et, donc, or, ni, car.' };
+  var NAT6 = [
+    ['Le chat dort <mark>souvent</mark> au soleil.', 'adverbe'], ['Il marche <mark>lentement</mark> vers la porte.', 'adverbe'], ['Ce gâteau est <mark>très</mark> bon.', 'adverbe'], ['Nous partirons <mark>demain</mark> matin.', 'adverbe'],
+    ['Le livre est <mark>sur</mark> la table.', 'préposition'], ['Elle part <mark>avec</mark> son frère.', 'préposition'], ['Je bois un verre <mark>d\'</mark>eau.', 'préposition'], ['Il est sorti <mark>sans</mark> parapluie.', 'préposition'], ['Nous jouons <mark>dans</mark> le jardin.', 'préposition'],
+    ['Il pleut, <mark>mais</mark> nous sortons.', 'conjonction de coordination'], ['Veux-tu du thé <mark>ou</mark> du café ?', 'conjonction de coordination'], ['Je reste à la maison, <mark>car</mark> je suis malade.', 'conjonction de coordination'], ['Il a révisé, <mark>donc</mark> il est prêt.', 'conjonction de coordination'],
+    ['Ulysse <mark>retrouve</mark> enfin Ithaque.', 'verbe'], ['Les héros <mark>affrontèrent</mark> le monstre.', 'verbe'], ['<mark>Leurs</mark> voiles blanches brillent au loin.', 'déterminant'], ['<mark>Cette</mark> légende est ancienne.', 'déterminant'], ['J\'ai lu <mark>plusieurs</mark> contes.', 'déterminant'],
+    ['Le <mark>courage</mark> du héros impressionne la foule.', 'nom'], ['La <mark>colère</mark> de Zeus fut terrible.', 'nom'], ['Une <mark>immense</mark> vague frappa le navire.', 'adjectif'], ['Le cyclope avait un œil <mark>unique</mark>.', 'adjectif'],
+    ['Le Minotaure, Thésée <mark>le</mark> combat dans le labyrinthe.', 'pronom'], ['Ses amis <mark>lui</mark> parlent.', 'pronom'], ['<mark>Nous</mark> lisons l\'Odyssée.', 'pronom'], ['Prends ce sac et donne-<mark>le</mark> à ta sœur.', 'pronom']
+  ];
+  var PRO6 = [
+    ['Je donne le livre à ma sœur. → Je … donne le livre.', 'lui', ['la', 'leur', 'le'], 'Donner quelque chose À quelqu\'un : « à ma sœur » est un COI au singulier, on le remplace par « lui ».'],
+    ['J\'appelle mes amis. → Je … appelle.', 'les', ['leur', 'lui', 'leurs'], 'Appeler quelqu\'un : « mes amis » est un COD au pluriel, on le remplace par « les ».'],
+    ['Je parle à mes parents. → Je … parle.', 'leur', ['les', 'leurs', 'lui'], 'Parler À quelqu\'un : « à mes parents » est un COI au pluriel. Le pronom « leur » ne prend jamais de s.'],
+    ['Tu regardes la mer. → Tu … regardes.', 'la', ['lui', 'le', 'les'], 'Regarder quelque chose : « la mer » est un COD féminin singulier, on le remplace par « la ».'],
+    ['Elle écrit à son grand-père. → Elle … écrit.', 'lui', ['le', 'leur', 'la'], 'Écrire À quelqu\'un : COI singulier, on dit « lui », même pour un homme.'],
+    ['Nous cherchons le trésor. → Nous … cherchons.', 'le', ['lui', 'la', 'leur'], 'Chercher quelque chose : « le trésor » est un COD masculin singulier, on dit « le ».'],
+    ['Ulysse obéit aux dieux. → Ulysse … obéit.', 'leur', ['les', 'lui', 'leurs'], 'Obéir À quelqu\'un : « aux dieux » est un COI au pluriel, on dit « leur ».'],
+    ['Le professeur félicite les élèves. → Le professeur … félicite.', 'les', ['leur', 'lui', 'leurs'], 'Féliciter quelqu\'un : COD au pluriel, on dit « les ».'],
+    ['Je téléphone à Inès. → Je … téléphone.', 'lui', ['la', 'leur', 'le'], 'Téléphoner À quelqu\'un : COI au singulier, on dit « lui ».'],
+    ['Vous rangez vos affaires. → Vous … rangez.', 'les', ['leur', 'lui', 'la'], 'Ranger quelque chose : « vos affaires » est un COD au pluriel, on dit « les ».'],
+    ['Il offre des fleurs à ses voisines. → Il … offre des fleurs.', 'leur', ['les', 'lui', 'leurs'], 'Offrir quelque chose À quelqu\'un : « à ses voisines » est un COI au pluriel, on dit « leur ».'],
+    ['Thésée tue le Minotaure. → Thésée … tue.', 'le', ['lui', 'la', 'les'], 'Tuer quelqu\'un : COD masculin singulier, on dit « le ».'],
+    ['On raconte la légende aux enfants. → On … raconte la légende.', 'leur', ['les', 'lui', 'leurs'], 'Raconter quelque chose À quelqu\'un : COI au pluriel, on dit « leur ».'],
+    ['Je connais cette histoire. → Je … connais.', 'la', ['lui', 'le', 'leur'], 'Connaître quelque chose : « cette histoire » est un COD féminin singulier, on dit « la ».']
+  ];
+  var PSI6 = [
+    ['Il pleuvait depuis le matin. Soudain, la porte (s\'ouvrir)…', 's\'ouvrit', ['s\'ouvrait'], 'Une action soudaine, qui arrive une fois dans le récit : passé simple.'],
+    ['Autrefois, le roi (habiter)… un immense palais.', 'habitait', ['habita'], 'Une situation qui dure, en arrière-plan du récit : imparfait.'],
+    ['Chaque soir, Pénélope (défaire)… sa toile.', 'défaisait', ['défit'], 'Une action qui se répète (« chaque soir ») : imparfait.'],
+    ['Tout à coup, le cyclope (pousser)… un cri terrible.', 'poussa', ['poussait'], '« Tout à coup » : une action brève et soudaine, au passé simple.'],
+    ['La mer (être)… calme et le ciel était bleu.', 'était', ['fut'], 'Une description du décor : imparfait.'],
+    ['Ulysse dormait quand ses compagnons (ouvrir)… l\'outre des vents.', 'ouvrirent', ['ouvraient'], 'L\'action qui vient interrompre le sommeil d\'Ulysse : passé simple.'],
+    ['Le héros (saisir)… son épée et frappa le monstre.', 'saisit', ['saisissait'], 'Une suite d\'actions qui font avancer l\'histoire : passé simple.'],
+    ['Le loup (avoir)… de grandes dents pointues.', 'avait', ['eut'], 'Un portrait, une description : imparfait.'],
+    ['Un jour, une princesse (arriver)… au château.', 'arriva', ['arrivait'], '« Un jour » : un événement précis du récit, au passé simple.'],
+    ['Les enfants (jouer)… dans la cour quand la cloche sonna.', 'jouaient', ['jouèrent'], 'L\'action en cours, interrompue par la cloche : imparfait.'],
+    ['Enfin, Thésée (sortir)… du labyrinthe.', 'sortit', ['sortait'], '« Enfin » : une action qui fait avancer le récit, au passé simple.'],
+    ['Dans la forêt, les oiseaux (chanter)… doucement.', 'chantaient', ['chantèrent'], 'Une description du décor qui dure : imparfait.'],
+    ['À ce moment-là, Persée (lever)… son bouclier.', 'leva', ['levait'], 'Une action précise, à un moment donné : passé simple.'],
+    ['D\'habitude, le berger (garder)… ses moutons sur la colline.', 'gardait', ['garda'], '« D\'habitude » : une habitude, à l\'imparfait.']
+  ];
+  var HOM6 = [
+    ['… il fait beau, nous allons à la plage.', 'Quand', ['Quant', 'Qu\'en'], 'Quand = lorsque (on peut dire « lorsqu\'il fait beau »).'],
+    ['… à moi, je préfère rester ici.', 'Quant', ['Quand', 'Qu\'en'], 'Quant à = pour ce qui est de. Il est toujours suivi de à, au ou aux.'],
+    ['… penses-tu ?', 'Qu\'en', ['Quand', 'Quant'], 'Qu\'en = que + en : « que penses-tu de cela ? ».'],
+    ['Il ne mange qu\'un … de pain.', 'peu', ['peut', 'peux'], 'Peu = pas beaucoup : on peut dire « un petit morceau ».'],
+    ['Elle … venir avec nous.', 'peut', ['peu', 'peux'], 'Peut = verbe pouvoir avec il ou elle (on peut dire « pouvait »).'],
+    ['Tu … partir maintenant.', 'peux', ['peut', 'peu'], 'Avec tu, le verbe pouvoir s\'écrit « peux ».'],
+    ['… robe est jolie ?', 'Quelle', ['Qu\'elle', 'Quel'], 'Quelle accompagne le nom féminin « robe ».'],
+    ['Je crois … viendra.', 'qu\'elle', ['quelle', 'quel'], 'Qu\'elle = que + elle : on peut dire « qu\'il viendra ».'],
+    ['Il n\'a … frère … sœur.', 'ni', ['n\'y', 'nie'], 'Ni… ni… : ni l\'un, ni l\'autre.'],
+    ['Il … a plus personne.', 'n\'y', ['ni', 'nie'], 'N\'y = ne + y : on dit « il y a », donc « il n\'y a plus ».'],
+    ['Il est parti … dire au revoir.', 'sans', ['s\'en', 'cent'], 'Sans = pas avec : il est parti et n\'a pas dit au revoir.'],
+    ['Elle … va à la piscine.', 's\'en', ['sans', 'cent'], 'S\'en = se + en : elle s\'en va (verbe s\'en aller).'],
+    ['Les enfants … allés au cinéma.', 'sont', ['son', 'ont'], 'Sont = verbe être : on peut dire « étaient ».'],
+    ['Ils … oublié leurs cahiers.', 'ont', ['on', 'sont'], 'Ont = verbe avoir : on peut dire « avaient ».'],
+    ['Je … ai vu hier.', 'l\'ai', ['les', 'lait'], 'L\'ai = le + ai (verbe avoir) : je l\'avais vu.'],
+    ['Le chat lèche … pattes.', 'ses', ['ces', 'c\'est'], 'Ses = les siennes, celles du chat.'],
+    ['Regarde … nuages là-bas !', 'ces', ['ses', 'c\'est'], 'Ces = ceux-là, on les montre.'],
+    ['Il faut … tableau.', 'regarder le', ['regardé le', 'regardez le'], 'Après « il faut », le verbe est à l\'infinitif : on peut dire « il faut voir le tableau ».']
+  ];
+  var IMP6 = [
+    ['(manger, tu) … ta soupe !', 'Mange', ['Manges', 'Mangez'], 'À l\'impératif, les verbes en -er n\'ont pas de s avec « tu » : mange !'],
+    ['(finir, tu) … ton exercice !', 'Finis', ['Finit', 'Fini'], 'Verbe en -ir comme finir : « finis » avec un s, comme au présent.'],
+    ['(aller, tu) … au tableau !', 'Va', ['Vas', 'Vais'], 'Aller à l\'impératif : va, allons, allez.'],
+    ['(être, tu) … sage !', 'Sois', ['Soit', 'Es'], 'Être à l\'impératif : sois, soyons, soyez.'],
+    ['(avoir, vous) … du courage !', 'Ayez', ['Avez', 'Ayiez'], 'Avoir à l\'impératif : aie, ayons, ayez.'],
+    ['(prendre, tu) … ton manteau !', 'Prends', ['Prend', 'Prent'], 'Prendre à l\'impératif : prends, prenons, prenez.'],
+    ['(écouter, nous) … la consigne.', 'Écoutons', ['Écoutez', 'Écoute'], 'Avec « nous », l\'impératif se termine par -ons et n\'a pas de sujet.'],
+    ['(ranger, tu) … ta chambre !', 'Range', ['Ranges', 'Rangez'], 'Verbe en -er : pas de s avec « tu » : range !'],
+    ['(faire, vous) … attention !', 'Faites', ['Faisez', 'Fait'], 'Faire à l\'impératif : fais, faisons, faites.'],
+    ['(savoir, tu) … ta leçon pour demain !', 'Sache', ['Sais', 'Saches'], 'Savoir à l\'impératif : sache, sachons, sachez.'],
+    ['(ouvrir, tu) … la fenêtre !', 'Ouvre', ['Ouvres', 'Ouvris'], 'Ouvrir se conjugue comme un verbe en -er : ouvre, sans s.'],
+    ['(venir, tu) … ici !', 'Viens', ['Vient', 'Vien'], 'Venir à l\'impératif : viens, venons, venez.'],
+    ['(partir, nous) … tout de suite.', 'Partons', ['Partez', 'Pars'], 'Avec « nous », l\'impératif se termine par -ons.'],
+    ['(lire, vous) … ce conte.', 'Lisez', ['Lis', 'Lisons'], 'Avec « vous », l\'impératif se termine par -ez : lisez.']
+  ];
+  var RAC6 = [
+    ['« Hippo- » (hippopotame, hippodrome) vient du grec et veut dire…', 'cheval', ['eau', 'grand', 'rivière'], 'Hippos = cheval en grec. L\'hippopotame est le « cheval du fleuve ».'],
+    ['« Géo- » (géographie, géologie) veut dire…', 'la terre', ['le dessin', 'la mer', 'le ciel'], 'Gê = la terre en grec. La géographie décrit la Terre.'],
+    ['« Chrono- » (chronomètre, chronologie) veut dire…', 'le temps', ['la vitesse', 'la mesure', 'l\'ordre'], 'Chronos = le temps en grec. Un chronomètre mesure le temps.'],
+    ['« Bio- » (biologie, biographie) veut dire…', 'la vie', ['la nature', 'la terre', 'le corps'], 'Bios = la vie en grec. La biologie étudie les êtres vivants.'],
+    ['« -graphie » (orthographe, géographie) veut dire…', 'écrire, décrire', ['parler', 'mesurer', 'voir'], 'Graphein = écrire en grec.'],
+    ['« Aqua- » (aquarium, aquatique) vient du latin et veut dire…', 'l\'eau', ['le poisson', 'le bleu', 'la mer'], 'Aqua = l\'eau en latin.'],
+    ['« Télé- » (téléphone, télescope) veut dire…', 'loin', ['son', 'image', 'vite'], 'Têle = loin en grec : le téléphone porte la voix au loin.'],
+    ['« Micro- » (microscope, microbe) veut dire…', 'petit', ['grand', 'regarder', 'vivant'], 'Mikros = petit en grec.'],
+    ['« Phone » (téléphone, microphone) veut dire…', 'la voix, le son', ['la lumière', 'l\'image', 'la parole écrite'], 'Phônê = la voix, le son en grec.'],
+    ['« Photo- » (photographie) veut dire…', 'la lumière', ['l\'image', 'la couleur', 'le soleil'], 'Phôs, phôtos = la lumière en grec : la photographie « écrit avec la lumière ».'],
+    ['« Mono- » (monologue, monocycle) veut dire…', 'un seul', ['deux', 'tous', 'rond'], 'Monos = seul, unique en grec.'],
+    ['« Poly- » (polygone, polyglotte) veut dire…', 'plusieurs', ['un seul', 'côté', 'langue'], 'Polus = nombreux en grec : un polygone a plusieurs angles.'],
+    ['« -cide » (insecticide, pesticide) vient du latin et veut dire…', 'qui tue', ['qui soigne', 'qui nourrit', 'qui attire'], 'Caedere = tuer en latin : un insecticide tue les insectes.'],
+    ['« -vore » (carnivore, herbivore) vient du latin et veut dire…', 'qui mange', ['qui vit', 'qui chasse', 'qui court'], 'Vorare = manger, dévorer en latin.'],
+    ['« Panique » vient du nom d\'un dieu grec qui effrayait les voyageurs. Lequel ?', 'Pan', ['Zeus', 'Hermès', 'Apollon'], 'Pan, dieu des bergers, poussait des cris qui semaient la panique.'],
+    ['Un travail « herculéen » est un travail…', 'qui demande une force immense', ['très rapide', 'très ancien', 'fait en équipe'], 'Comme les douze travaux d\'Hercule (Héraclès chez les Grecs).'],
+    ['Une « odyssée » est…', 'un long voyage plein d\'aventures', ['un chant triste', 'une bataille', 'un repas de fête'], 'Comme l\'Odyssée d\'Homère, le long retour d\'Ulysse vers Ithaque.'],
+    ['Un « dédale » est…', 'un endroit où l\'on se perd', ['une échelle', 'un jardin fleuri', 'un char de course'], 'Dédale est l\'architecte qui construisit le labyrinthe du Minotaure.']
+  ];
+  var MYT6 = [
+    ['Qui est le roi des dieux de l\'Olympe ?', 'Zeus', ['Poséidon', 'Hadès', 'Arès'], 'Zeus règne sur l\'Olympe et lance la foudre.', '⚡'],
+    ['Quel dieu grec règne sur les mers ?', 'Poséidon', ['Zeus', 'Apollon', 'Hermès'], 'Poséidon tient un trident et commande aux flots.', '🔱'],
+    ['Quelle ruse permet aux Grecs d\'entrer dans Troie ?', 'un grand cheval de bois', ['un tunnel sous les murs', 'une échelle géante', 'un déguisement de berger'], 'Les soldats grecs se cachent dans le cheval, que les Troyens font entrer dans la ville.', '🐴'],
+    ['Quel héros met dix ans à rentrer chez lui, à Ithaque ?', 'Ulysse', ['Achille', 'Thésée', 'Persée'], 'C\'est le voyage raconté dans l\'Odyssée d\'Homère.', '⛵'],
+    ['Comment Ulysse échappe-t-il au cyclope Polyphème ?', 'il l\'aveugle puis sort caché sous un bélier', ['il le noie dans la mer', 'il l\'endort avec une chanson', 'il le transforme en pierre'], 'Ulysse se présente sous le nom de « Personne », aveugle le cyclope, puis s\'échappe accroché sous un bélier.', '👁️'],
+    ['Qui aide Thésée à sortir du labyrinthe grâce à un fil ?', 'Ariane', ['Pénélope', 'Athéna', 'Médée'], 'Ariane lui donne une pelote de fil pour retrouver la sortie après avoir tué le Minotaure.', '🧶'],
+    ['Quel monstre a un corps d\'homme et une tête de taureau ?', 'le Minotaure', ['le cyclope', 'la Méduse', 'le centaure'], 'Il était enfermé dans le labyrinthe de Crète.', '🐂'],
+    ['Pourquoi ne faut-il pas regarder Méduse ?', 'son regard change en pierre', ['elle rend aveugle', 'elle endort pour cent ans', 'elle fait perdre la mémoire'], 'Persée la combat en regardant son reflet dans son bouclier.', '🐍'],
+    ['Qui vole le feu aux dieux pour le donner aux hommes ?', 'Prométhée', ['Hermès', 'Icare', 'Héraclès'], 'Zeus le punit en l\'enchaînant à un rocher.', '🔥'],
+    ['Pourquoi Icare tombe-t-il dans la mer ?', 'il vole trop près du soleil et la cire de ses ailes fond', ['il s\'endort en volant', 'un aigle l\'attaque', 'ses ailes sont trop lourdes'], 'Son père Dédale l\'avait pourtant prévenu de ne pas monter trop haut.', '☀️'],
+    ['Qu\'est-ce qui s\'échappe de la boîte que Pandore ouvre ?', 'tous les malheurs du monde', ['des pièces d\'or', 'des oiseaux', 'la lumière du jour'], 'Seule l\'espérance reste au fond de la boîte.', '📦'],
+    ['Combien de travaux Héraclès doit-il accomplir ?', 'douze', ['sept', 'trois', 'vingt'], 'Parmi eux : vaincre le lion de Némée et l\'hydre de Lerne.', '🦁'],
+    ['Qui attend Ulysse pendant vingt ans en tissant une toile ?', 'Pénélope', ['Ariane', 'Hélène', 'Circé'], 'Elle défait sa toile chaque nuit pour repousser les prétendants.', '🧵'],
+    ['Quelle déesse est la protectrice d\'Ulysse ?', 'Athéna', ['Aphrodite', 'Héra', 'Artémis'], 'Athéna, déesse de la sagesse, aide souvent Ulysse.', '🦉'],
+    ['Où est le seul point faible d\'Achille ?', 'au talon', ['au cou', 'à l\'épaule', 'au genou'], 'Sa mère l\'avait plongé dans le Styx en le tenant par le talon : d\'où l\'expression « talon d\'Achille ».', '🛡️'],
+    ['Que chantent les sirènes pour attirer les marins ?', 'un chant irrésistible', ['une berceuse', 'un chant de guerre', 'rien, elles sont muettes'], 'Ulysse se fait attacher au mât et ses marins se bouchent les oreilles avec de la cire.', '🧜']
+  ];
+  A.push(
+    { id: 'nature-6e', niv: '6E', emoji: '🏷️', titre: 'Les classes de mots', desc: 'Adverbe, préposition, conjonction…',
+      gen: function (R) { var n = R.un(NAT6); return { cle: 'n6' + n[0], vis: '<span class="ph">' + n[0] + '</span>', q: 'Quelle est la classe du mot surligné ?', rep: n[1], choix: R.qcm(n[1], R.mel(CL6), 4).map(lettre), cols: 1, expl: CL6_EXPL[n[1]] }; } },
+    { id: 'pronoms-6e', niv: '6E', emoji: '🔁', titre: 'Le, la, les, lui, leur', desc: 'Remplacer un COD ou un COI', gen: liste(PRO6, 'Quel pronom complète la phrase ?', 2) },
+    { id: 'ps-imparfait-6e', niv: '6E', emoji: '📜', titre: 'Imparfait ou passé simple ?', desc: 'Le décor ou l\'action du récit', gen: liste(PSI6, 'Quelle forme convient dans ce récit ?', 2) },
+    { id: 'homophones-6e', niv: '6E', emoji: '👯', titre: 'Homophones de 6e', desc: 'quand/quant/qu\'en, peu/peut/peux…', gen: liste(HOM6, 'Quel mot complète la phrase ?') },
+    { id: 'imperatif-6e', niv: '6E', emoji: '📣', titre: 'L\'impératif', desc: 'Mange ! Finis ! Soyez sages !', gen: liste(IMP6, 'Quelle forme de l\'impératif convient ?') },
+    { id: 'racines-6e', niv: '6E', emoji: '🏛️', titre: 'Mots grecs et latins', desc: 'Hippo-, géo-, -vore, panique…', gen: liste(RAC6, 'Choisis la bonne réponse.', 1) },
+    { id: 'mythes-6e', niv: '6E', emoji: '⚡', titre: 'Mythes et héros', desc: 'Ulysse, Thésée, Prométhée…',
+      gen: function (R) { var x = R.un(MYT6); return { cle: 'my' + x[0], vis: '<span style="font-size:56px" aria-hidden="true">' + x[4] + '</span>', q: esc(x[0]), rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: esc(x[3]) }; } }
+  );
+  window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
   window.__conj = conj;
 })();

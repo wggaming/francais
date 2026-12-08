@@ -223,4 +223,19 @@ Object.assign(window.PLUS, {
 <p>C'est la <b>phrase</b> qui dit quel sens choisir. Dans le dictionnaire, chaque sens a son numéro.</p>`,
   'complements-ce2': `<p>Les <b>compléments de phrase</b> disent <b>où</b> (dans la cour), <b>quand</b> (ce matin) ou <b>comment</b> (doucement).</p>
 <p>On peut souvent les <b>déplacer</b> ou les <b>supprimer</b> : « Ce matin, le chat dort. » → « Le chat dort ce matin. » → « Le chat dort. »</p>`,
+  /* ---------- 6e (08/12/2026) ---------- */
+  'nature-6e': `<p>Les mots <b>variables</b> changent de forme : nom, verbe, adjectif, déterminant, pronom.</p>
+<p>Les mots <b>invariables</b> ne changent jamais : l'<b>adverbe</b> (souvent, très, vite), la <b>préposition</b> (à, de, dans, sur, avec, pour, sans) et la <b>conjonction de coordination</b> (mais, ou, et, donc, or, ni, car).</p>`,
+  'pronoms-6e': `<p><b>COD</b> (sans préposition) : on le remplace par <b>le, la, l', les</b>. J'appelle mes amis → je les appelle.</p>
+<p><b>COI</b> (avec « à ») : on le remplace par <b>lui</b> (singulier) ou <b>leur</b> (pluriel). Je parle à mes parents → je leur parle. Le pronom <b>leur</b> devant un verbe ne prend jamais de s.</p>`,
+  'ps-imparfait-6e': `<p>Dans un récit au passé, l'<b>imparfait</b> sert au décor, aux descriptions, aux habitudes et aux actions qui durent : il pleuvait, chaque soir elle tissait.</p>
+<p>Le <b>passé simple</b> sert aux actions précises qui font avancer l'histoire : soudain, la porte s'ouvrit.</p>`,
+  'homophones-6e': `<p>Pour choisir, on <b>remplace</b> : quand → lorsque ; quant à → pour ce qui est de ; peut → pouvait ; peu → pas beaucoup ; qu'elle → qu'il ; sans → avec (le contraire).</p>
+<p>Si le remplacement marche, c'est la bonne orthographe.</p>`,
+  'imperatif-6e': `<p>L'<b>impératif</b> sert à donner un ordre ou un conseil. Il n'a que trois personnes (tu, nous, vous) et pas de sujet : mange, mangeons, mangez.</p>
+<p>Avec « tu », les verbes en <b>-er</b> (et ouvrir, offrir, cueillir) n'ont <b>pas de s</b> : mange ! Mais : finis, prends, viens. À retenir : sois, aie, va, sache.</p>`,
+  'racines-6e': `<p>Beaucoup de mots français sont fabriqués avec des <b>racines grecques ou latines</b> : connaître la racine aide à deviner le sens d'un mot nouveau.</p>
+<p>Exemples : hippo (cheval), géo (terre), chrono (temps), bio (vie), graphie (écrire), télé (loin), micro (petit), -vore (qui mange).</p>`,
+  'mythes-6e': `<p>Les <b>mythes</b> grecs racontent les dieux de l'Olympe (Zeus, Poséidon, Athéna…) et les exploits des héros : Ulysse, Thésée, Persée, Héraclès.</p>
+<p>Beaucoup d'expressions en viennent : un travail herculéen, une odyssée, le talon d'Achille, la boîte de Pandore.</p>`,
 });
