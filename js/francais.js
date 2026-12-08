@@ -13,7 +13,7 @@
   var PREMIER = [['🐱', 'chat', 'ch'], ['🌙', 'lune', 'l'], ['🐭', 'souris', 's'], ['🍎', 'pomme', 'p'], ['🚗', 'voiture', 'v'], ['🏠', 'maison', 'm'], ['🌹', 'rose', 'r'], ['🍅', 'tomate', 't'], ['🔥', 'feu', 'f'], ['🍌', 'banane', 'b'], ['🐍', 'serpent', 's'], ['🦁', 'lion', 'l'], ['🐮', 'vache', 'v'], ['🍓', 'fraise', 'f'], ['🐢', 'tortue', 't'], ['🎁', 'cadeau', 'c'], ['🥕', 'carotte', 'c'], ['🐑', 'mouton', 'm'], ['🌞', 'soleil', 's'], ['🦋', 'papillon', 'p'], ['🐴', 'cheval', 'ch'], ['🦊', 'renard', 'r'], ['🐸', 'grenouille', 'g'], ['🍰', 'gâteau', 'g'], ['🌳', 'arbre', 'a'], ['✈️', 'avion', 'a'], ['🦉', 'hibou', 'i'], ['🐝', 'abeille', 'a'], ['🎹', 'piano', 'p'], ['📚', 'livre', 'l'], ['🦷', 'dent', 'd'], ['🐬', 'dauphin', 'd'], ['🧀', 'fromage', 'f'], ['🌽', 'maïs', 'm'], ['👟', 'chaussure', 'ch'], ['🐊', 'crocodile', 'c'], ['🎈', 'ballon', 'b'], ['🥖', 'baguette', 'b'], ['👑', 'roi', 'r'], ['🐧', 'pingouin', 'p'], ['🔑', 'clé', 'c'], ['🍐', 'poire', 'p'], ['👃', 'nez', 'n'], ['🪺', 'nid', 'n'], ['🐻', 'ours', 'ou'], ['🥚', 'œuf', 'eu'], ['🐘', 'éléphant', 'é'], ['🍊', 'orange', 'o'], ['🌂', 'parapluie', 'p'], ['🦎', 'lézard', 'l'], ['🦬', 'bison', 'b'], ['🐯', 'tigre', 't'], ['🥛', 'lait', 'l']];
   var SONS_CONS = ['ch', 'l', 's', 'p', 'v', 'm', 'r', 't', 'f', 'b', 'c', 'g', 'd', 'n', 'j', 'a', 'o', 'i', 'é', 'ou'];
   /* les sons : [emoji, mot, son entendu] (un seul son de la liste dans le mot) */
-  var SONS = [['🐺', 'loup', 'ou'], ['🐔', 'poule', 'ou'], ['👄', 'bouche', 'ou'], ['🐻', 'ours', 'ou'], ['🐭', 'souris', 'ou'], ['🥬', 'chou', 'ou'], ['🦁', 'lion', 'on'], ['🍋', 'citron', 'on'], ['🐷', 'cochon', 'on'], ['✈️', 'avion', 'on'], ['🍬', 'bonbon', 'on'], ['🦸', 'héros', 'o'], ['🍊', 'orange', 'an'], ['🐘', 'éléphant', 'an'], ['👩', 'maman', 'an'], ['🐍', 'serpent', 'an'], ['🦷', 'dent', 'an'], ['🧤', 'gant', 'an'], ['👑', 'roi', 'oi'], ['🍐', 'poire', 'oi'], ['⭐', 'étoile', 'oi'], ['🚗', 'voiture', 'oi'], ['🐰', 'lapin', 'in'], ['🎄', 'sapin', 'in'], ['🍞', 'pain', 'in'], ['✋', 'main', 'in'], ['🍇', 'raisin', 'in'], ['🦊', 'renard', 'ar'], ['🧀', 'fromage', 'o'], ['🌹', 'rose', 'o'], ['🐮', 'vache', 'a'], ['🐱', 'chat', 'a'], ['🔥', 'feu', 'eu'], ['🥚', 'œuf', 'eu'], ['💙', 'bleu', 'eu'], ['🐟', 'poisson', 'oi'], ['🌲', 'pin', 'in'], ['🎺', 'trompette', 'on'], ['🐄', 'vache', 'a']];
+  var SONS = [['🐺', 'loup', 'ou'], ['🐔', 'poule', 'ou'], ['👄', 'bouche', 'ou'], ['🐻', 'ours', 'ou'], ['🐭', 'souris', 'ou'], ['🥬', 'chou', 'ou'], ['🦁', 'lion', 'on'], ['🍋', 'citron', 'on'], ['🐷', 'cochon', 'on'], ['✈️', 'avion', 'on'], ['🍬', 'bonbon', 'on'], ['🦸', 'héros', 'o'], ['🍊', 'orange', 'an'], ['🐘', 'éléphant', 'an'], ['👩', 'maman', 'an'], ['🐍', 'serpent', 'an'], ['🦷', 'dent', 'an'], ['🧤', 'gant', 'an'], ['👑', 'roi', 'oi'], ['🍐', 'poire', 'oi'], ['⭐', 'étoile', 'oi'], ['🚗', 'voiture', 'oi'], ['🐰', 'lapin', 'in'], ['🎄', 'sapin', 'in'], ['🍞', 'pain', 'in'], ['✋', 'main', 'in'], ['🍇', 'raisin', 'in'], ['🦊', 'renard', 'ar'], ['🧀', 'fromage', 'o'], ['🌹', 'rose', 'o'], ['🐮', 'vache', 'a'], ['🐱', 'chat', 'a'], ['🔥', 'feu', 'eu'], ['🥚', 'œuf', 'eu'], ['💙', 'bleu', 'eu'], ['🐟', 'poisson', 'oi'], ['🌲', 'pin', 'in'], ['🎺', 'trompette', 'on'], ['🐄', 'vache', 'a'], ['🦒', 'girafe', 'a'], ['🌵', 'cactus', 'a'], ['🚲', 'vélo', 'o'], ['🐊', 'crocodile', 'o'], ['🎲', 'jeu', 'eu'], ['2️⃣', 'deux', 'eu']];
   var SONS_LISTE = ['ou', 'on', 'an', 'oi', 'in', 'eu', 'o', 'a'];
   /* À l'oral, ces leurres se prononcent comme la bonne réponse : on les remplace dans « J'écoute, je lis ». */
   var ECOUTE_REMPL = { sourit: 'sourd', paume: 'pompe', pin: 'pont', lou: 'loupe', dans: 'dune', tortues: 'tordu', pluies: 'plage' };
@@ -60,9 +60,16 @@
     return conj(etre ? 'être' : 'avoir', 'pr', p) + ' ' + pp;
   }
   function avecSujet(p, forme) { var s = PERS[p]; if (p === 0 && /^[aeéèêiouyh]/.test(forme) && !/^h[ae]/.test(forme)) return 'j\'' + forme; return s + ' ' + forme; }
+  /* Réglage des jeux de conjugaison (08/12, « réviser juste sa leçon ») : les familles de verbes à cocher. */
+  function famille(v) { return v === 'être' || v === 'avoir' ? 'ea' : IR.indexOf(v) >= 0 ? 'ir' : IRR[v] ? 'irr' : 'er'; }
   function genConj(t, pool) {
-    return function (R) {
-      var v = pool ? R.un(pool) : R.un(R.ent(0, 2) ? Object.keys(IRR).concat(IR) : ER), p = R.ent(0, 5), bonne = conj(v, t, p);
+    var tous = pool || ['être', 'avoir'].concat(ER, IR, Object.keys(IRR).filter(function (v) { return v !== 'être' && v !== 'avoir'; }));
+    var fams = ['ea', 'er', 'ir', 'irr'].filter(function (f) { return tous.some(function (v) { return famille(v) === f; }); });
+    var irr = tous.filter(function (v) { return famille(v) === 'irr'; });
+    var LIB = { ea: 'être et avoir', er: 'les verbes en -er', ir: 'les verbes en -ir (finir)', irr: irr.length > 2 ? irr.slice(0, 3).join(', ') + '…' : irr.join(' et ') };
+    var f = function (R) {
+      var fs = R.opt('verbes', fams), fam = R.un(fams.filter(function (x) { return fs.indexOf(x) >= 0; }).concat(fs.some(function (x) { return fams.indexOf(x) >= 0; }) ? [] : fams));
+      var v = R.un(tous.filter(function (x) { return famille(x) === fam; })), p = R.ent(0, 5), bonne = conj(v, t, p);
       var leurres = R.mel([0, 1, 2, 3, 4, 5].filter(function (x) { return x !== p; })).map(function (x) { return conj(v, t, x); })
         .concat(Object.keys(TEMPS).filter(function (x) { return x !== t; }).map(function (x) { return conj(v, x, p); }));
       leurres = R.mel(leurres);
@@ -76,6 +83,8 @@
         choix: l.map(function (x) { return { t: esc(x), v: x }; }),
         expl: (masc ? avecSujet(p, bonne) + ' (avec l\'auxiliaire être : le participe s\'accorde avec le sujet ; au féminin : « ' + bonne.replace(/(s?)$/, 'e$1') + ' »).' : avecSujet(p, bonne).replace(/^il /, 'il / elle / on ').replace(/^ils /, 'ils / elles ') + (t === 'pc' ? (etre ? ' (avec l\'auxiliaire être : le participe s\'accorde avec le sujet).' : ' (avec l\'auxiliaire avoir).') : '')) + anConj(v, t, p, bonne) };
     };
+    f.options = [{ id: 'verbes', titre: 'Quels verbes ?', choix: fams.map(function (x) { return [x, LIB[x]]; }) }];
+    return f;
   }
 
   /* ---------- CE1 et CE2 (06/12 soir), programme de français 2024 (BO n° 41 du 31 octobre 2024) ---------- */
@@ -153,8 +162,20 @@
 
 
   /* question à choix tirée d'une liste : [phrase, bonne, [leurres], explication] */
-  function liste(L, q, cols) {
-    return function (R) { var x = R.un(L); return { cle: q + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: q, rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: cols || (x[2].length === 2 ? 3 : 2), expl: x[3] }; };
+  /* Homophones : groupes à cocher (a/à, et/est…), les groupes de moins de 3 phrases vont dans « les autres ». */
+  var LIB_H = { 'est/et': 'et / est', "c'est/ces/ses": "ces / ses / c'est", "c'est/ces/s'est/ses": "ces / ses / c'est / s'est", "l'a/la/là": "la / là / l'a", "qu'elle/quel/quelle": "quel / quelle / qu'elle", 'mais/mes/met': 'mes / mais / met', 'autres': 'les autres' };
+  function groupesH(L) {
+    var k = function (x) { return [x[1]].concat(x[2]).map(function (m) { return String(m).toLowerCase(); }).sort().join('/'); }, n = {}, ordre = [];
+    L.forEach(function (x) { var c = k(x); if (!n[c]) { n[c] = 0; ordre.push(c); } n[c]++; });
+    var cle = function (x) { var c = k(x); return n[c] >= 3 ? c : 'autres'; };
+    var gs = ordre.filter(function (c) { return n[c] >= 3; }); if (gs.length < ordre.length) gs.push('autres');
+    return { cle: cle, options: gs.length > 1 ? [{ id: 'mots', titre: 'Quels mots ?', choix: gs.map(function (c) { return [c, LIB_H[c] || c.replace(/\//g, ' / ')]; }) }] : null };
+  }
+  function liste(L, q, cols, homo) {
+    var G = homo && groupesH(L);
+    var f = function (R) { var x = R.un(G ? R.coches('mots', L, G.cle) : L); return { cle: q + x[0], vis: '<span class="ph">' + x[0] + '</span>', q: q, rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: cols || (x[2].length === 2 ? 3 : 2), expl: x[3] }; };
+    if (G && G.options) f.options = G.options;
+    return f;
   }
 
   /* ---------- CE1 ---------- */
@@ -513,11 +534,13 @@
   var A = [
     /* ===================== CP ===================== */
     { id: 'lettres', niv: 'CP', emoji: '🔤', titre: 'Les lettres', desc: 'b, d, p, q : ne pas confondre', audio: true,
-      gen: function (R) { var g = R.un(LETTRES_PIEGES), x = R.un(g); return { cle: 'l' + x + g.join(''), vis: '<span aria-hidden="true">🔊</span>', q: 'Touche la lettre « ' + x + ' ».', dit: 'Touche la lettre ' + NOMS_LETTRES[x] + '.', rep: x, choix: R.mel(g).map(lettre), expl: 'Écoute bien : ' + x + ' se dit « ' + NOMS_LETTRES[x] + ' ».' }; } },
+      options: [{ id: 'lettres', titre: 'Quelles lettres ?', choix: LETTRES_PIEGES.map(function (g) { return [g.join(''), g.join(', ')]; }) }],
+      gen: function (R) { var g = R.un(R.coches('lettres', LETTRES_PIEGES, function (g) { return g.join(''); })), x = R.un(g); return { cle: 'l' + x + g.join(''), vis: '<span aria-hidden="true">🔊</span>', q: 'Touche la lettre « ' + x + ' ».', dit: 'Touche la lettre ' + NOMS_LETTRES[x] + '.', rep: x, choix: R.mel(g).map(lettre), expl: 'Écoute bien : ' + x + ' se dit « ' + NOMS_LETTRES[x] + ' ».' }; } },
     { id: 'premier-son', niv: 'CP', emoji: '👂', titre: 'Le premier son', desc: 'Quel son entends-tu au début ?', audio: true,
       gen: function (R) { var m = R.un(PREMIER); return { cle: 'ps' + m[1], vis: img(m[0]), q: 'Quel son entends-tu au début de « ' + m[1] + ' » ?', dit: 'Quel est le premier son de : ' + m[1] + ' ?', rep: m[2], choix: R.qcm(m[2], R.mel(SONS_CONS), 4).map(function (x) { return { t: esc(x), v: x, dit: x === m[2] ? sonLu(x, m[1]) : (SON_LU[x] || 'la lettre ' + x) }; }), expl: '« ' + m[1] + ' » commence par « ' + m[2] + ' ».' }; } },
     { id: 'sons', niv: 'CP', emoji: '🎵', titre: 'Les sons', desc: 'ou, on, an, oi, in…', audio: true,
-      gen: function (R) { var m = R.un(SONS.filter(function (x) { return AFF_SON[x[2]] && x[2] !== 'ar'; })); return { cle: 'so' + m[1], vis: img(m[0]), q: 'Quel son entends-tu dans « ' + m[1] + ' » ?', dit: 'Quel est le son que tu entends dans : ' + m[1] + ' ?', rep: m[2], choix: R.qcm(m[2], R.mel(SONS_LISTE.filter(function (s) { return m[1].indexOf(s) < 0 || s === m[2]; })), 4).map(function (s) { return { t: esc(AFF_SON[s]), v: s, dit: s === m[2] ? sonLu(s, m[1]) : (SON_LU[s] || s) }; }), expl: 'Dans « ' + m[1] + ' », on entend le son « ' + AFF_SON[m[2]] + ' ».' }; } },
+      options: [{ id: 'sons', titre: 'Quels sons ?', choix: SONS_LISTE.map(function (x) { return [x, AFF_SON[x]]; }) }],
+      gen: function (R) { var m = R.un(R.coches('sons', SONS.filter(function (x) { return AFF_SON[x[2]] && x[2] !== 'ar'; }), function (x) { return x[2]; })); return { cle: 'so' + m[1], vis: img(m[0]), q: 'Quel son entends-tu dans « ' + m[1] + ' » ?', dit: 'Quel est le son que tu entends dans : ' + m[1] + ' ?', rep: m[2], choix: R.qcm(m[2], R.mel(SONS_LISTE.filter(function (s) { return m[1].indexOf(s) < 0 || s === m[2]; })), 4).map(function (s) { return { t: esc(AFF_SON[s]), v: s, dit: s === m[2] ? sonLu(s, m[1]) : (SON_LU[s] || s) }; }), expl: 'Dans « ' + m[1] + ' », on entend le son « ' + AFF_SON[m[2]] + ' ».' }; } },
     { id: 'syllabes', niv: 'CP', emoji: '🧩', titre: 'Les syllabes', desc: 'J\'entends, je lis : ma, li, ro…', audio: true,
       gen: function (R) { var c = R.un(SYL_C), v = R.un(SYL_V), s = c + v; var autreC = R.un(SYL_C.filter(function (x) { return x !== c; })), autreV = R.un(SYL_V.filter(function (x) { return x !== v; }));
         return { cle: 'sy' + s, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche la syllabe que tu entends.', dit: s === 'pu' ? 'pu, comme dans punaise' : s, rep: s, choix: R.qcm(s, [v + c, autreC + v, c + autreV, autreC + autreV], 4).map(lettre), expl: '« ' + c + ' » et « ' + v + ' » font « ' + s + ' ».' + anColle(c, v, s) }; } },
@@ -551,7 +574,7 @@
     /* ===================== CE2 ===================== */
     { id: 'imparfait-ce2', niv: 'CE2', emoji: '⏪', titre: 'L\'imparfait', desc: 'Je jouais, nous étions…', gen: genConj('imp', POOL_CE2) },
     { id: 'futur-ce2', niv: 'CE2', emoji: '⏩', titre: 'Le futur', desc: 'Je jouerai, tu seras…', gen: genConj('fut', POOL_CE2) },
-    { id: 'homophones-ce2', niv: 'CE2', emoji: '👯', titre: 'a/à, et/est, son/sont', desc: 'Les mots qui se prononcent pareil', gen: liste(HOMO_CE2, 'Quel mot complète la phrase ?') },
+    { id: 'homophones-ce2', niv: 'CE2', emoji: '👯', titre: 'a/à, et/est, son/sont', desc: 'Les mots qui se prononcent pareil', gen: liste(HOMO_CE2, 'Quel mot complète la phrase ?', 0, true) },
     { id: 'accord-verbe', niv: 'CE2', emoji: '🎯', titre: 'Accorder le verbe', desc: 'Avec son sujet', gen: function (R) { return R.ent(0, 2) ? genAccVerbe(R) : liste(ACC_VERBE, 'Choisis le verbe bien accordé.', 3)(R); } },
     { id: 'feminin', niv: 'CE2', emoji: '👑', titre: 'Le féminin des noms', desc: 'Boulanger, boulangère…', gen: liste(FEMININ, 'Quel est le féminin ?', 3) },
     { id: 'types-phrases', niv: 'CE2', emoji: '💬', titre: 'Les types de phrases', desc: 'Raconter, questionner, s\'exclamer, ordonner', gen: liste(TYPES, 'Quel est le type de cette phrase ?', 1) },
@@ -559,7 +582,8 @@
     /* ===================== CM1 ===================== */
     { id: 'present', niv: 'CM1', emoji: '⏺️', titre: 'Le présent', desc: 'Verbes en -er, -ir et irréguliers', gen: genConj('pr') },
     { id: 'homophones', niv: 'CM1', emoji: '👯', titre: 'Les homophones', desc: 'a/à, et/est, son/sont, on/ont…',
-      gen: function (R) { var h = R.un(HOMO); return { cle: 'ho' + h[0], vis: '<span class="ph">' + esc(h[0]) + '</span>', q: 'Quel mot complète la phrase ?', rep: h[1], choix: R.mel([h[1]].concat(h[2])).map(lettre), cols: h[2].length === 2 ? 3 : 2, expl: esc(h[3]) }; } },
+      options: groupesH(HOMO).options,
+      gen: function (R) { var h = R.un(R.coches('mots', HOMO, groupesH(HOMO).cle)); return { cle: 'ho' + h[0], vis: '<span class="ph">' + esc(h[0]) + '</span>', q: 'Quel mot complète la phrase ?', rep: h[1], choix: R.mel([h[1]].concat(h[2])).map(lettre), cols: h[2].length === 2 ? 3 : 2, expl: esc(h[3]) }; } },
     { id: 'imparfait', niv: 'CM1', emoji: '⏪', titre: 'L\'imparfait', desc: 'Je chantais, nous finissions…', gen: genConj('imp') },
     { id: 'futur', niv: 'CM1', emoji: '⏩', titre: 'Le futur', desc: 'Je chanterai, ils iront…', gen: genConj('fut') },
     { id: 'passe-compose', niv: 'CM1', emoji: '✅', titre: 'Le passé composé', desc: 'Avec avoir ou être', gen: genConj('pc') },
@@ -600,7 +624,7 @@
     { id: 'temps', niv: 'CM2', emoji: '🕰️', titre: 'Reconnaître les temps', desc: 'Présent, imparfait, futur, passé…',
       gen: function (R) { if (R.ent(0, 1)) return genTemps(R); var t = R.un(TEMPS_CM2); return { cle: 'tp' + t[0], vis: '<span class="ph">' + t[0] + '</span>', q: 'À quel temps est le verbe surligné ?', rep: t[1], choix: R.qcm(t[1], R.mel(['présent', 'imparfait', 'futur', 'passé composé', 'passé simple']), 4).map(lettre), cols: 2,
         expl: { 'présent': 'Le présent : maintenant.', imparfait: 'Imparfait : terminaisons -ais, -ait, -ions, -iez, -aient.', futur: 'Futur : l\'infinitif + -ai, -as, -a…', 'passé composé': 'Passé composé : auxiliaire avoir ou être + participe passé.', 'passé simple': 'Passé simple : le temps des récits (il fut, il entra).' }[t[1]] }; } },
-    { id: 'homophones-cm2', niv: 'CM2', emoji: '👯', titre: 'Homophones (suite)', desc: 'ces/ses/c\'est/s\'est, la/l\'a/là, leur…', gen: liste(HOMO_CM2, 'Quel mot complète la phrase ?') },
+    { id: 'homophones-cm2', niv: 'CM2', emoji: '👯', titre: 'Homophones (suite)', desc: 'ces/ses/c\'est/s\'est, la/l\'a/là, leur…', gen: liste(HOMO_CM2, 'Quel mot complète la phrase ?', 0, true) },
     { id: 'participe', niv: 'CM2', emoji: '🔗', titre: 'Accorder le participe passé', desc: 'Avec être ou avec avoir', gen: function (R) { return R.ent(0, 2) ? genPP(R) : liste(PP, 'Choisis le participe passé bien écrit.', 2)(R); } },
     { id: 'fonctions', niv: 'CM2', emoji: '🧭', titre: 'Sujet, COD, COI, CC', desc: 'La fonction des groupes',
       gen: function (R) { var f = R.un(FONCTIONS); return { cle: 'fo' + f[0], vis: '<span class="ph">' + f[0] + '</span>', q: 'Quelle est la fonction du groupe surligné ?', rep: f[1], choix: FONCTIONS_L.map(lettre), cols: 2,
@@ -692,7 +716,7 @@
       gen: function (R) { var x = R.un(CE_GN), pl = R.ent(0, 1), f = x[2] === 'f', k = (pl ? 2 : 0) + (f ? 1 : 0), det = pl ? R.un(['des', 'les', 'mes']) : f ? R.un(['une', 'la', 'ma']) : R.un(['un', 'le', 'mon']), nom = pl ? x[1] : x[0], bon = x[3][k];
         var gn = det + ' ' + nom + ' …'; var lib = ['masculin singulier', 'féminin singulier', 'masculin pluriel', 'féminin pluriel'][k];
         return { cle: 'gn' + det + nom + x[3][0], vis: '<span class="ph">' + esc(gn) + ' <span class="petit">(' + x[3][0] + ')</span></span>', q: 'Choisis l\'adjectif bien accordé.', dit: 'Complète : ' + det + ' ' + nom + '. Avec l\'adjectif ' + x[3][0] + '.', rep: bon, choix: R.qcm(bon, x[3], 4).map(lettre), cols: 2, expl: '« ' + det + ' ' + nom + ' » est au ' + lib + ' : l\'adjectif s\'accorde, on écrit « ' + det + ' ' + nom + ' ' + bon + ' ».' + anAccord(det, nom, x[3][0], bon) }; } },
-    { id: 'homophones2-ce2', niv: 'CE2', emoji: '👂', titre: 'on/ont, ou/où', desc: 'Les mots qui se prononcent pareil', gen: liste(CE_HOMO2, 'Quel mot complète la phrase ?') },
+    { id: 'homophones2-ce2', niv: 'CE2', emoji: '👂', titre: 'on/ont, ou/où', desc: 'Les mots qui se prononcent pareil', gen: liste(CE_HOMO2, 'Quel mot complète la phrase ?', 0, true) },
     { id: 'pronoms-ce2', niv: 'CE2', emoji: '👉', titre: 'Le bon pronom', desc: 'Il, elle, nous, vous, ils, elles', audio: true,
       gen: function (R) { var x = R.un(CE_PRONOMS), txt = x[0].replace(/<[^>]+>/g, '');
         return { cle: 'pn' + txt, vis: '<span class="ph">' + x[0] + '</span>', q: 'Quel pronom peut remplacer le groupe coloré ?', dit: txt + ' Quel pronom peut remplacer : ' + x[0].match(/<mark>(.*?)<\/mark>/)[1] + ' ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 3, ecouteChoix: true, expl: esc(x[3]) }; } },
@@ -1346,6 +1370,7 @@
     { id: 'mythes-6e', niv: '6E', emoji: '⚡', titre: 'Mythes et héros', desc: 'Ulysse, Thésée, Prométhée…',
       gen: function (R) { var x = R.un(MYT6); return { cle: 'my' + x[0], vis: '<span style="font-size:56px" aria-hidden="true">' + x[4] + '</span>', q: esc(x[0]), rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: esc(x[3]) }; } }
   );
+  A.forEach(function (a) { if (!a.options && a.gen.options) a.options = a.gen.options; });
   window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
   window.__conj = conj;
 })();
