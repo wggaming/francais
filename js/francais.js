@@ -74,7 +74,7 @@
       var sujet = PERS[p] === 'il' ? R.un(masc ? ['il', 'Léo'] : ['il', 'elle', 'on', 'Léo']) : PERS[p] === 'ils' ? R.un(masc ? ['ils', 'les garçons'] : ['ils', 'elles', 'les enfants']) : PERS[p];
       return { cle: t + v + p, vis: '<span class="ph">' + esc(sujet.charAt(0).toUpperCase() + sujet.slice(1)) + ' … <span class="petit">(' + v + ')</span></span>', q: 'Conjugue au <b>' + TEMPS[t] + '</b>.', rep: bonne,
         choix: l.map(function (x) { return { t: esc(x), v: x }; }),
-        expl: masc ? avecSujet(p, bonne) + ' (avec l\'auxiliaire être : le participe s\'accorde avec le sujet ; au féminin : « ' + bonne.replace(/(s?)$/, 'e$1') + ' »).' : avecSujet(p, bonne).replace(/^il /, 'il / elle / on ').replace(/^ils /, 'ils / elles ') + (t === 'pc' ? (etre ? ' (avec l\'auxiliaire être : le participe s\'accorde avec le sujet).' : ' (avec l\'auxiliaire avoir).') : '') };
+        expl: (masc ? avecSujet(p, bonne) + ' (avec l\'auxiliaire être : le participe s\'accorde avec le sujet ; au féminin : « ' + bonne.replace(/(s?)$/, 'e$1') + ' »).' : avecSujet(p, bonne).replace(/^il /, 'il / elle / on ').replace(/^ils /, 'ils / elles ') + (t === 'pc' ? (etre ? ' (avec l\'auxiliaire être : le participe s\'accorde avec le sujet).' : ' (avec l\'auxiliaire avoir).') : '')) + anConj(v, t, p, bonne) };
     };
   }
 
@@ -520,7 +520,7 @@
       gen: function (R) { var m = R.un(SONS.filter(function (x) { return AFF_SON[x[2]] && x[2] !== 'ar'; })); return { cle: 'so' + m[1], vis: img(m[0]), q: 'Quel son entends-tu dans « ' + m[1] + ' » ?', dit: 'Quel est le son que tu entends dans : ' + m[1] + ' ?', rep: m[2], choix: R.qcm(m[2], R.mel(SONS_LISTE.filter(function (s) { return m[1].indexOf(s) < 0 || s === m[2]; })), 4).map(function (s) { return { t: esc(AFF_SON[s]), v: s, dit: s === m[2] ? sonLu(s, m[1]) : (SON_LU[s] || s) }; }), expl: 'Dans « ' + m[1] + ' », on entend le son « ' + AFF_SON[m[2]] + ' ».' }; } },
     { id: 'syllabes', niv: 'CP', emoji: '🧩', titre: 'Les syllabes', desc: 'J\'entends, je lis : ma, li, ro…', audio: true,
       gen: function (R) { var c = R.un(SYL_C), v = R.un(SYL_V), s = c + v; var autreC = R.un(SYL_C.filter(function (x) { return x !== c; })), autreV = R.un(SYL_V.filter(function (x) { return x !== v; }));
-        return { cle: 'sy' + s, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche la syllabe que tu entends.', dit: s === 'pu' ? 'pu, comme dans punaise' : s, rep: s, choix: R.qcm(s, [v + c, autreC + v, c + autreV, autreC + autreV], 4).map(lettre), expl: '« ' + c + ' » et « ' + v + ' » font « ' + s + ' ».' }; } },
+        return { cle: 'sy' + s, vis: '<span aria-hidden="true">🔊</span>', q: 'Touche la syllabe que tu entends.', dit: s === 'pu' ? 'pu, comme dans punaise' : s, rep: s, choix: R.qcm(s, [v + c, autreC + v, c + autreV, autreC + autreV], 4).map(lettre), expl: '« ' + c + ' » et « ' + v + ' » font « ' + s + ' ».' + anColle(c, v, s) }; } },
     { id: 'mots', niv: 'CP', emoji: '📖', titre: 'Lire des mots', desc: 'Quel mot va avec l\'image ?', audio: true,
       gen: function (R) { var m = R.un(MOTS); return { cle: 'mo' + m[1], vis: img(m[0]), q: 'Lis les mots. Lequel va avec l\'image ?', rep: m[1], choix: R.qcm(m[1], m[2], 4).map(lettre), cols: 2, expl: 'C\'est « ' + m[1] + ' ».' }; } },
     { id: 'ecouter-lire', niv: 'CP', emoji: '🔊', titre: 'J\'écoute, je lis', desc: 'Trouve le mot que tu entends', audio: true,
@@ -671,7 +671,7 @@
       gen: function (R) { var l = R.tirer(CE_ALPHA, 3); if (R.ent(0, 2) === 0) { var a = R.un(CE_ALPHA), m = CE_ALPHA.filter(function (x) { return x !== a && CE_SANSACC(x)[0] === CE_SANSACC(a)[0]; }); if (m.length >= 2) l = [a].concat(R.tirer(m, 2)); }
         var tri = l.slice().sort(comparer), A = CE_SANSACC(tri[0]), B = CE_SANSACC(tri[1]), i = 0; while (A[i] === B[i]) i++;
         return { cle: 'oa' + tri.join(), q: 'Quel mot vient en <b>premier</b> dans l\'ordre alphabétique ?', rep: tri[0], choix: R.mel(l).map(lettre), cols: 1, ecouteChoix: true,
-          expl: (i === 0 ? 'On compare la première lettre : « ' + A[0] + ' » vient avant « ' + B[0] + ' » dans l\'alphabet.' : 'Même début « ' + A.slice(0, i) + ' » : on compare la lettre suivante, « ' + A[i] + ' » vient avant « ' + B[i] + ' ».') + ' Ordre : ' + tri.join(', ') + '.' }; } },
+          expl: (i === 0 ? 'On compare la première lettre : « ' + A[0] + ' » vient avant « ' + B[0] + ' » dans l\'alphabet.' : 'Même début « ' + A.slice(0, i) + ' » : on compare la lettre suivante, « ' + A[i] + ' » vient avant « ' + B[i] + ' ».') + ' Ordre : ' + tri.join(', ') + '.' + anAlpha(tri, i) }; } },
     { id: 'contraires-ce1', niv: 'CE1', emoji: '🔄', titre: 'Les contraires', desc: 'Des mots de sens opposé', audio: true,
       gen: function (R) { var x = R.un(CE_CONTRAIRES), m = x[0].replace(' ↔ …', '');
         return { cle: 'ct' + m, vis: '<span class="ph">' + esc(x[0]) + '</span>', q: 'Quel est le contraire ?', dit: 'Quel est le contraire de : ' + m + ' ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, ecouteChoix: true, expl: '« ' + m + ' » et « ' + x[1] + ' » ont des sens opposés.' }; } },
@@ -691,7 +691,7 @@
     { id: 'gn-ce2', niv: 'CE2', emoji: '🧷', titre: 'Accorder dans le groupe nominal', desc: 'Le nom et son adjectif', audio: true,
       gen: function (R) { var x = R.un(CE_GN), pl = R.ent(0, 1), f = x[2] === 'f', k = (pl ? 2 : 0) + (f ? 1 : 0), det = pl ? R.un(['des', 'les', 'mes']) : f ? R.un(['une', 'la', 'ma']) : R.un(['un', 'le', 'mon']), nom = pl ? x[1] : x[0], bon = x[3][k];
         var gn = det + ' ' + nom + ' …'; var lib = ['masculin singulier', 'féminin singulier', 'masculin pluriel', 'féminin pluriel'][k];
-        return { cle: 'gn' + det + nom + x[3][0], vis: '<span class="ph">' + esc(gn) + ' <span class="petit">(' + x[3][0] + ')</span></span>', q: 'Choisis l\'adjectif bien accordé.', dit: 'Complète : ' + det + ' ' + nom + '. Avec l\'adjectif ' + x[3][0] + '.', rep: bon, choix: R.qcm(bon, x[3], 4).map(lettre), cols: 2, expl: '« ' + det + ' ' + nom + ' » est au ' + lib + ' : l\'adjectif s\'accorde, on écrit « ' + det + ' ' + nom + ' ' + bon + ' ».' }; } },
+        return { cle: 'gn' + det + nom + x[3][0], vis: '<span class="ph">' + esc(gn) + ' <span class="petit">(' + x[3][0] + ')</span></span>', q: 'Choisis l\'adjectif bien accordé.', dit: 'Complète : ' + det + ' ' + nom + '. Avec l\'adjectif ' + x[3][0] + '.', rep: bon, choix: R.qcm(bon, x[3], 4).map(lettre), cols: 2, expl: '« ' + det + ' ' + nom + ' » est au ' + lib + ' : l\'adjectif s\'accorde, on écrit « ' + det + ' ' + nom + ' ' + bon + ' ».' + anAccord(det, nom, x[3][0], bon) }; } },
     { id: 'homophones2-ce2', niv: 'CE2', emoji: '👂', titre: 'on/ont, ou/où', desc: 'Les mots qui se prononcent pareil', gen: liste(CE_HOMO2, 'Quel mot complète la phrase ?') },
     { id: 'pronoms-ce2', niv: 'CE2', emoji: '👉', titre: 'Le bon pronom', desc: 'Il, elle, nous, vous, ils, elles', audio: true,
       gen: function (R) { var x = R.un(CE_PRONOMS), txt = x[0].replace(/<[^>]+>/g, '');
@@ -1166,6 +1166,54 @@
     ["Les oiseaux chantent <mark>dans les arbres</mark>.", "complément circonstanciel"],
     ["<mark>Mes cousins</mark> arrivent demain.", "sujet"],
     ["Mamie tricote <mark>une écharpe</mark>.", "COD"]);
+
+  /* ---------- corrections animées (08/12/2026, Matthieu : « des animations qui permettent de mieux comprendre ») ---------- */
+  (function () {
+    if (typeof document === 'undefined' || document.getElementById('an-css')) return;
+    var st = document.createElement('style'); st.id = 'an-css';
+    st.textContent = '.an{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px 8px;margin:10px auto 6px;font-size:clamp(22px,6vw,30px);line-height:1.2}'
+      + '.an .rg{width:100%;height:0}.an .ln{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%}'
+      + '.an .it{display:inline-block;position:relative;opacity:0;animation:an-pop .35s ease-out forwards}'
+      + '.an .it i{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:11px;font-weight:700;background:#3b82f6;color:#fff;border-radius:9px;padding:0 5px;line-height:17px;font-family:system-ui,sans-serif}'
+      + '.an .it.out{opacity:1;text-decoration:line-through;text-decoration-color:#ef476f;animation:an-out .5s ease-in forwards}'
+      + '.an .tu{display:inline-block;padding:4px 9px;border-radius:9px;background:#e0f2fe;border:2px solid #38bdf8;font:700 18px system-ui,sans-serif;color:#0c4a6e}'
+      + '.an .tu.hi{background:#ffd166;border-color:#f59e0b;color:#7c2d12}.an .tu.bl{background:#dbeafe;border-color:#2563eb}'
+      + '.an mark{background:#ffd166;color:#7c2d12;border-radius:4px;padding:0 2px}.an .tu.hi mark{background:#ef476f;color:#fff}'
+      + '.an .fl{font:700 18px system-ui,sans-serif;color:#64748b}'
+      + '.an .eg{width:100%;text-align:center;font-size:17px;font-weight:700;font-family:system-ui,sans-serif;opacity:0;animation:an-pop .4s ease-out forwards}'
+      + '.an .rc{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;border:3px solid #64748b;border-top:0;border-radius:0 0 10px 10px;margin:0 6px}'
+      + '.an .rc .eau{position:absolute;left:0;right:0;bottom:0;height:0;background:#7dd3fc;animation:an-eau 1.2s ease-out forwards}'
+      + '.an .col{display:inline-flex;flex-direction:column;align-items:center;gap:3px}.an .col b{font:700 13px system-ui,sans-serif;color:#334155}'
+      + '@keyframes an-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}'
+      + '@keyframes an-out{to{opacity:.3;text-decoration:line-through}}@keyframes an-eau{to{height:55%}}'
+      + '@media (prefers-reduced-motion:reduce){.an .it,.an .eg{animation:none;opacity:1}.an .rc .eau{animation:none;height:55%}}';
+    document.head.appendChild(st);
+  })();
+  var AN_it = function (h, t, badge, cls) { return '<span class="it' + (cls ? ' ' + cls : '') + '" style="animation-delay:' + t.toFixed(2) + 's">' + h + (badge != null ? '<i>' + badge + '</i>' : '') + '</span>'; };
+  var AN_fin = function (txt, t) { return '<span class="eg" style="animation-delay:' + t.toFixed(2) + 's">' + txt + '</span>'; };
+  var AN = function (c) { return '<span class="an" aria-hidden="true">' + c + '</span>'; };
+  var AN_tu = function (h, cls) { return '<span class="tu' + (cls ? ' ' + cls : '') + '">' + h + '</span>'; };
+  /* une liste qui défile dans l'ordre : le repère en bleu, la réponse en jaune */
+  function anFile(L, iBase, iRep, fin) { var p = Math.min(.4, 4 / L.length), h = '';
+    L.forEach(function (x, j) { h += AN_it(AN_tu(x, j === iRep ? 'hi' : j === iBase ? 'bl' : ''), j * p, null) + (j < L.length - 1 ? '<span class="fl">›</span>' : ''); });
+    return AN(h + AN_fin(fin, L.length * p + .2)); }
+
+  /* syllabe : la consonne et la voyelle se collent */
+  function anColle(c, v, s) { return AN(AN_it(AN_tu(c), 0) + AN_it('<span class="fl">+</span>', .5) + AN_it(AN_tu(v), .8) + AN_it('<span class="fl">→</span>', 1.3) + AN_it(AN_tu(s, 'hi'), 1.6) + AN_fin(c + ' + ' + v + ' = ' + s, 2)); }
+  /* conjugaison : on garde le radical, on change la terminaison */
+  function anConj(v, t, p, bonne) { if (IRR[v] || t === 'pc') return '';
+    var rad = t === 'fut' ? v : v.slice(0, -2), fin = bonne.slice(rad.length); if (bonne.indexOf(rad) !== 0 || !fin) return '';
+    var suj = avecSujet(p, bonne).slice(0, -bonne.length);
+    return AN('<span class="ln">' + AN_it(AN_tu(t === 'fut' ? v : rad + '<span class="it out" style="animation-delay:.6s">' + v.slice(-2) + '</span>'), 0) + '</span>'
+      + '<span class="ln">' + AN_it(AN_tu(esc(suj.trim())), 1.2) + AN_it(AN_tu(rad), 1.5) + AN_it(AN_tu(fin, 'hi'), 1.9) + '</span>'
+      + AN_fin((t === 'fut' ? 'infinitif « ' + v + ' »' : 'radical « ' + rad + ' »') + ' + terminaison « ' + fin + ' »', 2.3)); }
+  /* l'adjectif s'accorde : la terminaison ajoutée s'allume */
+  function anAccord(det, nom, base, bon) { var f = bon.indexOf(base) === 0 ? bon.slice(base.length) : '';
+    return AN(AN_it(AN_tu(esc(det + ' ' + nom), 'bl'), 0) + AN_it(AN_tu(esc(f ? base : bon) + (f ? '<mark class="it" style="animation-delay:1s">' + f + '</mark>' : '')), .5) + (f ? AN_fin('« ' + esc(base) + ' » + « ' + f + ' »', 1.5) : '')); }
+  /* ordre alphabétique : la lettre qui départage s'allume */
+  function anAlpha(tri, i) { var h = '';
+    tri.forEach(function (m, j) { h += AN_it(AN_tu(j < 2 ? esc(m.slice(0, i)) + '<mark>' + esc(m.charAt(i)) + '</mark>' + esc(m.slice(i + 1)) : esc(m), j ? '' : 'hi'), j * .6, j + 1); });
+    return AN(h); }
 
   /* ---------- 6e (08/12/2026, Matthieu : « commencer à faire des jeux pour la 6e ») ----------
      Programme de français du cycle 3 (2025) et repères de 6e : classes de mots (dont adverbe, préposition, conjonction),
