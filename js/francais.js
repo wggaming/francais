@@ -702,6 +702,140 @@
         return { cle: 'ge' + x[0], vis: '<span class="ph">' + esc(x[0]) + '</span>', q: 'Quel mot regroupe tous ces mots ?', dit: x[0] + '. Quel mot regroupe tous ces mots ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, ecouteChoix: true, expl: x[0].charAt(0).toUpperCase() + x[0].slice(1) + ' : ce sont ' + x[1] + '. Le mot qui regroupe les autres s\'appelle un mot générique.' }; } },
     { id: 'comprendre-ce2', niv: 'CE2', emoji: '🔎', titre: 'Lire entre les lignes', desc: 'Comprendre ce que le texte ne dit pas', audio: true,
       gen: function (R) { var x = R.un(CE_LIRE2); return { cle: 'l2' + x[0], vis: '<span class="ph">' + esc(x[0]) + '</span>', q: esc(x[1]), dit: x[0] + ' ' + x[1], rep: x[2], choix: R.mel([x[2]].concat(x[3])).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 1, expl: 'Les indices du texte : « ' + esc(x[0]) + ' »' }; } },
+    /* ---------- 08/12/2026 : comprendre et relier, CE1-CE2 ---------- */
+    { id: 'ordre-histoire-ce1', niv: 'CE1', emoji: '📚', titre: 'Dans quel ordre ?', desc: 'Remettre une histoire dans l\'ordre', audio: true,
+      gen: function (R) { var h = R.un(FR_ORDRE), k = R.ent(0, 2), Q = ['Qu\'est-ce qui se passe en premier ?', 'Qu\'est-ce qui se passe ensuite ?', 'Qu\'est-ce qui se passe à la fin ?'], ev = h[1];
+        return { cle: 'oh' + h[0] + k, vis: '<span class="ph">' + esc(h[0]) + '</span>', q: Q[k], dit: h[0] + ' ' + Q[k], rep: ev[k], choix: R.mel(ev.slice()).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 1, expl: 'L\'ordre de l\'histoire : 1. ' + ev[0] + ' 2. ' + ev[1] + ' 3. ' + ev[2] }; } },
+    { id: 'connecteurs-ce1', niv: 'CE1', emoji: '🔗', titre: 'Et, mais, car, puis', desc: 'Les petits mots qui relient', audio: true,
+      gen: function (R) { var x = R.un(FR_CONNECT), ph = x[0].replace('…', '___'); return { cle: 'cn' + x[0], vis: '<span class="ph">' + esc(ph) + '</span>', q: 'Quel mot relie le mieux les deux parties ?', dit: x[0] + ' Quel mot relie le mieux les deux parties ?', rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(function (b) { return { t: b, v: b, dit: b }; }), ecouteChoix: true, cols: 2, expl: x[3] }; } },
+    { id: 'reprises-ce2', niv: 'CE2', emoji: '🪞', titre: 'De qui parle-t-on ?', desc: 'Il, elle, le petit animal…', audio: true,
+      gen: function (R) { var x = R.un(FR_REPRISES); return { cle: 'rp' + x[0] + x[1], vis: '<span class="ph">' + esc(x[0]).replace(/\[(.+?)\]/, '<b><u>$1</u></b>') + '</span>', q: 'Dans ce texte, de qui ou de quoi parle « ' + x[1] + ' » ?', dit: x[0].replace(/[\[\]]/g, '') + ' Dans ce texte, de qui ou de quoi parle : ' + x[1] + ' ?', rep: x[2], choix: R.mel([x[2]].concat(x[3])).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 1, expl: x[4] }; } },
+    { id: 'polysemie-ce2', niv: 'CE2', emoji: '🔀', titre: 'Un mot, plusieurs sens', desc: 'Le sens dépend de la phrase', audio: true,
+      gen: function (R) { var x = R.un(FR_POLY); return { cle: 'po' + x[0], vis: '<span class="ph">' + esc(x[0]).replace(/\[(.+?)\]/, '<b>$1</b>') + '</span>', q: 'Ici, que veut dire « ' + x[1] + ' » ?', dit: x[0].replace(/[\[\]]/g, '') + ' Ici, que veut dire : ' + x[1] + ' ?', rep: x[2], choix: R.mel([x[2]].concat(x[3])).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 1, expl: x[4] }; } },
+    { id: 'complements-ce2', niv: 'CE2', emoji: '📍', titre: 'Où ? Quand ? Comment ?', desc: 'Les compléments de phrase', audio: true,
+      gen: function (R) { var x = R.un(FR_COMPL), k = R.un(Object.keys(x[1])), Q = { ou: 'Quel groupe de mots dit où ?', quand: 'Quel groupe de mots dit quand ?', comment: 'Quel groupe de mots dit comment ?' }, autres = [x[2]];
+        Object.keys(x[1]).forEach(function (c) { if (c !== k) autres.push(x[1][c]); });
+        return { cle: 'cc' + x[0] + k, vis: '<span class="ph">' + esc(x[0]) + '</span>', q: Q[k], dit: x[0] + ' ' + Q[k], rep: x[1][k], choix: R.mel([x[1][k]].concat(autres)).map(function (b) { return { t: esc(b), v: b, dit: b }; }), ecouteChoix: true, cols: 1, expl: '« ' + x[1][k] + ' » répond à la question « ' + { ou: 'où', quand: 'quand', comment: 'comment' }[k] + ' ? ». On peut souvent le déplacer ou le supprimer : c\'est un complément de phrase.' }; } },
+  ];
+  /* ---------- 08/12/2026 : compréhension et liens dans le texte, CE1-CE2 (programme cycle 2, français) ---------- */
+  var FR_ORDRE = [
+    ['Le gâteau de Léa', ['Léa casse les œufs dans un saladier.', 'Elle met le gâteau au four.', 'Toute la famille mange le gâteau.']],
+    ['La graine de haricot', ['Tom plante une graine dans un pot.', 'Une petite tige sort de la terre.', 'La plante donne des haricots.']],
+    ['Le chaton perdu', ['Le chaton se cache sous une voiture.', 'Jade l\'entend miauler.', 'Elle le ramène à sa maison.']],
+    ['La journée à la plage', ['Hugo met son maillot de bain.', 'Il construit un château de sable.', 'La mer recouvre le château.']],
+    ['Le bonhomme de neige', ['La neige tombe toute la nuit.', 'Les enfants roulent de grosses boules.', 'Le soleil fait fondre le bonhomme.']],
+    ['La lettre au Père Noël', ['Zoé écrit sa liste de cadeaux.', 'Elle met la lettre dans la boîte.', 'Le matin de Noël, elle ouvre ses cadeaux.']],
+    ['Le papillon', ['Une chenille mange des feuilles.', 'Elle s\'enferme dans un cocon.', 'Un papillon sort du cocon et s\'envole.']],
+    ['La dent de Noé', ['La dent de Noé bouge.', 'Elle tombe pendant le goûter.', 'Le matin, Noé trouve une pièce sous son oreiller.']],
+    ['Le match de foot', ['Les joueurs entrent sur le terrain.', 'Malo marque un but.', 'L\'arbitre siffle la fin du match.']],
+    ['La cabane', ['Lina et son frère ramassent des branches.', 'Ils construisent une cabane.', 'Ils goûtent à l\'abri dans la cabane.']],
+    ['L\'anniversaire', ['Maman décore la salle avec des ballons.', 'Les invités arrivent.', 'Tom souffle ses bougies.']],
+    ['Le pique-nique', ['Papa prépare les sandwichs.', 'La famille s\'installe dans l\'herbe.', 'Il commence à pleuvoir : tout le monde rentre.']],
+    ['La poule rousse', ['La poule rousse trouve des grains de blé.', 'Elle sème les grains.', 'Elle fait du pain avec la farine.']],
+    ['Le dessin', ['Inès prend une feuille et des feutres.', 'Elle dessine un grand arbre.', 'Elle accroche son dessin au mur.']]
+  ];
+  /* [phrase avec …, bon mot, leurres, explication] */
+  var FR_CONNECT = [
+    ['Il pleut … je prends mon parapluie.', 'donc', ['mais', 'car'], 'Donc : la 2e partie est la conséquence de la 1re (il pleut, alors je prends mon parapluie).'],
+    ['Je prends mon parapluie … il pleut.', 'car', ['donc', 'mais'], 'Car : la 2e partie donne la raison (pourquoi je prends mon parapluie).'],
+    ['Léa voulait jouer dehors, … il faisait trop froid.', 'mais', ['car', 'donc'], 'Mais : la 2e partie s\'oppose à la 1re (elle voulait, pourtant elle ne peut pas).'],
+    ['Tom se lave les mains, … il passe à table.', 'puis', ['car', 'mais'], 'Puis : ce qui se passe après, dans l\'ordre.'],
+    ['J\'aime les pommes … les poires.', 'et', ['mais', 'car'], 'Et : on ajoute une chose à une autre.'],
+    ['Hugo est fatigué … il a couru longtemps.', 'car', ['donc', 'puis'], 'Car : la raison de sa fatigue.'],
+    ['Hugo a couru longtemps, … il est fatigué.', 'donc', ['car', 'mais'], 'Donc : la conséquence d\'avoir couru.'],
+    ['Le chat a faim, … il n\'y a plus de croquettes.', 'mais', ['donc', 'puis'], 'Mais : il y a un problème, cela s\'oppose à ce qu\'on attend.'],
+    ['Zoé met son manteau, … elle sort.', 'puis', ['car', 'mais'], 'Puis : d\'abord le manteau, ensuite elle sort.'],
+    ['Malo ne va pas à l\'école … il est malade.', 'car', ['donc', 'et'], 'Car : la raison pour laquelle il ne va pas à l\'école.'],
+    ['Malo est malade, … il ne va pas à l\'école.', 'donc', ['car', 'mais'], 'Donc : la conséquence de la maladie.'],
+    ['Le gâteau est beau … il n\'est pas bon.', 'mais', ['et', 'donc'], 'Mais : les deux parties s\'opposent (beau, pourtant pas bon).'],
+    ['Nous avons visité le zoo … nous avons vu des girafes.', 'et', ['mais', 'car'], 'Et : on ajoute une information.'],
+    ['Jade cherche ses lunettes … elle ne voit rien sans elles.', 'car', ['donc', 'puis'], 'Car : la raison pour laquelle elle les cherche.'],
+    ['Le réveil sonne, … Noé se lève.', 'puis', ['mais', 'car'], 'Puis : ce qui se passe ensuite.'],
+    ['La route est glissante, … papa roule doucement.', 'donc', ['car', 'mais'], 'Donc : la conséquence de la route glissante.'],
+    ['Papa roule doucement … la route est glissante.', 'car', ['donc', 'mais'], 'Car : la raison pour laquelle il roule doucement.'],
+    ['Lina a révisé sa leçon, … elle a oublié un mot.', 'mais', ['donc', 'car'], 'Mais : elle a révisé, pourtant elle a oublié un mot.'],
+    ['Je mange une pomme … une banane.', 'et', ['car', 'donc'], 'Et : on ajoute un fruit à un autre.'],
+    ['On épluche les carottes, … on les coupe en rondelles.', 'puis', ['mais', 'car'], 'Puis : l\'étape suivante de la recette.'],
+    ['Le magasin est fermé, … nous rentrons à la maison.', 'donc', ['car', 'et'], 'Donc : la conséquence du magasin fermé.'],
+    ['Nous rentrons à la maison … le magasin est fermé.', 'car', ['donc', 'puis'], 'Car : la raison pour laquelle nous rentrons.'],
+    ['Le chien aboie fort, … il n\'est pas méchant.', 'mais', ['donc', 'car'], 'Mais : il aboie, pourtant il n\'est pas méchant.'],
+    ['Inès range sa chambre … elle lit une histoire.', 'puis', ['car', 'mais'], 'Puis : d\'abord ranger, ensuite lire.'],
+    ['Il fait nuit … les étoiles brillent.', 'et', ['mais', 'car'], 'Et : on ajoute une information sur le ciel.'],
+    ['Tom a gagné la course, … il est très content.', 'donc', ['car', 'mais'], 'Donc : la conséquence de sa victoire.']
+  ];
+  /* [texte, mot repris (tel qu'écrit), à qui il renvoie, leurres, explication] */
+  var FR_REPRISES = [
+    ['Le renard s\'approche du poulailler. [Il] a très faim.', 'Il', 'le renard', ['le poulailler', 'le fermier'], '« Il » remplace « le renard », qui a faim.'],
+    ['Léa a perdu sa poupée. Elle [la] cherche partout.', 'la', 'la poupée', ['Léa', 'la maison'], '« la » remplace « sa poupée » : Léa cherche sa poupée.'],
+    ['Léa a perdu sa poupée. [Elle] la cherche partout.', 'Elle', 'Léa', ['la poupée', 'sa maman'], '« Elle » remplace Léa : c\'est Léa qui cherche.'],
+    ['Un hérisson traverse la route. [Le petit animal] se roule en boule.', 'Le petit animal', 'le hérisson', ['la route', 'une voiture'], '« Le petit animal » est une autre façon de nommer le hérisson.'],
+    ['Tom et Hugo jouent au ballon. [Ils] courent dans le jardin.', 'Ils', 'Tom et Hugo', ['le ballon', 'les voisins'], '« Ils » remplace Tom et Hugo : ce sont eux qui courent.'],
+    ['Mamie prépare une soupe. Elle [la] sert bien chaude.', 'la', 'la soupe', ['Mamie', 'la table'], '« la » remplace la soupe : c\'est la soupe qui est servie.'],
+    ['Le roi avait une fille. [La princesse] adorait les chevaux.', 'La princesse', 'la fille du roi', ['la reine', 'une servante'], '« La princesse » est la fille du roi.'],
+    ['Zoé a reçu un vélo. Elle [l\']essaie tout de suite.', 'l\'', 'le vélo', ['Zoé', 'le cadeau de son frère'], '« l\' » remplace le vélo : Zoé essaie son vélo.'],
+    ['Les oiseaux construisent un nid. Ils [y] pondront leurs œufs.', 'y', 'dans le nid', ['dans l\'arbre', 'dans le ciel'], '« y » veut dire « dans le nid ».'],
+    ['Malo écrit à son grand-père. Il [lui] raconte ses vacances.', 'lui', 'au grand-père', ['à Malo', 'à sa maîtresse'], '« lui » veut dire « à son grand-père ».'],
+    ['Malo écrit à son grand-père. [Il] lui raconte ses vacances.', 'Il', 'Malo', ['le grand-père', 'le facteur'], '« Il » remplace Malo : c\'est Malo qui raconte.'],
+    ['Un énorme chien noir arrive. [Le molosse] grogne.', 'Le molosse', 'le chien noir', ['un loup', 'un ours'], 'Un molosse est un gros chien : c\'est le chien noir.'],
+    ['Jade et Lina font un gâteau. Elles [le] partagent avec la classe.', 'le', 'le gâteau', ['Jade', 'la classe'], '« le » remplace le gâteau.'],
+    ['Jade et Lina font un gâteau. [Elles] le partagent avec la classe.', 'Elles', 'Jade et Lina', ['les élèves', 'les maîtresses'], '« Elles » remplace Jade et Lina.'],
+    ['La maîtresse lit une histoire aux élèves. [Ils] l\'écoutent en silence.', 'Ils', 'les élèves', ['la maîtresse', 'les parents'], '« Ils » remplace les élèves.'],
+    ['Le loup frappe à la porte. [La bête affamée] veut entrer.', 'La bête affamée', 'le loup', ['la porte', 'le cochon'], '« La bête affamée » est une autre façon de nommer le loup.'],
+    ['Noé a trouvé une pièce. Il [la] donne à sa sœur.', 'la', 'la pièce', ['sa sœur', 'Noé'], '« la » remplace la pièce.'],
+    ['Noé a trouvé une pièce. [Il] la donne à sa sœur.', 'Il', 'Noé', ['sa sœur', 'la pièce'], '« Il » remplace Noé.'],
+    ['Les pompiers arrivent vite. [Les soldats du feu] éteignent l\'incendie.', 'Les soldats du feu', 'les pompiers', ['les policiers', 'les voisins'], 'On appelle parfois les pompiers « les soldats du feu ».'],
+    ['Inès a un hamster. Elle [le] nourrit chaque matin.', 'le', 'le hamster', ['Inès', 'le matin'], '« le » remplace le hamster.'],
+    ['Le boulanger se lève à quatre heures. [Cet homme] travaille la nuit.', 'Cet homme', 'le boulanger', ['le client', 'le facteur'], '« Cet homme » renvoie au boulanger.'],
+    ['Une baleine nage près du bateau. [L\'immense animal] souffle de l\'eau.', 'L\'immense animal', 'la baleine', ['le bateau', 'un dauphin'], '« L\'immense animal » est la baleine.'],
+    ['Papa a acheté des tomates. Il [en] met dans la salade.', 'en', 'des tomates', ['de la salade', 'du pain'], '« en » veut dire « des tomates ».'],
+    ['Les enfants vont à la piscine. Ils [y] vont le mercredi.', 'y', 'à la piscine', ['à l\'école', 'au parc'], '« y » veut dire « à la piscine ».'],
+    ['Le magicien sort un lapin de son chapeau. Le public [l\']applaudit.', 'l\'', 'le magicien', ['le lapin', 'le chapeau'], 'Le public applaudit le magicien.']
+  ];
+  /* [phrase, mot, sens ici, leurres, explication] */
+  var FR_POLY = [
+    ['La [souris] de l\'ordinateur ne marche plus.', 'souris', 'un objet pour déplacer la flèche sur l\'écran', ['un petit animal gris', 'un fromage'], 'Ici, la souris est l\'objet relié à l\'ordinateur.'],
+    ['Une [souris] grignote le fromage.', 'souris', 'un petit animal', ['un objet de l\'ordinateur', 'un jouet'], 'Ici, la souris est l\'animal qui grignote.'],
+    ['Je mange une [glace] à la vanille.', 'glace', 'un dessert froid', ['un miroir', 'de l\'eau gelée sur la route'], 'Ici, on la mange : c\'est un dessert.'],
+    ['Zoé se regarde dans la [glace].', 'glace', 'un miroir', ['un dessert', 'de l\'eau gelée'], 'Se regarder dans la glace : dans le miroir.'],
+    ['Le [bouchon] de la bouteille est tombé.', 'bouchon', 'ce qui ferme la bouteille', ['beaucoup de voitures arrêtées', 'un petit seau'], 'Ici, c\'est ce qui ferme la bouteille.'],
+    ['Sur l\'autoroute, il y a un gros [bouchon].', 'bouchon', 'beaucoup de voitures arrêtées', ['ce qui ferme une bouteille', 'un panneau'], 'Un bouchon sur la route : les voitures n\'avancent plus.'],
+    ['Le facteur apporte une [lettre].', 'lettre', 'un message écrit dans une enveloppe', ['un signe de l\'alphabet', 'un colis'], 'Le facteur apporte du courrier : c\'est un message.'],
+    ['Le mot « chat » commence par la [lettre] c.', 'lettre', 'un signe de l\'alphabet', ['un message dans une enveloppe', 'un mot entier'], 'Ici, c\'est une lettre de l\'alphabet.'],
+    ['Le pêcheur s\'assoit sur le [banc].', 'banc', 'un siège long', ['un groupe de poissons', 'une table'], 'S\'asseoir sur un banc : c\'est un siège.'],
+    ['Un [banc] de sardines nage près du bateau.', 'banc', 'un groupe de poissons', ['un siège', 'un filet'], 'Un banc de poissons : beaucoup de poissons qui nagent ensemble.'],
+    ['Malo a mal à la [tête].', 'tête', 'la partie du corps', ['le premier de la course', 'le haut d\'une montagne'], 'Avoir mal à la tête : la partie du corps.'],
+    ['Lina est en [tête] de la course.', 'tête', 'la première place', ['la partie du corps', 'un chapeau'], 'Être en tête : être devant tous les autres.'],
+    ['La [baguette] du boulanger est encore chaude.', 'baguette', 'un pain long', ['un bâton magique', 'un bâton pour manger'], 'Chaude, chez le boulanger : c\'est du pain.'],
+    ['La fée agite sa [baguette].', 'baguette', 'un bâton magique', ['un pain long', 'un crayon'], 'Une fée a une baguette magique.'],
+    ['Le chien remue la [queue].', 'queue', 'le bout du corps de l\'animal', ['une file de personnes', 'une tige de fruit'], 'Le chien remue la queue : une partie de son corps.'],
+    ['À la boulangerie, nous faisons la [queue].', 'queue', 'une file de personnes qui attendent', ['le bout du corps d\'un animal', 'une tresse'], 'Faire la queue : attendre chacun son tour.'],
+    ['Hugo a une bonne [note] en dictée.', 'note', 'le résultat d\'un travail', ['un son de musique', 'un petit papier'], 'Une note en dictée : le résultat.'],
+    ['Le piano joue une [note] aiguë.', 'note', 'un son de musique', ['un résultat d\'évaluation', 'un message'], 'Ici, c\'est un son.'],
+    ['Le roi porte une [couronne] d\'or.', 'couronne', 'un bijou posé sur la tête', ['un gâteau rond', 'une dent abîmée'], 'Le roi la porte sur la tête.'],
+    ['Pour la fête, on mange une [couronne] des rois.', 'couronne', 'un gâteau en forme d\'anneau', ['un bijou sur la tête', 'un collier'], 'Ici, on la mange : c\'est un gâteau.'],
+    ['Inès tourne la [page] de son livre.', 'page', 'une feuille de livre', ['un jeune serviteur du roi', 'une image'], 'La page d\'un livre.'],
+    ['Au Moyen Âge, le [page] servait le chevalier.', 'page', 'un jeune garçon au service d\'un seigneur', ['une feuille de livre', 'un cheval'], 'Le page (au masculin) est un jeune serviteur.'],
+    ['Papa coupe une [tranche] de pain avec le couteau.', 'tranche', 'un morceau coupé', ['le côté d\'un livre', 'une boîte'], 'Une tranche de pain : un morceau coupé.'],
+    ['Le titre est écrit sur la [tranche] du livre.', 'tranche', 'le côté du livre', ['un morceau de pain', 'la couverture'], 'La tranche d\'un livre : le côté qu\'on voit dans la bibliothèque.'],
+    ['Jade a une [feuille] de papier.', 'feuille', 'un morceau de papier', ['une partie d\'une plante', 'un drap de lit'], 'Une feuille de papier : pour écrire ou dessiner.'],
+    ['En automne, la [feuille] du chêne devient jaune.', 'feuille', 'une partie de l\'arbre', ['un morceau de papier', 'une fleur'], 'La feuille d\'un arbre.']
+  ];
+  /* [phrase, {ou, quand, comment}, leurre (souvent le sujet ou le COD)] */
+  var FR_COMPL = [
+    ['Ce matin, le chat dort tranquillement sur le canapé.', { ou: 'sur le canapé', quand: 'ce matin', comment: 'tranquillement' }, 'le chat'],
+    ['Pendant les vacances, Léa nage joyeusement dans la mer.', { ou: 'dans la mer', quand: 'pendant les vacances', comment: 'joyeusement' }, 'Léa'],
+    ['Le soir, papa lit une histoire doucement dans ma chambre.', { ou: 'dans ma chambre', quand: 'le soir', comment: 'doucement' }, 'une histoire'],
+    ['À midi, les élèves mangent calmement à la cantine.', { ou: 'à la cantine', quand: 'à midi', comment: 'calmement' }, 'les élèves'],
+    ['Dans le jardin, Tom creuse un trou avec une pelle depuis une heure.', { ou: 'dans le jardin', quand: 'depuis une heure', comment: 'avec une pelle' }, 'un trou'],
+    ['Hier, Zoé a traversé la rue prudemment devant l\'école.', { ou: 'devant l\'école', quand: 'hier', comment: 'prudemment' }, 'la rue'],
+    ['En hiver, les écureuils dorment profondément dans leur nid.', { ou: 'dans leur nid', quand: 'en hiver', comment: 'profondément' }, 'les écureuils'],
+    ['Chaque samedi, Hugo joue au foot avec plaisir au stade.', { ou: 'au stade', quand: 'chaque samedi', comment: 'avec plaisir' }, 'au foot'],
+    ['Demain, nous partirons en train à la montagne.', { ou: 'à la montagne', quand: 'demain', comment: 'en train' }, 'nous'],
+    ['Après la classe, les enfants courent vite vers le préau.', { ou: 'vers le préau', quand: 'après la classe', comment: 'vite' }, 'les enfants'],
+    ['Le dimanche, mamie prépare une tarte avec soin dans sa cuisine.', { ou: 'dans sa cuisine', quand: 'le dimanche', comment: 'avec soin' }, 'une tarte'],
+    ['À la récréation, Lina saute à la corde dans la cour.', { ou: 'dans la cour', quand: 'à la récréation' }, 'à la corde'],
+    ['Après le goûter, Noé fait ses devoirs en silence.', { quand: 'après le goûter', comment: 'en silence' }, 'ses devoirs'],
+    ['Au printemps, les hirondelles reviennent dans notre village.', { ou: 'dans notre village', quand: 'au printemps' }, 'les hirondelles']
   ];
 
   /* ---------- Plus de questions (07/12/2026, Matthieu : « plus de questions sur les jeux ») ---------- */

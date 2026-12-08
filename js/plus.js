@@ -213,4 +213,14 @@ Object.assign(window.PLUS, {
 <p>Il sert à classer, et à éviter les répétitions : « J'ai acheté des pommes et des poires. Ces fruits sont délicieux. »</p>`,
   'comprendre-ce2': `<p>Un texte ne dit pas toujours tout : il faut chercher les <b>indices</b>.</p>
 <p>La cage est vide et le chat se lèche les babines : le texte ne le dit pas, mais on <b>devine</b> ce qui s'est passé. On appelle ça une <b>inférence</b>.</p>`,
+  'ordre-histoire-ce1': `<p>Une histoire suit un <b>ordre</b> : le début, le milieu, la fin. On ne peut pas manger le gâteau avant de l'avoir fait cuire !</p>
+<p>Les petits mots aident à trouver l'ordre : <b>d'abord</b>, <b>ensuite</b>, <b>puis</b>, <b>enfin</b>.</p>`,
+  'connecteurs-ce1': `<p><b>et</b> ajoute, <b>mais</b> s'oppose, <b>puis</b> dit ce qui vient après.</p>
+<p><b>car</b> donne la raison (pourquoi ?), <b>donc</b> donne la conséquence : « Il pleut, donc je prends mon parapluie. » « Je prends mon parapluie car il pleut. »</p>`,
+  'reprises-ce2': `<p>Pour ne pas répéter le même mot, un texte le <b>remplace</b> : par un pronom (il, elle, le, la, lui, y, en…) ou par un autre groupe de mots (le renard → l'animal rusé).</p>
+<p>Pour comprendre, on cherche <b>à quoi renvoie</b> chaque mot : qui fait l'action ? de quoi parle-t-on ?</p>`,
+  'polysemie-ce2': `<p>Beaucoup de mots ont <b>plusieurs sens</b> : la souris (l'animal ou l'objet de l'ordinateur), la glace (le dessert ou le miroir).</p>
+<p>C'est la <b>phrase</b> qui dit quel sens choisir. Dans le dictionnaire, chaque sens a son numéro.</p>`,
+  'complements-ce2': `<p>Les <b>compléments de phrase</b> disent <b>où</b> (dans la cour), <b>quand</b> (ce matin) ou <b>comment</b> (doucement).</p>
+<p>On peut souvent les <b>déplacer</b> ou les <b>supprimer</b> : « Ce matin, le chat dort. » → « Le chat dort ce matin. » → « Le chat dort. »</p>`,
 });
