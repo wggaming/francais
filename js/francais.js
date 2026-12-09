@@ -252,6 +252,15 @@
     return { cle: 'pp' + s[0] + v[0], vis: '<span class="ph">' + esc(s[0] + ' ' + aux + ' (' + v[0] + ') …') + '</span>', q: 'Choisis le participe passé bien écrit.', rep: b, choix: R.qcm(b, R.mel(formes), 4).map(lettre), cols: 2,
       expl: '<b>' + esc(s[0] + ' ' + aux + ' ' + b) + '.</b> ' + (etre ? 'Avec être, le participe s\'accorde avec le sujet (' + s[2] + ').' : 'Avec avoir, le participe ne s\'accorde pas avec le sujet.') };
   }
+  /* Avec avoir (CM1) : [infinitif, participe, complément placé après] ; compléments au singulier, sans possessif, justes quel que soit le sujet */
+  var PP_AVOIR_CM1 = [['manger', 'mangé', 'à la cantine'], ['finir', 'fini', 'le puzzle'], ['chanter', 'chanté', 'une chanson'], ['jouer', 'joué', 'au ballon'], ['dormir', 'dormi', 'dans le train'], ['courir', 'couru', 'très vite'], ['lire', 'lu', 'un conte'], ['réussir', 'réussi', 'le test'], ['dessiner', 'dessiné', 'un chat'], ['écrire', 'écrit', 'une lettre'], ['choisir', 'choisi', 'un livre'], ['cueillir', 'cueilli', 'des fleurs'], ['regarder', 'regardé', 'la mer'], ['ranger', 'rangé', 'la classe']];
+  function genPPAvoir(R) {
+    var s = R.un(SUJ_PP), v = R.un(PP_AVOIR_CM1), pl = s[1].length > 1, aux = pl ? 'ont' : 'a', b = v[1];
+    var formes = [v[1] + 'e', v[1] + 's', v[1] + 'es', v[0]];
+    var faux = s[1] === 'm' ? v[1] + 'e' : v[1] + { f: 'e', mp: 's', fp: 'es' }[s[1]];
+    return { cle: 'pa' + s[0] + v[0], vis: '<span class="ph">' + esc(s[0] + ' ' + aux + ' (' + v[0] + ') … ' + v[2] + '.') + '</span>', q: 'Choisis le participe passé bien écrit.', rep: b, choix: R.qcm(b, R.mel(formes), 4).map(lettre), cols: 2,
+      expl: '<b>' + esc(s[0] + ' ' + aux + ' ' + b + ' ' + v[2]) + '.</b> Avec avoir, le participe passé ne s\'accorde pas avec le sujet' + (s[1] === 'm' ? '' : ' : on n\'écrit pas « ' + esc(faux) + ' »') + '.' };
+  }
   var VERB_TPS = { chanter: 'une chanson', jouer: 'dehors', parler: 'fort', marcher: 'vite', danser: 'sur la musique', regarder: 'le ciel', aimer: 'le chocolat', donner: 'un livre', 'écouter': 'la radio', arriver: 'en retard', travailler: 'beaucoup', dessiner: 'un chat', tomber: 'dans la neige', 'être': 'à la maison', avoir: 'faim', aller: 'au marché', faire: 'un gâteau', venir: 'à pied', pouvoir: 'venir', voir: 'la mer', vouloir: 'un chien', prendre: 'le train' };
   function genTemps(R) {
     var t = R.un(['pr', 'imp', 'fut', 'pc']), v = R.un(Object.keys(VERB_TPS)), p = R.ent(0, 5), f = conj(v, t, p), ph = avecSujet(p, f);
@@ -642,8 +651,9 @@
       gen: function (R) { if (R.ent(0, 3) === 0) { var c = R.un(CE_CET); return { cle: 'dc' + c[0], vis: '<span class="ph">' + esc(c[0]) + '</span>', q: 'Quel déterminant démonstratif convient ?', rep: c[1], choix: R.mel([c[1]].concat(c[2])).map(lettre), cols: 3, expl: c[1] === 'cette' ? 'Le nom est féminin : cette.' : c[1] === 'cet' ? 'Le nom est masculin et commence par une voyelle ou un h muet : cet (on dit « cet arbre », pas « ce arbre »).' : 'Le nom est masculin et commence par une consonne : ce.' }; }
         var cats = Object.keys(DETS), cat = R.un(cats), serie = R.un(DETS[cat]), n = R.un(DET_NOMS), pl = R.ent(0, 2) === 0, d = pl ? serie[2] : serie[n[2] === 'f' ? 1 : 0], gn = d + ' ' + (pl ? n[1] : n[0]);
         return { cle: 'dt' + gn, vis: '<span class="ph"><mark>' + esc(d) + '</mark> ' + esc(pl ? n[1] : n[0]) + '</span>', q: 'Le déterminant surligné est…', rep: cat, choix: cats.map(lettre), cols: 1, expl: '« ' + esc(d) + ' » : ' + DET_EXPL[cat] }; } },
-    { id: 'pp-etre', niv: 'CM1', emoji: '🚪', titre: 'Le participe passé avec être', desc: 'Elles sont parties, il est tombé',
-      gen: function (R) { var s = R.un(SUJ_PP), v = R.un(PP_ETRE), pl = s[1].length > 1, fem = s[1][0] === 'f', b = v[1] + (fem ? 'e' : '') + (pl ? 's' : ''), aux = pl ? 'sont' : 'est';
+    /* 09/12 (Matthieu : « rajouter aussi des questions avec l'auxiliaire avoir ») : 1 question sur 3 avec avoir, complément placé après le verbe (pas de COD avant : aucun accord) */
+    { id: 'pp-etre', niv: 'CM1', emoji: '🚪', titre: 'Le participe passé avec être ou avoir', desc: 'Elles sont parties, elles ont joué',
+      gen: function (R) { if (!R.ent(0, 2)) return genPPAvoir(R); var s = R.un(SUJ_PP), v = R.un(PP_ETRE), pl = s[1].length > 1, fem = s[1][0] === 'f', b = v[1] + (fem ? 'e' : '') + (pl ? 's' : ''), aux = pl ? 'sont' : 'est';
         var formes = [v[1], v[1] + 'e', v[1] + 's', v[1] + 'es', v[0]].filter(function (x) { return x !== b; });
         return { cle: 'pe' + s[0] + v[0], vis: '<span class="ph">' + esc(s[0] + ' ' + aux + ' (' + v[0] + ') …') + '</span>', q: 'Choisis le participe passé bien écrit.', rep: b, choix: R.qcm(b, R.mel(formes), 4).map(lettre), cols: 2, expl: '<b>' + esc(s[0] + ' ' + aux + ' ' + b) + '.</b> Avec être, le participe passé s\'accorde avec le sujet : « ' + esc(s[0]) + ' » est ' + s[2] + (fem || pl ? ', on ajoute ' + (fem && pl ? '-es' : fem ? '-e' : '-s') + '.' : ', on n\'ajoute rien.') }; } },
     { id: 'radical', niv: 'CM1', emoji: '✍️', titre: 'Mangeons, appelle, nettoie', desc: 'Les verbes en -cer, -ger, -eler, -eter, -yer',
