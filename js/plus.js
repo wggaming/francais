@@ -151,7 +151,8 @@ Object.assign(window.PLUS, {
   'determinants': `<ul><li>Articles définis : le, la, l', les. Articles indéfinis : un, une, des.</li><li>Possessifs : mon, ton, son, notre, votre, leur (et ma, mes, nos, leurs…).</li><li>Démonstratifs : ce, cet, cette, ces.</li></ul>
 <p>Devant un nom masculin qui commence par une voyelle ou un h muet, on écrit <b>cet</b> : cet arbre, cet homme.</p>`,
   'pp-etre': `<p>Avec l'auxiliaire <b>être</b>, le participe passé s'accorde avec le sujet, comme un adjectif.</p>
-<p>Il est parti, elle est parti<b>e</b>, ils sont parti<b>s</b>, elles sont parti<b>es</b>. Astuce : on l'accorde comme un adjectif : il est petit, elle est petit<b>e</b> ; il est parti, elle est parti<b>e</b>.</p>`,
+<p>Il est parti, elle est parti<b>e</b>, ils sont parti<b>s</b>, elles sont parti<b>es</b>. Astuce : on l'accorde comme un adjectif : il est petit, elle est petit<b>e</b> ; il est parti, elle est parti<b>e</b>.</p>
+<p>Avec l'auxiliaire <b>avoir</b>, le participe passé ne s'accorde pas avec le sujet : il a joué, elle a joué, ils ont joué, elles ont joué.</p>`,
   'radical': `<ul><li>-cer : ç devant a et o (nous commençons, il lançait).</li><li>-ger : ge devant a et o (nous mangeons, il nageait).</li><li>appeler, jeter : on double la consonne devant un e muet (il appelle, elle jette).</li><li>acheter, geler, lever, peser, répéter : accent grave devant un e muet (il achète, il répète).</li><li>-oyer, -uyer : y devient i devant un e muet (il nettoie, tu essuies).</li></ul>`,
   'mots-invariables': `<p>Les mots invariables ne changent jamais : mais, ou, et, donc, or, ni, car (conjonctions de coordination), et les adverbes comme souvent, toujours, très, vite, hier.</p>
 <p>« Car » donne la cause, « donc » la conséquence, « mais » une opposition, « ou » un choix.</p>`,
