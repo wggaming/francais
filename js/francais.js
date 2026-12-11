@@ -1380,6 +1380,177 @@
     { id: 'mythes-6e', niv: '6E', emoji: '⚡', titre: 'Mythes et héros', desc: 'Ulysse, Thésée, Prométhée…',
       gen: function (R) { var x = R.un(MYT6); return { cle: 'my' + x[0], vis: '<span style="font-size:56px" aria-hidden="true">' + x[4] + '</span>', q: esc(x[0]), rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(lettre), cols: 1, expl: esc(x[3]) }; } }
   );
+  /* ---------- 11/12/2026 (Matthieu : « étoffer les jeux CP et CM1 ») ----------
+     CP : programme de français du cycle 2 (annexe 3, BO n° 41 du 31 octobre 2024) : identifier et nommer les accents ; le pluriel (deux lapins, des pommes) ;
+          masculin et féminin (un petit garçon → une petite fille) ; ordonner une phrase simple, majuscule et point ; la boîte des noms, la boîte des verbes, familles (chant, chanter).
+     CM1 : programme du cycle 3 (2025) : les adverbes les plus fréquents et leur invariabilité ; distinguer les variations du verbe de celles du nom
+          (il élève, tu élèves / une élève, des élèves) ; trouver le sens d'un mot inconnu grâce à sa formation. */
+  var big = function (x) { return '<b style="font-size:26px">' + esc(x) + '</b>'; };
+  /* [mot, accent, emoji, écrit avec l'accent grave à la place, écrit sans accent] : un seul e accentué par mot */
+  var ACCENTS_CP = [
+    ['école', 'aigu', '🏫'], ['café', 'aigu', '☕'], ['vélo', 'aigu', '🚲'], ['fée', 'aigu', '🧚'], ['étoile', 'aigu', '⭐'], ['désert', 'aigu', '🏜️'], ['cinéma', 'aigu', '🎬'], ['dé', 'aigu', '🎲'], ['épi', 'aigu', '🌾'], ['clé', 'aigu', '🔑'],
+    ['mère', 'grave', '👩'], ['père', 'grave', '👨'], ['frère', 'grave', '👦'], ['flèche', 'grave', '🏹'], ['chèvre', 'grave', '🐐'], ['rivière', 'grave', '🏞️'], ['zèbre', 'grave', '🦓'], ['sorcière', 'grave', '🧙‍♀️'], ['crème', 'grave', '🍦'], ['lèvre', 'grave', '👄'],
+    ['fête', 'circonflexe', '🎉'], ['tête', 'circonflexe', '🙂'], ['forêt', 'circonflexe', '🌲'], ['fenêtre', 'circonflexe', '🪟'], ['rêve', 'circonflexe', '💭'], ['crêpe', 'circonflexe', '🥞'], ['pêche', 'circonflexe', '🍑'], ['guêpe', 'circonflexe', '🐝'], ['tempête', 'circonflexe', '🌪️'], ['bête', 'circonflexe', '🐾']
+  ];
+  var ACC_L = { aigu: 'é', grave: 'è', circonflexe: 'ê' };
+  /* [emoji, un/une, nom] : pluriel régulier en -s */
+  var PLURIEL_CP = [['🐰', 'un', 'lapin'], ['🐱', 'un', 'chat'], ['🎈', 'un', 'ballon'], ['🍎', 'une', 'pomme'], ['🌸', 'une', 'fleur'], ['🐔', 'une', 'poule'], ['⭐', 'une', 'étoile'], ['🦆', 'un', 'canard'], ['🌳', 'un', 'arbre'], ['🚗', 'une', 'voiture'], ['📖', 'un', 'livre'], ['✏️', 'un', 'crayon'],
+    ['🐟', 'un', 'poisson'], ['🍌', 'une', 'banane'], ['🐸', 'une', 'grenouille'], ['🦋', 'un', 'papillon'], ['🍓', 'une', 'fraise'], ['🐞', 'une', 'coccinelle'], ['🧦', 'une', 'chaussette'], ['🍪', 'un', 'biscuit'], ['🐌', 'un', 'escargot'], ['🐝', 'une', 'abeille'], ['🦒', 'une', 'girafe'], ['🥕', 'une', 'carotte']];
+  /* [emoji, groupe à compléter, bon adjectif, adjectif au masculin, modèle au masculin] */
+  var FEMININ_CP = [
+    ['👧', 'une … fille', 'petite', 'petit', 'un petit garçon'], ['👩', 'une … sœur', 'grande', 'grand', 'un grand frère'], ['🐭', 'une souris …', 'grise', 'gris', 'un chat gris'],
+    ['🍏', 'une pomme …', 'verte', 'vert', 'un citron vert'], ['🐑', 'une brebis …', 'blanche', 'blanc', 'un mouton blanc'], ['🍲', 'une soupe …', 'chaude', 'chaud', 'un chocolat chaud'],
+    ['🧳', 'une valise …', 'lourde', 'lourd', 'un sac lourd'], ['🐳', 'une … baleine', 'grosse', 'gros', 'un gros poisson'], ['🧣', 'une écharpe …', 'longue', 'long', 'un long serpent'],
+    ['🐕', 'une chienne …', 'gentille', 'gentil', 'un chien gentil'], ['👵', 'une … dame', 'vieille', 'vieux', 'un vieux monsieur'], ['👗', 'une … robe', 'belle', 'beau', 'un beau manteau'],
+    ['🍕', 'une pizza …', 'froide', 'froid', 'un repas froid'], ['🐻', 'une ourse …', 'brune', 'brun', 'un ours brun'], ['🦉', 'une chouette …', 'grise', 'gris', 'un hibou gris'],
+    ['🥧', 'une … tarte', 'bonne', 'bon', 'un bon gâteau'], ['👸', 'une princesse …', 'heureuse', 'heureux', 'un prince heureux'], ['🥤', 'une limonade …', 'fraîche', 'frais', 'un jus frais'],
+    ['🛏️', 'une … chambre', 'petite', 'petit', 'un petit salon'], ['🐄', 'une vache …', 'noire', 'noir', 'un taureau noir'], ['🌧️', 'une … journée', 'mauvaise', 'mauvais', 'un mauvais rêve'], ['🐢', 'une tortue …', 'lente', 'lent', 'un escargot lent']
+  ];
+  /* [phrase bien rangée, [phrases mal rangées], emoji] */
+  var ORDRE_CP = [
+    ['Le chat dort sur le lit.', ['Le lit dort sur le chat.', 'Dort le chat sur le lit.'], '🐱'], ['Papa lit un livre.', ['Un livre lit papa.', 'Lit papa un livre.'], '📖'],
+    ['La poule pond un œuf.', ['Un œuf pond la poule.', 'Pond la poule un œuf.'], '🐔'], ['Le chien mange sa soupe.', ['Sa soupe mange le chien.', 'Le chien sa soupe mange.'], '🐶'],
+    ['Léo joue au ballon.', ['Le ballon joue à Léo.', 'Joue Léo au ballon.'], '⚽'], ['La maîtresse écrit au tableau.', ['Le tableau écrit à la maîtresse.', 'Écrit la maîtresse au tableau.'], '🧑‍🏫'],
+    ['Le soleil brille dans le ciel.', ['Le ciel brille dans le soleil.', 'Brille le soleil dans le ciel.'], '☀️'], ['Ma sœur boit du lait.', ['Du lait boit ma sœur.', 'Boit ma sœur du lait.'], '🥛'],
+    ['Le lapin mange une carotte.', ['Une carotte mange le lapin.', 'Mange le lapin une carotte.'], '🐰'], ['Les oiseaux volent dans le ciel.', ['Le ciel vole dans les oiseaux.', 'Volent les oiseaux dans le ciel.'], '🐦'],
+    ['Zoé dessine une maison.', ['Une maison dessine Zoé.', 'Dessine Zoé une maison.'], '🏠'], ['Le poisson nage dans l\'eau.', ['L\'eau nage dans le poisson.', 'Nage le poisson dans l\'eau.'], '🐟'],
+    ['Maman prépare un gâteau.', ['Un gâteau prépare maman.', 'Prépare maman un gâteau.'], '🎂'], ['Le bébé dort dans son lit.', ['Le lit dort dans son bébé.', 'Dort le bébé dans son lit.'], '👶'],
+    ['Tom lance la balle.', ['La balle lance Tom.', 'Lance Tom la balle.'], '🎾'], ['Le vent pousse les nuages.', ['Les nuages poussent le vent.', 'Pousse le vent les nuages.'], '💨'],
+    ['La souris mange du fromage.', ['Du fromage mange la souris.', 'Mange la souris du fromage.'], '🐭'], ['Le garçon monte à l\'arbre.', ['L\'arbre monte au garçon.', 'Monte le garçon à l\'arbre.'], '🌳'],
+    ['Mon grand-père plante des fleurs.', ['Des fleurs plantent mon grand-père.', 'Plante mon grand-père des fleurs.'], '🌷'], ['La vache donne du lait.', ['Du lait donne la vache.', 'Donne la vache du lait.'], '🐄']
+  ];
+  var NOMS_CP = ['un chat', 'une table', 'le soleil', 'un vélo', 'la maison', 'une fleur', 'le pain', 'un oiseau', 'la mer', 'un livre', 'une pomme', 'le jardin', 'un crayon', 'la lune', 'un ballon', 'une école', 'le train', 'une robe'];
+  var VERBES_CP = ['manger', 'courir', 'dormir', 'sauter', 'chanter', 'lire', 'jouer', 'nager', 'dessiner', 'écrire', 'rire', 'danser', 'parler', 'marcher', 'boire', 'grimper', 'regarder', 'peindre'];
+  /* même famille : [nom, verbe] */
+  var FAMILLES_CP = [['le chant', 'chanter'], ['le dormeur', 'dormir'], ['la danse', 'danser'], ['la nage', 'nager'], ['le saut', 'sauter'], ['le dessin', 'dessiner'], ['la course', 'courir'], ['le cri', 'crier'], ['le jardin', 'jardiner'], ['la marche', 'marcher'], ['la pêche', 'pêcher'], ['le travail', 'travailler'], ['la peinture', 'peindre'], ['le coiffeur', 'coiffer'], ['le nageur', 'nager'], ['le jeu', 'jouer']];
+
+  var ADV_PH = [
+    ['Mon frère lit souvent des bandes dessinées.', 'souvent', ['frère', 'lit', 'dessinées']], ['Les enfants jouent dehors.', 'dehors', ['enfants', 'jouent', 'les']],
+    ['Hier, nous avons visité un musée.', 'hier', ['visité', 'musée', 'nous']], ['La tortue avance lentement.', 'lentement', ['tortue', 'avance', 'la']],
+    ['Le bébé dort paisiblement.', 'paisiblement', ['bébé', 'dort', 'le']], ['Mes cousins arrivent demain.', 'demain', ['cousins', 'arrivent', 'mes']],
+    ['Tom range toujours sa chambre.', 'toujours', ['Tom', 'range', 'chambre']], ['Les oiseaux chantent fort.', 'fort', ['oiseaux', 'chantent', 'les']],
+    ['Elle parle doucement à son chat.', 'doucement', ['parle', 'chat', 'son']], ['Nous déjeunerons ici avec Mamie.', 'ici', ['déjeunerons', 'avec', 'Mamie']],
+    ['Les élèves travaillent ensemble.', 'ensemble', ['élèves', 'travaillent', 'les']], ['Paul se lève tôt le samedi.', 'tôt', ['lève', 'samedi', 'Paul']],
+    ['Ma grand-mère cuisine bien.', 'bien', ['grand-mère', 'cuisine', 'ma']], ['Le train est déjà parti.', 'déjà', ['train', 'parti', 'est']],
+    ['Les chiens aboient beaucoup la nuit.', 'beaucoup', ['chiens', 'aboient', 'nuit']], ['Nous irons au cinéma aujourd\'hui.', 'aujourd\'hui', ['irons', 'cinéma', 'nous']],
+    ['Le vent souffle violemment.', 'violemment', ['vent', 'souffle', 'le']], ['Mon oncle habite loin.', 'loin', ['oncle', 'habite', 'mon']],
+    ['Les feuilles tombent rapidement en automne.', 'rapidement', ['feuilles', 'tombent', 'automne']], ['Ils ont longtemps attendu le bus.', 'longtemps', ['attendu', 'bus', 'ils']],
+    ['Le marchand range soigneusement ses fruits.', 'soigneusement', ['marchand', 'range', 'fruits']], ['Parfois, il neige en avril.', 'parfois', ['neige', 'avril', 'il']]
+  ];
+  var ADV_INV = [['Elles courent vite.', 'Elles courent vites.'], ['Mes sœurs chantent fort.', 'Mes sœurs chantent forts.'], ['Ils travaillent bien.', 'Ils travaillent biens.'], ['Les tortues avancent lentement.', 'Les tortues avancent lentements.'],
+    ['Ces fleurs poussent partout.', 'Ces fleurs poussent partouts.'], ['Les filles rient souvent.', 'Les filles rient souvents.'], ['Les enfants jouent ensemble.', 'Les enfants jouent ensembles.'], ['Nos voisins partent tôt.', 'Nos voisins partent tôts.']];
+  var ADV_L = ['vite', 'souvent', 'toujours', 'hier', 'demain', 'lentement', 'beaucoup', 'ici', 'ensemble', 'doucement', 'bien', 'déjà', 'parfois', 'longtemps', 'dehors', 'tôt'];
+  var NON_ADV = ['maison', 'rapide', 'chanter', 'jardin', 'petit', 'courir', 'table', 'joli', 'manger', 'soleil', 'heureux', 'lent', 'doux', 'cahier', 'partir', 'grand'];
+  /* [phrase, bonne forme, type (n : nom au pluriel, ils : verbe avec un sujet pluriel, tu : verbe avec tu), infinitif] */
+  var NOM_VERBE = [
+    ['Les … de la maison sont fermées.', 'portes', 'n', 'porter'], ['Mes parents … les courses.', 'portent', 'ils', 'porter'], ['Tu … un joli bonnet.', 'portes', 'tu', 'porter'],
+    ['Cet escalier a vingt … .', 'marches', 'n', 'marcher'], ['Les randonneurs … dans la forêt.', 'marchent', 'ils', 'marcher'], ['Tu … trop vite !', 'marches', 'tu', 'marcher'],
+    ['Dans ce village, il y a deux … .', 'fermes', 'n', 'fermer'], ['Les magasins … à 19 heures.', 'ferment', 'ils', 'fermer'], ['Tu … la fenêtre.', 'fermes', 'tu', 'fermer'],
+    ['Ces deux … indiquent la même heure.', 'montres', 'n', 'montrer'], ['Les guides … le chemin aux touristes.', 'montrent', 'ils', 'montrer'], ['Tu me … ton dessin ?', 'montres', 'tu', 'montrer'],
+    ['Les … écoutent la maîtresse.', 'élèves', 'n', 'élever'], ['Ces fermiers … des moutons.', 'élèvent', 'ils', 'élever'], ['Tu … des poules dans ton jardin.', 'élèves', 'tu', 'élever'],
+    ['Les … sont des fruits juteux.', 'pêches', 'n', 'pêcher'], ['Les pêcheurs … des sardines.', 'pêchent', 'ils', 'pêcher'], ['Tu … la truite avec ton grand-père.', 'pêches', 'tu', 'pêcher'],
+    ['Au bal, les … se succèdent.', 'danses', 'n', 'danser'], ['Les enfants … la ronde.', 'dansent', 'ils', 'danser'], ['Tu … très bien la valse.', 'danses', 'tu', 'danser'],
+    ['Le clown a les … toutes rouges.', 'joues', 'n', 'jouer'], ['Les chatons … avec une pelote.', 'jouent', 'ils', 'jouer'], ['Tu … aux cartes avec ta cousine.', 'joues', 'tu', 'jouer']
+  ];
+  /* [mot, sens, leurres, explication] */
+  var SENS_MOT = [
+    ['relire', 'lire à nouveau', ['lire à voix haute', 'ne pas lire', 'lire très vite'], 'Le préfixe re- veut dire « à nouveau » : relire, refaire, repartir.'],
+    ['défaire', 'annuler ce qui a été fait', ['faire très bien', 'faire à nouveau', 'faire avec quelqu\'un'], 'Le préfixe dé- indique souvent le contraire : défaire, déboutonner, décoller.'],
+    ['impossible', 'qui n\'est pas possible', ['qui est très possible', 'qui est possible plus tard', 'qui est presque possible'], 'Le préfixe im- (in- devant m, b, p) veut dire « pas » : impossible, impatient.'],
+    ['inconnu', 'qu\'on ne connaît pas', ['qu\'on connaît très bien', 'qui connaît tout', 'qu\'on vient de connaître'], 'In- veut dire « pas » : inconnu = pas connu.'],
+    ['malheureux', 'qui n\'est pas heureux', ['qui est très heureux', 'qui rend heureux', 'qui est heureux le matin'], 'Le préfixe mal- donne le sens contraire : malheureux, malhonnête.'],
+    ['démonter', 'défaire ce qui était monté', ['monter très haut', 'monter à nouveau', 'monter avec quelqu\'un'], 'Dé- indique le contraire : démonter une tente, c\'est la défaire.'],
+    ['lavable', 'qu\'on peut laver', ['qu\'on ne peut pas laver', 'qui lave tout seul', 'qui est déjà lavé'], 'Le suffixe -able veut dire « qu\'on peut » : lavable, mangeable, buvable.'],
+    ['mangeable', 'qu\'on peut manger', ['qu\'on ne doit pas manger', 'qui mange beaucoup', 'qui a déjà été mangé'], 'Le suffixe -able veut dire « qu\'on peut » : mangeable.'],
+    ['nageur', 'une personne qui nage', ['un endroit où l\'on nage', 'un objet pour nager', 'le fait de nager'], 'Le suffixe -eur désigne souvent celui qui fait l\'action : nageur, chanteur, danseur.'],
+    ['fillette', 'une petite fille', ['une grande fille', 'la fille de ma fille', 'une fille très gentille'], 'Le suffixe -ette indique souvent quelque chose de petit : fillette, maisonnette.'],
+    ['maisonnette', 'une petite maison', ['une très grande maison', 'une maison ancienne', 'une partie de la maison'], 'Le suffixe -ette indique souvent quelque chose de petit.'],
+    ['jardinier', 'une personne qui s\'occupe du jardin', ['un outil de jardin', 'un petit jardin', 'une plante du jardin'], 'Le suffixe -ier peut désigner un métier : jardinier, pâtissier, policier.'],
+    ['réchauffer', 'chauffer à nouveau', ['refroidir', 'chauffer très fort', 'ne pas chauffer'], 'Le préfixe ré- (ou re-) veut dire « à nouveau » : réchauffer, réécrire.'],
+    ['illisible', 'qu\'on ne peut pas lire', ['qu\'on lit facilement', 'qu\'on a déjà lu', 'qu\'on lit à voix haute'], 'Il- (devant l) veut dire « pas », et -ible « qu\'on peut » : illisible = qu\'on ne peut pas lire.'],
+    ['boulangerie', 'le magasin du boulanger', ['la femme du boulanger', 'le pain du matin', 'le métier de pâtissier'], 'Le suffixe -erie désigne souvent un magasin ou un atelier : boulangerie, boucherie.'],
+    ['lentement', 'd\'une manière lente', ['très vite', 'pas du tout', 'une seule fois'], 'Le suffixe -ment forme des adverbes à partir d\'adjectifs : lent → lentement.'],
+    ['imprudent', 'qui n\'est pas prudent', ['qui est très prudent', 'qui conseille la prudence', 'qui était prudent avant'], 'Im- veut dire « pas » : imprudent = pas prudent.'],
+    ['décoller', 'détacher ce qui était collé', ['coller à nouveau', 'coller très fort', 'coller avec de la colle blanche'], 'Dé- indique le contraire : décoller une étiquette.'],
+    ['inattendu', 'qu\'on n\'attendait pas', ['qu\'on attend depuis longtemps', 'qui attend', 'qui arrive à l\'heure'], 'In- veut dire « pas » : inattendu = pas attendu.'],
+    ['gentillesse', 'le fait d\'être gentil', ['une personne gentille', 'un cadeau', 'une façon de parler fort'], 'Le suffixe -esse forme des noms de qualités : gentillesse, politesse, tendresse.'],
+    ['pommier', 'l\'arbre qui donne des pommes', ['une tarte aux pommes', 'le marchand de pommes', 'une petite pomme'], 'Le suffixe -ier désigne souvent l\'arbre fruitier : pommier, poirier, cerisier.'],
+    ['préchauffer', 'chauffer avant', ['chauffer après', 'arrêter de chauffer', 'chauffer à moitié'], 'Le préfixe pré- veut dire « avant » : préchauffer le four, prévoir.'],
+    ['incassable', 'qu\'on ne peut pas casser', ['qui se casse facilement', 'qui est déjà cassé', 'qui casse les autres objets'], 'In- veut dire « pas » et -able « qu\'on peut » : incassable.'],
+    ['danseuse', 'une femme qui danse', ['un endroit où l\'on danse', 'une musique pour danser', 'une danse très rapide'], 'Le suffixe -euse est le féminin de -eur : danseur, danseuse.']
+  ];
+
+  A.push(
+    { id: 'accents-cp', niv: 'CP', emoji: '✍️', titre: 'Les accents', desc: 'é, è, ê : aigu, grave, circonflexe', audio: true,
+      gen: function (R) { var m = R.un(ACCENTS_CP), L = ACC_L[m[1]];
+        if (R.ent(0, 1)) return { cle: 'ac' + m[0], vis: img(m[2]) + '<div class="ph">' + esc(m[0]) + '</div>', q: 'Quel accent y a-t-il sur le e de « ' + esc(m[0]) + ' » ?', dit: 'Quel accent y a-t-il sur le e du mot : ' + m[0] + ' ?', rep: m[1],
+          choix: [['aigu', 'é'], ['grave', 'è'], ['circonflexe', 'ê']].map(function (x) { return { t: '<b style="font-size:24px">' + x[1] + '</b> accent ' + x[0], v: x[0], dit: 'l\'accent ' + x[0] }; }), cols: 1,
+          expl: 'Dans « ' + esc(m[0]) + ' », le e porte l\'accent ' + m[1] + ' : ' + L + '.' };
+        var f = function (l) { return m[0].replace(L, l); }, autres = ['é', 'è', 'ê'].filter(function (x) { return x !== L; });
+        return { cle: 'ae' + m[0], vis: img(m[2]), q: 'Quel mot est bien écrit ?', dit: 'Quel mot est bien écrit : ' + m[0] + ' ?', rep: m[0], choix: R.mel([m[0], f(autres[0]), f(autres[1]), f('e')]).map(function (x) { return { t: big(x), v: x }; }), cols: 2,
+          expl: 'On écrit « ' + esc(m[0]) + ' », avec ' + L + ' (accent ' + m[1] + ').' }; } },
+    { id: 'pluriel-cp', niv: 'CP', emoji: '🐑', titre: 'Un ou plusieurs ?', desc: 'des lapins : le s du pluriel', audio: true,
+      gen: function (R) { var m = R.un(PLURIEL_CP), n = R.un([1, 2, 3, 4]), s = m[1] + ' ' + m[2], p = 'des ' + m[2] + 's', rep = n === 1 ? s : p;
+        return { cle: 'pl' + m[2] + (n > 1), vis: '<span style="font-size:clamp(40px,11vw,56px);letter-spacing:6px">' + Array(n + 1).join(m[0]) + '</span>', q: 'Quelle étiquette va avec l\'image ?', dit: 'Quelle étiquette va avec l\'image ?', rep: rep,
+          choix: R.mel([s, p, 'des ' + m[2], m[1] + ' ' + m[2] + 's']).map(function (x) { return { t: big(x), v: x }; }), cols: 2,
+          expl: n === 1 ? 'Il y en a un seul : on écrit « ' + esc(s) + ' », sans s.' : 'Il y en a plusieurs : on écrit « ' + esc(p) + ' », avec un s à la fin. On ne l\'entend pas, mais on l\'écrit.' }; } },
+    { id: 'feminin-cp', niv: 'CP', emoji: '👫', titre: 'Petit ou petite ?', desc: 'Un petit garçon, une petite fille', audio: true,
+      gen: function (R) { var m = R.un(FEMININ_CP), ph = m[1].replace('…', m[2]);
+        return { cle: 'fe' + m[1], vis: img(m[0]) + '<div class="ph">' + esc(m[1]) + '</div>', q: 'Quel mot complète : « ' + esc(m[1]) + ' » ?', dit: 'On dit : ' + m[4] + '. Quel mot va avec : ' + m[1].replace(' …', '').replace('… ', '') + ' ?', rep: m[2],
+          choix: R.mel([m[2], m[3]]).map(function (x) { return { t: big(x), v: x, dit: x }; }), cols: 2,
+          expl: 'On dit « ' + esc(m[4]) + ' », mais « ' + esc(ph) + ' » : le nom est féminin, alors le mot qui le décrit se met au féminin.' }; } },
+    { id: 'ordre-cp', niv: 'CP', emoji: '🧩', titre: 'Les mots dans l\'ordre', desc: 'Une phrase qui veut dire quelque chose', audio: true,
+      gen: function (R) { var m = R.un(ORDRE_CP), mots = m[0].replace(/\.$/, '').split(' ');
+        return { cle: 'or' + m[0], vis: img(m[2]) + '<div>' + R.mel(mots.slice()).map(function (x) { return '<span style="display:inline-block;margin:3px;padding:6px 10px;border:2px solid #4d96ff;border-radius:10px;font-size:22px">' + esc(x) + '</span>'; }).join('') + '</div>', q: 'Quelle phrase est bien rangée ?', dit: 'Quelle phrase est bien rangée ?', rep: m[0],
+          choix: R.mel([m[0]].concat(m[1])).map(function (x) { return { t: esc(x), v: x, dit: x }; }), cols: 1,
+          expl: 'La bonne phrase : « ' + esc(m[0]) + ' » Elle veut dire quelque chose, commence par une majuscule et finit par un point.' }; } },
+    { id: 'nom-verbe-cp', niv: 'CP', emoji: '📦', titre: 'La boîte des noms, la boîte des verbes', desc: 'Une chose ou une action ?', audio: true,
+      gen: function (R) {
+        if (R.ent(0, 2) === 0) { var f = R.un(FAMILLES_CP), autres = R.tirer(FAMILLES_CP.filter(function (y) { return y[1] !== f[1]; }), 3).map(function (y) { return y[1]; });
+          return { cle: 'fa' + f[0], vis: '<div class="ph">' + esc(f[0]) + '</div>', q: 'Quel verbe est de la même famille que « ' + esc(f[0]) + ' » ?', dit: 'Quel verbe est de la même famille que : ' + f[0] + ' ?', rep: f[1], choix: R.mel([f[1]].concat(autres)).map(function (x) { return { t: big(x), v: x, dit: x }; }), cols: 2,
+            expl: '« ' + esc(f[0]) + ' » et « ' + esc(f[1]) + ' » sont de la même famille : on entend le même morceau de mot.' }; }
+        var v = R.ent(0, 1), mot = v ? R.un(VERBES_CP) : R.un(NOMS_CP);
+        return { cle: 'nv' + mot, vis: '<div class="ph">' + esc(mot) + '</div>', q: 'Dans quelle boîte va « ' + esc(mot) + ' » ?', dit: 'Dans quelle boîte va le mot : ' + mot + ' ?', rep: v ? 'verbes' : 'noms',
+          choix: [{ t: '📦 la boîte des noms', v: 'noms', dit: 'la boîte des noms' }, { t: '🏃 la boîte des verbes', v: 'verbes', dit: 'la boîte des verbes' }], cols: 1,
+          expl: v ? '« ' + esc(mot) + ' » est une action : c\'est un verbe. On peut dire « je vais ' + esc(mot) + ' ».' : '« ' + esc(mot) + ' » désigne une chose, un animal ou un lieu : c\'est un nom, avec un petit mot devant.' }; } },
+    { id: 'adverbes-cm1', niv: 'CM1', emoji: '🐢', titre: 'Les adverbes', desc: 'Vite, souvent, hier : des mots invariables',
+      gen: function (R) { var t = R.ent(0, 2);
+        if (t === 0) { var p = R.un(ADV_PH); return { cle: 'ad' + p[0], vis: '<span class="ph">' + esc(p[0]) + '</span>', q: 'Quel mot est un adverbe dans cette phrase ?', rep: p[1], choix: R.mel([p[1]].concat(p[2])).map(lettre), cols: 2,
+          expl: '« ' + esc(p[1]) + ' » est un adverbe : il précise le verbe ou toute la phrase (comment ? quand ? où ? combien ?) et il ne s\'accorde jamais.' }; }
+        if (t === 1) { var i = R.un(ADV_INV); return { cle: 'ai' + i[0], q: 'Quelle phrase est bien écrite ?', rep: i[0], choix: R.mel([i[0], i[1]]).map(lettre), cols: 1,
+          expl: 'L\'adverbe est invariable : il ne prend jamais de s, même si le sujet est au pluriel. « ' + esc(i[0]) + ' »' }; }
+        var a = R.un(ADV_L); return { cle: 'al' + a, q: 'Quel mot est un adverbe ?', rep: a, choix: R.mel([a].concat(R.tirer(NON_ADV, 3))).map(lettre), cols: 2,
+          expl: '« ' + esc(a) + ' » est un adverbe : il est invariable. Les autres sont des noms, des verbes ou des adjectifs.' }; } },
+    { id: 'nom-verbe-cm1', niv: 'CM1', emoji: '🔀', titre: 'Il élève, une élève', desc: 'Le nom ou le verbe ?',
+      gen: function (R) { var m = R.un(NOM_VERBE), rad = m[1].replace(/(es|ent|e)$/, ''), formes = [rad + 'e', rad + 'es', rad + 'ent'];
+        return { cle: 'nvc' + m[0], vis: '<span class="ph">' + esc(m[0]) + '</span>', q: 'Quelle forme complète la phrase ?', rep: m[1], choix: formes.map(lettre), cols: 3,
+          expl: m[2] === 'n' ? 'Ici, « ' + m[1] + ' » est un nom au pluriel (on peut mettre « les » devant) : il prend un s.' : m[2] === 'ils' ? 'Ici, c\'est le verbe ' + m[3] + ' : le sujet est au pluriel (on peut le remplacer par « ils »), la terminaison est -ent.' : 'Ici, c\'est le verbe ' + m[3] + ' conjugué avec « tu » : la terminaison est -es.' }; } },
+    { id: 'sens-mot-cm1', niv: 'CM1', emoji: '🔎', titre: 'Deviner le sens d\'un mot', desc: 'Préfixes et suffixes : re-, in-, -able, -eur…',
+      gen: function (R) { var m = R.un(SENS_MOT); return { cle: 'sm' + m[0], vis: '<span class="ph">' + esc(m[0]) + '</span>', q: 'Que veut dire « ' + esc(m[0]) + ' » ?', rep: m[1], choix: R.mel([m[1]].concat(m[2])).map(lettre), cols: 1, expl: esc(m[3]) }; } }
+  );
+  /* 11/12/2026 : plus de questions pour les pronoms, le pluriel (CM1) et les contraires (CP) */
+  PRONOMS.push(
+    ['Tom écrit une carte <mark>à son grand-père</mark>.', 'Tom lui écrit une carte.', ['Tom les écrit une carte.', 'Tom leur écrit une carte.', 'Tom l\'écrit une carte.'], '« À son grand-père » : une seule personne, introduite par « à » → lui.'],
+    ['Papa lave <mark>la voiture</mark>.', 'Papa la lave.', ['Papa lui lave.', 'Papa le lave.', 'Papa les lave.'], '« La voiture » : féminin singulier, complément du verbe → la.'],
+    ['<mark>Le chien et le chat</mark> dorment.', 'Ils dorment.', ['Elles dorment.', 'Il dort.', 'Nous dormons.'], '« Le chien et le chat » : plusieurs, au masculin → ils.'],
+    ['Nous regardons <mark>les étoiles</mark>.', 'Nous les regardons.', ['Nous leur regardons.', 'Nous la regardons.', 'Nous lui regardons.'], '« Les étoiles » : pluriel, complément du verbe → les.'],
+    ['La maîtresse parle <mark>aux élèves</mark>.', 'La maîtresse leur parle.', ['La maîtresse les parle.', 'La maîtresse lui parle.', 'La maîtresse leurs parle.'], '« Aux élèves » : plusieurs personnes, introduites par « à » → leur (sans s).'],
+    ['<mark>Toi et ton frère</mark> rangez la chambre.', 'Vous rangez la chambre.', ['Ils rangent la chambre.', 'Nous rangeons la chambre.', 'Tu ranges la chambre.'], '« Toi et ton frère » : toi + une autre personne → vous.'],
+    ['Léo écoute <mark>son professeur</mark>.', 'Léo l\'écoute.', ['Léo lui écoute.', 'Léo leur écoute.', 'Léo les écoute.'], '« Son professeur » : masculin singulier, complément du verbe → le, qui devient l\' devant une voyelle.'],
+    ['<mark>La neige</mark> recouvre les toits.', 'Elle recouvre les toits.', ['Il recouvre les toits.', 'Elles recouvrent les toits.', 'On recouvre les toits.'], '« La neige » : féminin singulier → elle.'],
+    ['J\'offre des fleurs <mark>à mes parents</mark>.', 'Je leur offre des fleurs.', ['Je les offre des fleurs.', 'Je lui offre des fleurs.', 'Je leurs offre des fleurs.'], '« À mes parents » : plusieurs personnes, introduites par « à » → leur.']
+  );
+  PLURIEL.push(['bocal', 'bocaux', ['bocals', 'bocauxs', 'boceaux']], ['carnaval', 'carnavals', ['carnavaux', 'carnavales', 'carnavaus']], ['feu', 'feux', ['feus', 'feuxs', 'feues']],
+    ['pou', 'poux', ['pous', 'pouxs', 'poues']], ['château', 'châteaux', ['châteaus', 'châteauxs', 'chateaus']], ['neveu', 'neveux', ['neveus', 'neveuxs', 'neveues']], ['vitrail', 'vitraux', ['vitrails', 'vitrauxs', 'vitreaux']],
+    ['tapis', 'tapis', ['tapiss', 'tapix', 'tapies']], ['noyau', 'noyaux', ['noyaus', 'noyauxs', 'noyeaux']]);
+  CONTRAIRES_CP.push(['blanc', 'noir', ['gris', 'rouge']], ['fort', 'faible', ['grand', 'gros']], ['riche', 'pauvre', ['joli', 'gentil']], ['commencer', 'finir', ['partir', 'jouer']],
+    ['acheter', 'vendre', ['payer', 'prendre']], ['gentil', 'méchant', ['poli', 'calme']], ['sucré', 'salé', ['bon', 'chaud']], ['vrai', 'faux', ['juste', 'bon']]);
+  ORDRE_CP.push(
+    ['Le pompier éteint le feu.', ['Le feu éteint le pompier.', 'Éteint le pompier le feu.'], '🚒'], ['La chèvre mange de l\'herbe.', ['L\'herbe mange la chèvre.', 'Mange la chèvre de l\'herbe.'], '🐐'],
+    ['Lili caresse son chat.', ['Son chat caresse Lili.', 'Caresse Lili son chat.'], '🐈'], ['Le boulanger fait du pain.', ['Le pain fait du boulanger.', 'Fait le boulanger du pain.'], '🥖'],
+    ['Mon frère range ses jouets.', ['Ses jouets rangent mon frère.', 'Range mon frère ses jouets.'], '🧸'], ['Le singe mange une banane.', ['Une banane mange le singe.', 'Mange le singe une banane.'], '🐒']
+  );
+  FEMININ_CP.push(['🐰', 'une lapine …', 'grise', 'gris', 'un lapin gris'], ['🧑‍🍳', 'une cuisinière …', 'contente', 'content', 'un cuisinier content'], ['🦆', 'une … cane', 'petite', 'petit', 'un petit canard'], ['🎒', 'une … valise', 'grosse', 'gros', 'un gros sac']);
   A.forEach(function (a) { if (!a.options && a.gen.options) a.options = a.gen.options; });
   window.MATIERE = { id: 'francais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
   window.__conj = conj;
