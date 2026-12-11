@@ -255,3 +255,19 @@ Object.assign(window.PLUS, {
   'sens-mot-cm1': `<p>Un mot se fabrique avec un <b>radical</b>, parfois un <b>préfixe</b> devant et un <b>suffixe</b> derrière. <b>re-</b> : à nouveau (relire). <b>in-, im-, il-</b> : pas (impossible). <b>dé-</b> : le contraire (défaire). <b>pré-</b> : avant.</p>
 <p><b>-able</b> : qu'on peut (lavable). <b>-eur</b> : celui qui fait (nageur). <b>-ette</b> : petit (fillette). <b>-ment</b> : d'une manière (lentement).</p>`
 });
+/* 11/12/2026 : CE1 et CM1, 2e et 3e trimestres */
+Object.assign(window.PLUS, {
+  'imparfait-ce1': `<p>À l'<b>imparfait</b>, les terminaisons sont les mêmes pour tous les verbes : -ais, -ais, -ait, -ions, -iez, -aient. J'étais, tu avais, il chantait, nous jouions.</p>`,
+  'futur-ce1': `<p>Au <b>futur</b>, on entend le r : je chanterai, tu chanteras, il chantera, nous chanterons, vous chanterez, ils chanteront. Être : je serai ; avoir : j'aurai.</p>`,
+  'passe-compose-ce1': `<p>Le <b>passé composé</b> se forme avec l'auxiliaire <b>avoir</b> ou <b>être</b> au présent et le participe passé : j'ai chanté, il est tombé. Avec être, le participe s'accorde avec le sujet : elles sont tombées.</p>`,
+  'formes-ce1': `<p>Phrase <b>déclarative</b> : on raconte (.). Phrase <b>interrogative</b> : on pose une question (?). Phrase <b>impérative</b> : on donne un ordre ou un conseil.</p>
+<p>À la <b>forme négative</b>, ne … pas entoure le verbe : il ne pleut pas (n' devant une voyelle). La <b>forme exclamative</b> exprime une émotion : Quel beau dessin !</p>`,
+  'accord-gn-ce1': `<p>Dans le groupe nominal, le <b>nom</b> commande : le déterminant et l'adjectif prennent son genre et son nombre. Les petits chats noirs ; une grande maison ; des pommes vertes.</p>`,
+  'lettre-muette-ce1': `<p>Beaucoup de mots finissent par une lettre qu'on n'entend pas. Pour la trouver, on cherche un mot de la même famille ou le féminin : chat → chaton, grand → grande, lait → laitier.</p>`,
+  'quel-temps-cm1': `<p><b>Imparfait</b> : la marque -ai- ou -i- (je chantais, nous chantions). <b>Futur</b> : le r avant la terminaison (je chanterai). <b>Passé composé</b> : un auxiliaire et un participe passé (j'ai chanté, il est venu).</p>`,
+  'pronom-cod-cm1': `<p>Pour éviter une répétition, on remplace un complément par un <b>pronom</b>, placé avant le verbe. Sans préposition : <b>le, la, les</b> (Léa regarde le chat → Léa le regarde). Avec « à » : <b>lui, leur</b> (Je parle à mes amis → Je leur parle).</p>
+<p>Le pronom <b>leur</b> ne prend jamais de s. Devant une voyelle, le et la deviennent l' : je l'écoute.</p>`,
+  'adjectif-cm1': `<p>L'adjectif s'accorde en genre et en nombre avec le nom. Certains féminins sont particuliers : heureux → heureuse, vif → vive, ancien → ancienne, beau → belle, vieux → vieille.</p>
+<p>Au pluriel : beau → beaux, normal → normaux ; gris et heureux ne changent pas au masculin pluriel.</p>`,
+  'nom-noyau-cm1': `<p>Dans un groupe nominal, le <b>nom noyau</b> est le mot principal. Le <b>déterminant</b> et les <b>adjectifs</b> s'accordent avec lui. Un adjectif placé juste à côté du nom est un adjectif <b>épithète</b> : le petit chat noir.</p>`
+});
