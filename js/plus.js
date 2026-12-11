@@ -240,3 +240,18 @@ Object.assign(window.PLUS, {
   'mythes-6e': `<p>Les <b>mythes</b> grecs racontent les dieux de l'Olympe (Zeus, Poséidon, Athéna…) et les exploits des héros : Ulysse, Thésée, Persée, Héraclès.</p>
 <p>Beaucoup d'expressions en viennent : un travail herculéen, une odyssée, le talon d'Achille, la boîte de Pandore.</p>`,
 });
+
+/* 11/12/2026 : nouveaux jeux CP et CM1 */
+Object.assign(window.PLUS, {
+  'accents-cp': `<p>Trois accents sur le e : l'accent <b>aigu</b> é (école), l'accent <b>grave</b> è (mère), l'accent <b>circonflexe</b> ê (fête). L'accent change le son du e : on dit « é » dans école et « è » dans mère et fête.</p>`,
+  'pluriel-cp': `<p>Quand il y en a <b>plusieurs</b>, on écrit souvent un <b>s</b> à la fin du mot : un lapin, des lapins. On ne l'entend pas, mais on l'écrit. Le petit mot devant aide : <b>des</b>, <b>les</b>, <b>deux</b> annoncent le pluriel.</p>`,
+  'feminin-cp': `<p>Le mot qui décrit va avec le nom : un <b>petit</b> garçon, une <b>petite</b> fille. Au féminin, on ajoute souvent un <b>e</b> (grand → grande, gris → grise). Attention : blanc → blanche, gros → grosse, beau → belle.</p>`,
+  'ordre-cp': `<p>Une phrase a un <b>sens</b> : on se demande qui fait quoi (« Le chat dort »). Elle commence par une <b>majuscule</b> et se termine par un <b>point</b>.</p>`,
+  'nom-verbe-cp': `<p>Dans la <b>boîte des noms</b> : des personnes, des animaux, des choses, des lieux (un chat, la maison) ; on peut mettre un petit mot devant. Dans la <b>boîte des verbes</b> : souvent des actions (courir, manger). Des mots de la même <b>famille</b> se ressemblent : le chant, chanter.</p>`,
+  'adverbes-cm1': `<p>L'<b>adverbe</b> précise le verbe ou la phrase : <b>comment</b> (vite, lentement, bien), <b>quand</b> (hier, demain, souvent, toujours), <b>où</b> (ici, loin, dehors), <b>combien</b> (beaucoup, trop).</p>
+<p>Il est <b>invariable</b> : « Elles courent vite », jamais « vites ». Beaucoup d'adverbes se terminent par <b>-ment</b> : lent → lentement.</p>`,
+  'nom-verbe-cm1': `<p>Un même mot peut être un <b>nom</b> ou un <b>verbe</b>. Nom au pluriel : un <b>s</b> (les élèves, des portes). Verbe avec <b>tu</b> : -es (tu élèves, tu portes). Verbe avec <b>ils / elles</b> : -ent (ils élèvent, elles portent).</p>
+<p>Astuce : si on peut mettre « les » devant, c'est un nom ; si on peut mettre « ils » ou « tu », c'est un verbe.</p>`,
+  'sens-mot-cm1': `<p>Un mot se fabrique avec un <b>radical</b>, parfois un <b>préfixe</b> devant et un <b>suffixe</b> derrière. <b>re-</b> : à nouveau (relire). <b>in-, im-, il-</b> : pas (impossible). <b>dé-</b> : le contraire (défaire). <b>pré-</b> : avant.</p>
+<p><b>-able</b> : qu'on peut (lavable). <b>-eur</b> : celui qui fait (nageur). <b>-ette</b> : petit (fillette). <b>-ment</b> : d'une manière (lentement).</p>`
+});
