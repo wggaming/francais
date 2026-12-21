@@ -1506,7 +1506,7 @@
           expl: 'La bonne phrase : « ' + esc(m[0]) + ' » Elle veut dire quelque chose, commence par une majuscule et finit par un point.' }; } },
     { id: 'nom-verbe-cp', niv: 'CP', emoji: '📦', titre: 'La boîte des noms, la boîte des verbes', desc: 'Une chose ou une action ?', audio: true,
       gen: function (R) {
-        if (R.ent(0, 2) === 0) { var f = R.un(FAMILLES_CP), autres = R.tirer(FAMILLES_CP.filter(function (y) { return y[1] !== f[1]; }), 3).map(function (y) { return y[1]; });
+        if (R.ent(0, 2) === 0) { var f = R.un(FAMILLES_CP), autres = R.tirer(FAMILLES_CP.map(function (y) { return y[1]; }).filter(function (y, k, l) { return y !== f[1] && l.indexOf(y) === k; }), 3);
           return { cle: 'fa' + f[0], vis: '<div class="ph">' + esc(f[0]) + '</div>', q: 'Quel verbe est de la même famille que « ' + esc(f[0]) + ' » ?', dit: 'Quel verbe est de la même famille que : ' + f[0] + ' ?', rep: f[1], choix: R.mel([f[1]].concat(autres)).map(function (x) { return { t: big(x), v: x, dit: x }; }), cols: 2,
             expl: '« ' + esc(f[0]) + ' » et « ' + esc(f[1]) + ' » sont de la même famille : on entend le même morceau de mot.' }; }
         var v = R.ent(0, 1), mot = v ? R.un(VERBES_CP) : R.un(NOMS_CP);
