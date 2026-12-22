@@ -103,6 +103,11 @@ Object.assign(window.PLUS, {
 });
 Object.assign(window.PLUS, {
   /* ---------- CE2 ---------- */
+  'present-ce2': `<p>Au <b>présent</b>, les verbes très utilisés changent beaucoup : je <b>vais</b>, nous <b>allons</b> ; je <b>fais</b>, vous <b>faites</b> ; je <b>dis</b>, vous <b>dites</b>.</p>`,
+  'infinitif-ce2': `<p>L'<b>infinitif</b> est le verbe quand il n'est pas conjugué : chanter, finir, prendre. On le trouve en disant « il faut… ».</p>`,
+  'figure-ce2': `<p>Au <b>sens propre</b>, la phrase dit ce qui se passe pour de vrai. Au <b>sens figuré</b>, elle utilise une image : « je dévore un livre ».</p>`,
+  'prep-conj-cm2': `<p>Une <b>préposition</b> (à, de, avec, sous…) introduit un nom. Une <b>conjonction de subordination</b> (que, quand, si, parce que…) introduit une partie de phrase qui a son propre verbe.</p>`,
+  'negation-composee-cm2': `<p>Aux temps composés, <b>ne… pas</b> entoure l'auxiliaire : je <b>n'</b>ai <b>pas</b> fini.</p>`,
   'imparfait-ce2': `<p>L'imparfait raconte ce qui se passait autrefois, ou ce qui durait : « Avant, je <b>jouais</b> au parc tous les jours. »</p>
 <p>Les terminaisons sont toujours les mêmes : <b>-ais, -ais, -ait, -ions, -iez, -aient</b>. Être : j'étais, nous étions. Avoir : j'avais.</p>`,
   'futur-ce2': `<p>Le futur dit ce qui va se passer plus tard : « Demain, je <b>jouerai</b> dehors. »</p>
