@@ -1,8 +1,8 @@
 /* Hors connexion : garde les jeux en cache pour jouer sans réseau (train, voiture, appli sur l'écran d'accueil).
-   Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau. Polices : cache d'abord.
+   Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
-var CACHE = 'francais-v10';
-var BASE = ["/", "/sauvegarde.js", "/bilan.html", "/js/bilan.js", "/francais-ce1.html", "/francais-ce2.html", "/francais-cm1.html", "/francais-cm2.html", "/francais-cp.html", "/index.html", "/complement-objet-circonstanciel-cm1.html", "/phrase-interrogative-cm1.html", "/phrase-interrogative-cp.html", "/types-et-formes-de-phrases-cm1.html", "/un-une-des-cp.html", "/legal.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/francais.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
+var CACHE = 'francais-v11';
+var BASE = ["/", "/polices/polices.css", "/polices/fredoka.woff2", "/sauvegarde.js", "/bilan.html", "/js/bilan.js", "/francais-ce1.html", "/francais-ce2.html", "/francais-cm1.html", "/francais-cm2.html", "/francais-cp.html", "/index.html", "/complement-objet-circonstanciel-cm1.html", "/phrase-interrogative-cm1.html", "/phrase-interrogative-cp.html", "/types-et-formes-de-phrases-cm1.html", "/un-une-des-cp.html", "/legal.html", "/ecran-accueil.js", "/jeux.css", "/js/commun.js", "/js/fidelite.js", "/js/francais.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(BASE.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
@@ -27,10 +27,6 @@ self.addEventListener('fetch', function (e) {
       return caches.match(r, { ignoreSearch: true }).then(function (m) {
         return m || (r.mode === 'navigate' ? caches.match('/') : Response.error());
       });
-    }));
-  } else if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
-    e.respondWith(caches.match(r).then(function (m) {
-      return m || fetch(r).then(function (res) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); return res; });
     }));
   }
 });
